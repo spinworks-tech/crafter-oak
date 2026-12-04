@@ -1,0 +1,73 @@
+# Research questions
+
+Four open questions, in rough order of dependence. Each one says what we would measure and what would count as an answer, so that results can be judged against a bar set in advance rather than after the fact. Status lines get updated as runs land.
+
+The paper's own result is the starting point: adults out-explored children, and both out-explored three DQN agents (extrinsic reward, NovelD, APT) trained for 1M steps, in 20 minutes of play with no instructions. Agents and humans are compared on **achievement count** (how many of the 22 achievements an episode unlocks) and on the paper's **exploration scores** (state entropy, information gain, empowerment), whose code ships with the dataset.
+
+## Q1. Benchmarking: can an OaK agent do better?
+
+**Question.** Does an options agent (achievement-terminated workers, a manager over the tech tree) reach more achievements than the paper's DQN agents, and than the adults, at comparable budgets?
+
+**Why it is not already answered.** Crafter is heavily benchmarked on the stock game (DreamerV3 ≈ 14.5% score, Achievement Distillation ≈ 21%, LLM-prompted agents higher), but on a different action set, with reward, and at 1M+ steps per run. Nobody has measured an options agent on *this* 13-action variant against *these* human logs, and the human comparison is the point.
+
+**Measure.** Achievements per episode (median and quartiles over ≥ 40 episodes, 2-3 seeds) and the three exploration scores, at three budgets: the human budget (≈ 5,000 steps per participant), the DQN budget (1M), and whatever the agent needs to match adults.
+
+**Answered when** there is one table with rows {random, DQN×3 (from the logs), scripted OaK, learned OaK, children, adults} and columns {achievements, entropy, information gain, empowerment}, and the sample-efficiency ratio agent/adult is stated.
+
+**Status.** Not started. The scripted manager is the first row to fill.
+
+## Q2. Human priors vs blank slate
+
+**Question.** What does seeding the agent with human play buy, and what does it cost?
+
+**Three ways to inject the prior**, to be tested separately so the effect can be attributed:
+
+1. **Worker initialisation.** Behaviour-clone each achievement worker from the human segments that end in that achievement (8,801 adult segments, 3,593 child), then fine-tune with RL behind the same termination test.
+2. **Manager prior.** The empirical order in which humans unlock achievements, as the manager's initial policy over options.
+3. **Option discovery.** Take the option set from the data rather than from the tech tree: cluster human segments and let the clusters define the workers.
+
+**Measure.** Same table as Q1, blank-slate vs seeded, plus learning curves. Watch for the two known failure modes: the 41-47% `noop` share in the logs being learned as a behaviour, and human shallowness (no iron tools, ever) capping the seeded agent where the blank-slate one keeps going.
+
+**Answered when** we can say for each injection method whether it speeds learning, raises the ceiling, lowers it, or does nothing, with intervals.
+
+**Status.** Not started.
+
+## Q3. Learned behaviour vs human behaviour
+
+**Question.** Setting score aside, does the agent *play like* a person? Where does it diverge?
+
+**Measures**, all computable from the shared log format (both the dataset and our recorder log actions, position, inventory and achievements per step):
+
+- Achievement order: edit distance between the agent's unlock sequence and the human sequences; which achievements humans go for first that agents skip, and vice versa.
+- Time allocation: steps spent per option / per achievement attempt; fraction of steps moving vs acting vs idle.
+- Spatial behaviour: distance travelled, revisit rate, fraction of the 64×64 map seen. The paper's entropy and empowerment scores belong here too.
+- Failure modes: how each dies (zombie, starvation, lava), and when.
+
+**Answered when** there is a behaviour profile per group (adult, child, DQN, OaK scripted, OaK learned) and a short list of the largest divergences, each with a hypothesis about its cause (reward, budget, perception, or option set).
+
+**Status.** Not started. Depends on Q1 for the agent logs.
+
+## Q4. Making the agent play like an adult, or like a child
+
+**Question.** Can the agent be steered to reproduce the paper's human findings, and does doing so tell us anything about the humans?
+
+The paper's findings to target: adults out-explore children on most scores; entropy and empowerment track human exploration while information gain does not; entropy rises then plateaus while empowerment rises steadily; children's goal-directed self-talk correlates with achievements.
+
+**Approaches.**
+
+- Train one agent per group on that group's segments (Q2 method 1) and compare profiles (Q3): does an agent cloned from children stay shallower, idle more, repeat more?
+- Swap the intrinsic objective of the manager between entropy, information gain and empowerment, and check which one reproduces the human unlock order and the human curve shapes.
+- Use the children's transcribed goal utterances (timestamped per episode in the dataset) as labels for the manager's option choice: does a manager trained to predict the stated goal explore more, as it did for the children?
+
+**Answered when** we can say which objective and which prior produce adult-like vs child-like profiles under the Q3 measures, and which of the paper's findings an agent reproduces without being fitted to them.
+
+**Status.** Not started. Depends on Q2 and Q3.
+
+## Evaluation rules that apply to all four
+
+Carried over from gta1-gym, where each was learned the hard way:
+
+- Medians and quartiles, at least 40 episodes, 2-3 seeds per arm. Achievement counts are long-tailed.
+- Any per-episode shaping term is compared against its geometric ceiling before being trusted.
+- No shaping on the manager. Dense signals only inside workers, behind a termination test.
+- Check the action histogram of every trained agent before believing its score.

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# the human and agent gameplay logs (2.4 GB, MIT, fetched by scripts/download_data.sh)
+data/
+
+# training outputs
+runs/
+scratch/
+*.pt
+*.pth
+events.out.tfevents.*
+
+# local working notes
+TODO.md
