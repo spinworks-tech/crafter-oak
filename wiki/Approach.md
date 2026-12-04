@@ -42,3 +42,7 @@ Scripted first (greedy path on the semantic map to the nearest tile of the neede
 3. Behaviour profiles (Q3) for the groups already in the data: adults, children, DQN×3, random, scripted OaK.
 4. Learned workers from human segments vs from scratch (Q2).
 5. Learned manager; objective swaps and per-group cloning (Q4).
+
+## Tracking issues
+
+In suggested order: [#1](https://github.com/spinworks-tech/crafter-oak/issues/1) scripted workers, [#2](https://github.com/spinworks-tech/crafter-oak/issues/2) scripted manager and first Q1 row, [#3](https://github.com/spinworks-tech/crafter-oak/issues/3) recorder in the dataset format, [#4](https://github.com/spinworks-tech/crafter-oak/issues/4) exploration metrics CLI, [#5](https://github.com/spinworks-tech/crafter-oak/issues/5) behaviour profiles (Q3), [#6](https://github.com/spinworks-tech/crafter-oak/issues/6) cloned vs scratch workers (Q2), [#7](https://github.com/spinworks-tech/crafter-oak/issues/7) manager prior from human order (Q2), [#8](https://github.com/spinworks-tech/crafter-oak/issues/8) learned manager, [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) adult-like vs child-like agents (Q4).
