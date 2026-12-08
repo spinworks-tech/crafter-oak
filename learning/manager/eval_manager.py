@@ -1,7 +1,11 @@
 """Scripted manager (OaK v1): achievements per episode, next to the dataset's rows.
 
     .venv/bin/python learning/manager/eval_manager.py [--episodes 40] [--seeds 0 1 2] \
-        [--data data/humans_in_crafter_data]
+        [--data data/humans_in_crafter_data] [--record runs/rec]
+
+With ``--record ROOT`` every episode is also saved in the dataset's npz format
+under ``ROOT/oak_scripted/seed<s>/`` (see ``crafteroak/recorder.py``), for
+the tools that read human and DQN logs.
 
 Each episode is one life of up to 10,000 steps (the env's limit). The score
 at the human budget is read off the same run: achievements whose first
@@ -35,6 +39,7 @@ sys.path.insert(0, str(ROOT))
 import crafter  # noqa: E402
 from crafteroak.data import ACHIEVEMENTS, _classify, episode_paths  # noqa: E402
 from crafteroak.manager import ORDER, Manager  # noqa: E402
+from crafteroak.recorder import EpisodeRecorder  # noqa: E402
 from crafteroak.workers import ACTIONS, Game  # noqa: E402
 
 BUDGETS = (5_000, 10_000)
@@ -42,8 +47,10 @@ _RE = re.compile(r'ach(\d+)-len(\d+)')
 
 
 def play(args) -> list[dict]:
-    seed, episodes = args
+    seed, episodes, record = args
     env = crafter.Env(seed=seed)
+    if record is not None:
+        env = EpisodeRecorder(env, record / 'oak_scripted' / f'seed{seed}')
     g = Game(env)
     out = []
     for ep in range(episodes):
@@ -53,6 +60,8 @@ def play(args) -> list[dict]:
         out.append(dict(seed=seed, episode=ep, length=log.length, died=log.died, cause=log.cause,
                         unlocks=log.unlocks, actions={ACTIONS[a]: c for a, c in log.actions.items()},
                         exits=dict(exits)))
+    if record is not None:
+        env.close()
     return out
 
 
@@ -100,11 +109,12 @@ def main() -> None:
     ap.add_argument('--episodes', type=int, default=40)
     ap.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2])
     ap.add_argument('--data', type=Path, default=ROOT / 'data' / 'humans_in_crafter_data')
+    ap.add_argument('--record', type=Path, help='also save episodes as dataset-format npz under this folder')
     ap.add_argument('--out', type=Path, default=Path(__file__).with_name('results.json'))
     a = ap.parse_args()
 
     with Pool(len(a.seeds)) as pool:
-        eps = [e for r in pool.map(play, [(s, a.episodes) for s in a.seeds]) for e in r]
+        eps = [e for r in pool.map(play, [(s, a.episodes, a.record) for s in a.seeds]) for e in r]
 
     ref = reference_rows(a.data) if a.data.exists() else []
     unions = {g: session_union(a.data, g) for g in ('adult', 'child')} if a.data.exists() else {}

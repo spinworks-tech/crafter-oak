@@ -4,6 +4,35 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
+## 2026-12-08 — Recorder in the dataset's npz format ([#3](https://github.com/spinworks-tech/crafter-oak/issues/3))
+
+**Built.** [`crafteroak/recorder.py`](../crafteroak/recorder.py): `EpisodeRecorder(env, dir)`
+wraps `crafter.Env` and writes `<timestamp>-ach<N>-len<T>.npz` files with the
+same keys, dtypes, compression and zeroed reset record as the dataset's agent
+logs (which stock Crafter's recorder wrote). `eval_manager.py --record ROOT`
+saves the scripted agent under `ROOT/oak_scripted/seed<s>/`, which the loader
+reads as group `oak`, participant `seed<s>`.
+
+**Action convention.** Files hold stock Crafter's 17-way indices, as the
+human and DQN logs do; the recorder maps the env's 13-way index by name on
+the way in, and `stock_to_env` stays the only remap back.
+
+**Checked.** [`tests/test_recorder.py`](../tests/test_recorder.py): every
+array matches stock Crafter's recorder on the same seed and actions (action
+column aside), keys and dtypes match a real DQN log, actions round-trip
+through `stock_to_env`, and `load_episode`/`stats` run on the folder as is.
+On 8 recorded manager episodes, `python -m crafteroak.stats` gives the same
+achievement counts and action shares as the eval's own log.
+
+**Differences from stock, on purpose.** Episodes the agent ends itself (the
+manager stops once all 16 are unlocked) are saved on the next `reset()` or on
+`close()`, last `done` set with discount 1, like a time-limit end. Names
+never collide: the timestamp moves to the next free second, so several
+episodes ending in the same second keep the dataset's name format and sort
+in recording order. `stats` now prints unlock and action tables for every
+group it finds, not only adults and children, so with `--agents` it also
+covers the DQN, random and recorded groups.
+
 ## 2026-12-08 — Scripted tech-tree manager, first Q1 row ([#2](https://github.com/spinworks-tech/crafter-oak/issues/2))
 
 **Built.** [`crafteroak/manager.py`](../crafteroak/manager.py): runs the 16

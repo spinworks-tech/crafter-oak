@@ -64,6 +64,9 @@ python3 -m venv .venv && .venv/bin/pip install -e .   # or: uv venv .venv && uv 
 scripts/download_data.sh                              # 2.4 GB into data/
 .venv/bin/python tests/test_data.py
 .venv/bin/python -m crafteroak.stats data/humans_in_crafter_data
+# record the scripted agent in the same format, then summarise it with the same tool
+.venv/bin/python learning/manager/eval_manager.py --record runs/rec
+.venv/bin/python -m crafteroak.stats runs/rec --agents
 ```
 
 ## Layout
@@ -73,6 +76,7 @@ crafteroak/data.py    episode loader, achievement-unlock segmentation, action re
 crafteroak/stats.py   dataset summary (the tables above)
 crafteroak/workers.py scripted achievement options: termination, masks, policy
 crafteroak/manager.py scripted tech-tree manager over the workers
+crafteroak/recorder.py env wrapper that saves our episodes in the dataset's npz format
 learning/             one folder per evaluated run, with its table and failure modes
 docs/progress.md      dated log of results so far
 scripts/              download_data.sh

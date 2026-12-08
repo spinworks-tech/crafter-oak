@@ -1,6 +1,7 @@
 """Summarise the dataset: who played, how much, what they reached.
 
     python -m crafteroak.stats data/humans_in_crafter_data [--agents]
+    python -m crafteroak.stats runs/rec --agents     # our recordings (recorder.py)
 
 Reads only file names for the size table (``ach``/``len`` are in the name) and
 opens the files for unlock rates and the action distribution.
@@ -59,16 +60,17 @@ def action_dist(root: Path, group: str) -> dict[str, float]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('root', type=Path)
-    ap.add_argument('--agents', action='store_true', help='include the DQN/random agent logs in the size table')
+    ap.add_argument('--agents', action='store_true', help='include agent logs (DQN, random, our recordings), not only humans')
     args = ap.parse_args()
 
     print('| group | participants | episodes | steps | achievements/episode (mean / median / max) |')
     print('|---|---|---|---|---|')
-    for r in size_table(args.root, args.agents):
+    rows = size_table(args.root, args.agents)
+    for r in rows:
         print(f"| {r['group']} | {r['participants']} | {r['episodes']} | {r['steps']:,} | "
               f"{r['ach_mean']:.1f} / {r['ach_median']:.0f} / {r['ach_max']} |")
 
-    for g in ('adult', 'child'):
+    for g in (r['group'] for r in rows):
         rates, n, segs = unlock_rates(args.root, g)
         print(f'\n{g}: {n} episodes, {segs} achievement-terminated segments')
         print('| achievement | episodes reaching it |')
