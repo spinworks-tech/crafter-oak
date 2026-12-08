@@ -1,0 +1,7970 @@
+[
+ {
+  "worker": "collect_wood",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 6
+   }
+  ]
+ },
+ {
+  "worker": "collect_wood",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 5
+   }
+  ]
+ },
+ {
+  "worker": "collect_wood",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 9
+   }
+  ]
+ },
+ {
+  "worker": "collect_sapling",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 30
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 34
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "collect_sapling",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 38
+   },
+   {
+    "status": "success",
+    "steps": 50
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 2
+   }
+  ]
+ },
+ {
+  "worker": "collect_sapling",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 29
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 4
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "collect_drink",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 63
+   },
+   {
+    "status": "success",
+    "steps": 31
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 36
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 38
+   },
+   {
+    "status": "success",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 48
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 62
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 23
+   }
+  ]
+ },
+ {
+  "worker": "collect_drink",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 37
+   },
+   {
+    "status": "success",
+    "steps": 42
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 5
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 61
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 41
+   },
+   {
+    "status": "success",
+    "steps": 30
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 26
+   }
+  ]
+ },
+ {
+  "worker": "collect_drink",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 39
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 92
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 104
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 81
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 31
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 11
+   }
+  ]
+ },
+ {
+  "worker": "collect_stone",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 54
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 54
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 45
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 45
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 31
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 47
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 37
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 29
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 34
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 38
+   },
+   {
+    "status": "success",
+    "steps": 37
+   }
+  ]
+ },
+ {
+  "worker": "collect_stone",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 110
+   },
+   {
+    "status": "success",
+    "steps": 41
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 34
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 38
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 41
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 51
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 9
+   }
+  ]
+ },
+ {
+  "worker": "collect_stone",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 38
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 94
+   },
+   {
+    "status": "success",
+    "steps": 38
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 252
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 30
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 57
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 41
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 43
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 19
+   }
+  ]
+ },
+ {
+  "worker": "collect_coal",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 59
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 98
+   },
+   {
+    "status": "success",
+    "steps": 51
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 47
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 36
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 57
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 36
+   },
+   {
+    "status": "success",
+    "steps": 208
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 156
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 44
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 135
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 57
+   },
+   {
+    "status": "success",
+    "steps": 47
+   },
+   {
+    "status": "success",
+    "steps": 50
+   },
+   {
+    "status": "success",
+    "steps": 45
+   },
+   {
+    "status": "success",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 45
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 34
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 66
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 37
+   },
+   {
+    "status": "success",
+    "steps": 38
+   },
+   {
+    "status": "success",
+    "steps": 87
+   }
+  ]
+ },
+ {
+  "worker": "collect_coal",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 31
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 37
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 113
+   },
+   {
+    "status": "success",
+    "steps": 43
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 48
+   },
+   {
+    "status": "success",
+    "steps": 69
+   },
+   {
+    "status": "success",
+    "steps": 46
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 90
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 52
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "dead",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 77
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 162
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 47
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 138
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 17
+   }
+  ]
+ },
+ {
+  "worker": "collect_coal",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 151
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 46
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 68
+   },
+   {
+    "status": "success",
+    "steps": 60
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 70
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 271
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 39
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "dead",
+    "steps": 43
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 26
+   },
+   {
+    "status": "dead",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 70
+   },
+   {
+    "status": "success",
+    "steps": 84
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 83
+   },
+   {
+    "status": "success",
+    "steps": 50
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 20
+   }
+  ]
+ },
+ {
+  "worker": "collect_iron",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 88
+   },
+   {
+    "status": "success",
+    "steps": 59
+   },
+   {
+    "status": "success",
+    "steps": 96
+   },
+   {
+    "status": "success",
+    "steps": 96
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 102
+   },
+   {
+    "status": "success",
+    "steps": 306
+   },
+   {
+    "status": "success",
+    "steps": 69
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 160
+   },
+   {
+    "status": "success",
+    "steps": 137
+   },
+   {
+    "status": "success",
+    "steps": 124
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 407
+   },
+   {
+    "status": "success",
+    "steps": 193
+   },
+   {
+    "status": "success",
+    "steps": 119
+   },
+   {
+    "status": "success",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 64
+   },
+   {
+    "status": "success",
+    "steps": 107
+   },
+   {
+    "status": "success",
+    "steps": 54
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 131
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 64
+   },
+   {
+    "status": "success",
+    "steps": 167
+   },
+   {
+    "status": "success",
+    "steps": 45
+   },
+   {
+    "status": "success",
+    "steps": 45
+   },
+   {
+    "status": "success",
+    "steps": 264
+   },
+   {
+    "status": "success",
+    "steps": 57
+   },
+   {
+    "status": "success",
+    "steps": 255
+   },
+   {
+    "status": "success",
+    "steps": 44
+   },
+   {
+    "status": "success",
+    "steps": 207
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 168
+   },
+   {
+    "status": "success",
+    "steps": 39
+   },
+   {
+    "status": "success",
+    "steps": 86
+   }
+  ]
+ },
+ {
+  "worker": "collect_iron",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 133
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 76
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 357
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 37
+   },
+   {
+    "status": "success",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 49
+   },
+   {
+    "status": "success",
+    "steps": 202
+   },
+   {
+    "status": "success",
+    "steps": 100
+   },
+   {
+    "status": "success",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 80
+   },
+   {
+    "status": "success",
+    "steps": 94
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 80
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 48
+   },
+   {
+    "status": "success",
+    "steps": 46
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 54
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "dead",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 75
+   },
+   {
+    "status": "success",
+    "steps": 119
+   },
+   {
+    "status": "success",
+    "steps": 297
+   },
+   {
+    "status": "success",
+    "steps": 78
+   },
+   {
+    "status": "success",
+    "steps": 63
+   },
+   {
+    "status": "success",
+    "steps": 171
+   },
+   {
+    "status": "success",
+    "steps": 765
+   },
+   {
+    "status": "success",
+    "steps": 211
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 37
+   },
+   {
+    "status": "success",
+    "steps": 147
+   },
+   {
+    "status": "success",
+    "steps": 12
+   }
+  ]
+ },
+ {
+  "worker": "collect_iron",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 196
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 92
+   },
+   {
+    "status": "dead",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 106
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 237
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 156
+   },
+   {
+    "status": "success",
+    "steps": 52
+   },
+   {
+    "status": "success",
+    "steps": 86
+   },
+   {
+    "status": "success",
+    "steps": 31
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 500
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "dead",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "dead",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "dead",
+    "steps": 37
+   },
+   {
+    "status": "success",
+    "steps": 81
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 243
+   },
+   {
+    "status": "success",
+    "steps": 110
+   },
+   {
+    "status": "dead",
+    "steps": 43
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 99
+   },
+   {
+    "status": "dead",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 107
+   },
+   {
+    "status": "success",
+    "steps": 103
+   },
+   {
+    "status": "success",
+    "steps": 60
+   },
+   {
+    "status": "success",
+    "steps": 127
+   },
+   {
+    "status": "success",
+    "steps": 79
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 227
+   },
+   {
+    "status": "success",
+    "steps": 46
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 33
+   }
+  ]
+ },
+ {
+  "worker": "place_table",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "place_table",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "place_table",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "place_furnace",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "place_furnace",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "place_furnace",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "place_plant",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "place_plant",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "place_plant",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   },
+   {
+    "status": "success",
+    "steps": 1
+   }
+  ]
+ },
+ {
+  "worker": "make_wood_pickaxe",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "make_wood_pickaxe",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "make_wood_pickaxe",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "make_wood_sword",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "make_wood_sword",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "make_wood_sword",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "make_stone_pickaxe",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 2
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "make_stone_pickaxe",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "make_stone_pickaxe",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   },
+   {
+    "status": "success",
+    "steps": 3
+   }
+  ]
+ },
+ {
+  "worker": "eat_cow",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 29
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 29
+   },
+   {
+    "status": "success",
+    "steps": 6
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 98
+   },
+   {
+    "status": "success",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 39
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 12
+   }
+  ]
+ },
+ {
+  "worker": "eat_cow",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 52
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 61
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 42
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 41
+   },
+   {
+    "status": "success",
+    "steps": 7
+   }
+  ]
+ },
+ {
+  "worker": "eat_cow",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 30
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 31
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 8
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 9
+   },
+   {
+    "status": "success",
+    "steps": 10
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 7
+   },
+   {
+    "status": "success",
+    "steps": 12
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 53
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 13
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 81
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 30
+   },
+   {
+    "status": "success",
+    "steps": 7
+   }
+  ]
+ },
+ {
+  "worker": "defeat_zombie",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 36
+   },
+   {
+    "status": "success",
+    "steps": 34
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 47
+   },
+   {
+    "status": "success",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 308
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "dead",
+    "steps": 231
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 39
+   },
+   {
+    "status": "success",
+    "steps": 95
+   },
+   {
+    "status": "success",
+    "steps": 46
+   },
+   {
+    "status": "success",
+    "steps": 30
+   },
+   {
+    "status": "success",
+    "steps": 910
+   },
+   {
+    "status": "success",
+    "steps": 643
+   },
+   {
+    "status": "success",
+    "steps": 29
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 39
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 36
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 317
+   },
+   {
+    "status": "success",
+    "steps": 660
+   },
+   {
+    "status": "success",
+    "steps": 329
+   },
+   {
+    "status": "success",
+    "steps": 625
+   },
+   {
+    "status": "dead",
+    "steps": 742
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 320
+   },
+   {
+    "status": "success",
+    "steps": 914
+   },
+   {
+    "status": "success",
+    "steps": 314
+   },
+   {
+    "status": "dead",
+    "steps": 965
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 308
+   },
+   {
+    "status": "success",
+    "steps": 349
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 86
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   }
+  ]
+ },
+ {
+  "worker": "defeat_zombie",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 55
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 43
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "success",
+    "steps": 340
+   },
+   {
+    "status": "success",
+    "steps": 56
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 75
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 322
+   },
+   {
+    "status": "success",
+    "steps": 329
+   },
+   {
+    "status": "success",
+    "steps": 324
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 317
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 330
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 35
+   },
+   {
+    "status": "success",
+    "steps": 925
+   },
+   {
+    "status": "success",
+    "steps": 14
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 30
+   },
+   {
+    "status": "success",
+    "steps": 308
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 312
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 41
+   },
+   {
+    "status": "success",
+    "steps": 608
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "dead",
+    "steps": 705
+   },
+   {
+    "status": "success",
+    "steps": 617
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 626
+   },
+   {
+    "status": "success",
+    "steps": 50
+   }
+  ]
+ },
+ {
+  "worker": "defeat_zombie",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 329
+   },
+   {
+    "status": "success",
+    "steps": 934
+   },
+   {
+    "status": "success",
+    "steps": 321
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 94
+   },
+   {
+    "status": "success",
+    "steps": 30
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 623
+   },
+   {
+    "status": "success",
+    "steps": 21
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 38
+   },
+   {
+    "status": "success",
+    "steps": 318
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 55
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "budget",
+    "steps": 1000
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 321
+   },
+   {
+    "status": "dead",
+    "steps": 639
+   },
+   {
+    "status": "success",
+    "steps": 926
+   },
+   {
+    "status": "success",
+    "steps": 16
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "dead",
+    "steps": 199
+   },
+   {
+    "status": "success",
+    "steps": 328
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 310
+   },
+   {
+    "status": "dead",
+    "steps": 711
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 40
+   },
+   {
+    "status": "dead",
+    "steps": 419
+   },
+   {
+    "status": "success",
+    "steps": 14
+   }
+  ]
+ },
+ {
+  "worker": "defeat_skeleton",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 182
+   },
+   {
+    "status": "success",
+    "steps": 108
+   },
+   {
+    "status": "success",
+    "steps": 96
+   },
+   {
+    "status": "success",
+    "steps": 97
+   },
+   {
+    "status": "success",
+    "steps": 100
+   },
+   {
+    "status": "success",
+    "steps": 57
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 88
+   },
+   {
+    "status": "success",
+    "steps": 11
+   },
+   {
+    "status": "success",
+    "steps": 85
+   },
+   {
+    "status": "success",
+    "steps": 52
+   },
+   {
+    "status": "success",
+    "steps": 46
+   },
+   {
+    "status": "success",
+    "steps": 132
+   },
+   {
+    "status": "success",
+    "steps": 15
+   },
+   {
+    "status": "success",
+    "steps": 186
+   },
+   {
+    "status": "success",
+    "steps": 51
+   },
+   {
+    "status": "success",
+    "steps": 101
+   },
+   {
+    "status": "success",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 156
+   },
+   {
+    "status": "success",
+    "steps": 49
+   },
+   {
+    "status": "success",
+    "steps": 149
+   },
+   {
+    "status": "success",
+    "steps": 44
+   },
+   {
+    "status": "success",
+    "steps": 189
+   },
+   {
+    "status": "success",
+    "steps": 57
+   },
+   {
+    "status": "success",
+    "steps": 44
+   },
+   {
+    "status": "success",
+    "steps": 61
+   },
+   {
+    "status": "success",
+    "steps": 149
+   },
+   {
+    "status": "success",
+    "steps": 68
+   },
+   {
+    "status": "success",
+    "steps": 39
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 52
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 79
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 76
+   },
+   {
+    "status": "success",
+    "steps": 62
+   },
+   {
+    "status": "success",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 42
+   },
+   {
+    "status": "success",
+    "steps": 111
+   },
+   {
+    "status": "success",
+    "steps": 47
+   }
+  ]
+ },
+ {
+  "worker": "defeat_skeleton",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 53
+   },
+   {
+    "status": "success",
+    "steps": 104
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 45
+   },
+   {
+    "status": "success",
+    "steps": 132
+   },
+   {
+    "status": "success",
+    "steps": 86
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 56
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 231
+   },
+   {
+    "status": "success",
+    "steps": 159
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 59
+   },
+   {
+    "status": "success",
+    "steps": 29
+   },
+   {
+    "status": "success",
+    "steps": 82
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 46
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 46
+   },
+   {
+    "status": "success",
+    "steps": 45
+   },
+   {
+    "status": "success",
+    "steps": 100
+   },
+   {
+    "status": "success",
+    "steps": 134
+   },
+   {
+    "status": "success",
+    "steps": 78
+   },
+   {
+    "status": "dead",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 86
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 78
+   },
+   {
+    "status": "success",
+    "steps": 50
+   },
+   {
+    "status": "success",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 130
+   },
+   {
+    "status": "success",
+    "steps": 65
+   },
+   {
+    "status": "success",
+    "steps": 126
+   },
+   {
+    "status": "success",
+    "steps": 42
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 108
+   },
+   {
+    "status": "success",
+    "steps": 88
+   },
+   {
+    "status": "success",
+    "steps": 26
+   }
+  ]
+ },
+ {
+  "worker": "defeat_skeleton",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 76
+   },
+   {
+    "status": "success",
+    "steps": 76
+   },
+   {
+    "status": "success",
+    "steps": 47
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 112
+   },
+   {
+    "status": "success",
+    "steps": 19
+   },
+   {
+    "status": "success",
+    "steps": 33
+   },
+   {
+    "status": "success",
+    "steps": 17
+   },
+   {
+    "status": "success",
+    "steps": 103
+   },
+   {
+    "status": "success",
+    "steps": 97
+   },
+   {
+    "status": "success",
+    "steps": 18
+   },
+   {
+    "status": "success",
+    "steps": 32
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 24
+   },
+   {
+    "status": "dead",
+    "steps": 62
+   },
+   {
+    "status": "success",
+    "steps": 41
+   },
+   {
+    "status": "dead",
+    "steps": 40
+   },
+   {
+    "status": "success",
+    "steps": 20
+   },
+   {
+    "status": "success",
+    "steps": 82
+   },
+   {
+    "status": "success",
+    "steps": 41
+   },
+   {
+    "status": "success",
+    "steps": 113
+   },
+   {
+    "status": "success",
+    "steps": 29
+   },
+   {
+    "status": "success",
+    "steps": 250
+   },
+   {
+    "status": "dead",
+    "steps": 43
+   },
+   {
+    "status": "success",
+    "steps": 51
+   },
+   {
+    "status": "success",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 33
+   },
+   {
+    "status": "dead",
+    "steps": 48
+   },
+   {
+    "status": "success",
+    "steps": 183
+   },
+   {
+    "status": "success",
+    "steps": 76
+   },
+   {
+    "status": "success",
+    "steps": 97
+   },
+   {
+    "status": "success",
+    "steps": 138
+   },
+   {
+    "status": "success",
+    "steps": 76
+   },
+   {
+    "status": "success",
+    "steps": 39
+   },
+   {
+    "status": "success",
+    "steps": 91
+   },
+   {
+    "status": "success",
+    "steps": 51
+   },
+   {
+    "status": "success",
+    "steps": 99
+   },
+   {
+    "status": "success",
+    "steps": 32
+   }
+  ]
+ },
+ {
+  "worker": "wake_up",
+  "seed": 0,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 82
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 94
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "dead",
+    "steps": 22
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "dead",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "dead",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 76
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 75
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 80
+   },
+   {
+    "status": "success",
+    "steps": 91
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "dead",
+    "steps": 142
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 73
+   }
+  ]
+ },
+ {
+  "worker": "wake_up",
+  "seed": 1,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "dead",
+    "steps": 25
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "dead",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "dead",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "dead",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 70
+   },
+   {
+    "status": "dead",
+    "steps": 27
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 84
+   },
+   {
+    "status": "dead",
+    "steps": 23
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "dead",
+    "steps": 28
+   }
+  ]
+ },
+ {
+  "worker": "wake_up",
+  "seed": 2,
+  "episodes": [
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 70
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "dead",
+    "steps": 21
+   },
+   {
+    "status": "dead",
+    "steps": 37
+   },
+   {
+    "status": "success",
+    "steps": 80
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "dead",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "dead",
+    "steps": 26
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 88
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "dead",
+    "steps": 66
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "dead",
+    "steps": 24
+   },
+   {
+    "status": "success",
+    "steps": 132
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 77
+   },
+   {
+    "status": "success",
+    "steps": 70
+   },
+   {
+    "status": "success",
+    "steps": 71
+   },
+   {
+    "status": "success",
+    "steps": 74
+   },
+   {
+    "status": "success",
+    "steps": 67
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 82
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 73
+   },
+   {
+    "status": "success",
+    "steps": 72
+   },
+   {
+    "status": "dead",
+    "steps": 28
+   },
+   {
+    "status": "success",
+    "steps": 67
+   }
+  ]
+ }
+]
