@@ -35,8 +35,24 @@ designing rewards here.
 - Humans never make iron tools; the deepest common achievements are
   `make_stone_pickaxe` (10% of adult episodes) and `place_furnace` (6%).
 - Agent logs are 5 evaluation episodes every 20k training steps for 1M
-  steps, three seeds each, for extrinsic-reward DQN, NovelD and APT; plus a
-  random agent chopped into human-sized "participants".
+  steps, 13 training seeds each (`seed0`..`seed12`), for extrinsic-reward
+  DQN, NovelD and APT; plus a random agent chopped into human-sized
+  "participants". File names start with a timestamp, so the last 5 per seed
+  are the final checkpoint.
+- A human episode is one life (median ~200 steps); compare per episode and
+  per participant session (union of lives).
+
+## Env quirks found the hard way
+
+- `World.nearby` slices `[x-1:x+2]`: at x=0 or y=0 it is empty, so crafting
+  never works from the map's top/left edge.
+- Not deterministic across processes: `_balance_object` indexes a list built
+  from a `set` of objects. Same process, same seed: identical. Map generation
+  is always identical.
+- `env.reset()` returns only the image; `crafteroak.workers.Game` reads the
+  reset state from `env._sem_view()` / `env._player`.
+- Sleeping players take 7 per zombie hit and wake only when hurt; arrows fly
+  over water and lava.
 
 ## Conventions carried over from gta1-gym
 

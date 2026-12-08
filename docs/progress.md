@@ -4,6 +4,49 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
+## 2026-12-08 — Scripted tech-tree manager, first Q1 row ([#2](https://github.com/spinworks-tech/crafter-oak/issues/2))
+
+**Built.** [`crafteroak/manager.py`](../crafteroak/manager.py): runs the 16
+workers for a whole episode with no reward or shaping. It walks the tech tree
+in dependency order (missing inputs resolve to the worker that makes them),
+refills drink/food/energy early and to full, fights zombies that come close,
+and sleeps once by day for the cheap `wake_up`. One rule decides both what to
+run next and when to interrupt the running worker.
+
+**Evaluated.** 40 episodes × 3 seeds, one life of up to 10,000 steps.
+Details: [`learning/manager/`](../learning/manager/README.md).
+
+| agent | achievements per episode, median [q1, q3] |
+|---|---|
+| **scripted OaK** (≤ 5,000 or 10,000 steps, same) | **16 [15, 16]**, all 16 in 87/120 |
+| DQN extrinsic, final checkpoint | 7 [6, 8] |
+| adults, per episode / whole ~5,000-step session | 5 [4, 7] / 12 [11, 14] |
+| children, per episode / whole session | 4 [2, 6] / 10 [8, 11] |
+| random | 3 [1, 3] |
+
+Action histogram checked: no `noop`, moves balanced, sleep 20% (adults
+0.3%), do 11%.
+
+**Learned.**
+
+- The ceiling is the option set, not the manager: 16 of the 17 achievements
+  this env allows (eat_plant has no worker). Median episode is 598 steps.
+- Deaths 36/120, mostly skeleton arrows in tunnels while chasing the last
+  goal; 7 starvation-type deaths in worlds with no cows nearby.
+- Choosing and preempting must share one rule, or two low vitals interrupt
+  each other forever (half of the first test episodes starved this way).
+- simple-crafter quirks: crafting never works on the map's top/left edge
+  (`World.nearby` slices from −1), and runs of the same seed differ across
+  processes (creature despawn picks from a set ordered by memory address).
+- The DQN logs have 13 training seeds, not 3.
+- Not like for like: the workers encode the rules; humans had no
+  instructions and played in real time. This row is an upper reference, not
+  a learning result.
+
+**Next.** [#3](https://github.com/spinworks-tech/crafter-oak/issues/3) recorder
+in the dataset format, then [#4](https://github.com/spinworks-tech/crafter-oak/issues/4)
+exploration metrics to fill the other Q1 columns.
+
 ## 2026-12-08 — Scripted achievement workers ([#1](https://github.com/spinworks-tech/crafter-oak/issues/1))
 
 **Built.** [`crafteroak/workers.py`](../crafteroak/workers.py): 16 options, one

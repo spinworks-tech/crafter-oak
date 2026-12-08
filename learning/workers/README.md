@@ -55,6 +55,10 @@ is the manager's job (#2). Health is never touched.
 | defeat_skeleton | 1500 | 100% / 98% / 90% | 115/120 | 56 [32, 97] | dead 5 |
 | wake_up | 300 | 90% / 82% / 82% | 102/120 | 72 [70, 74] | dead 18 |
 
+Measured before three small worker fixes made during #2 (crafting refused on
+the map's top/left edge, where the env cannot see a table; cells under arrows
+left unknown; a bounds check in `WakeUp`). Each only removes a failure case.
+
 ## Failure modes
 
 - **`wake_up` deaths (18/120).** A sleeping player takes 7 per zombie hit and

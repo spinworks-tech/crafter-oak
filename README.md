@@ -72,6 +72,7 @@ scripts/download_data.sh                              # 2.4 GB into data/
 crafteroak/data.py    episode loader, achievement-unlock segmentation, action remap
 crafteroak/stats.py   dataset summary (the tables above)
 crafteroak/workers.py scripted achievement options: termination, masks, policy
+crafteroak/manager.py scripted tech-tree manager over the workers
 learning/             one folder per evaluated run, with its table and failure modes
 docs/progress.md      dated log of results so far
 scripts/              download_data.sh
@@ -81,7 +82,9 @@ wiki/                 source of the GitHub wiki pages
 
 ## Status
 
-Scripted achievement workers are done: 16 options, 11 succeed in 120/120
-fresh worlds, the weakest (`defeat_zombie`, `wake_up`) in 83–85%. Next is the
-scripted manager and the first benchmark row. Dated results are in
-[docs/progress.md](docs/progress.md); the plan is in the wiki.
+The scripted OaK agent (16 achievement-terminated workers under a tech-tree
+manager, no reward) unlocks a median of 16 achievements per episode, against
+5 for adults per episode, 12 for adults over a whole session, and 7 for the
+best DQN. It is hand-written, so it is a reference point, not a learning
+result. Dated results are in [docs/progress.md](docs/progress.md); the plan is
+in the wiki.

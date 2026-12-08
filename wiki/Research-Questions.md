@@ -14,7 +14,22 @@ The paper's own result is the starting point: adults out-explored children, and 
 
 **Answered when** there is one table with rows {random, DQN×3 (from the logs), scripted OaK, learned OaK, children, adults} and columns {achievements, entropy, information gain, empowerment}, and the sample-efficiency ratio agent/adult is stated.
 
-**Status.** Not started. The scripted manager is the first row to fill.
+**Table so far.** Achievements per episode, median [q1, q3], ≥ 40 episodes. Exploration scores wait on the metrics CLI ([#4](https://github.com/spinworks-tech/crafter-oak/issues/4)).
+
+| row | achievements | entropy | information gain | empowerment |
+|---|---|---|---|---|
+| random | 3 [1, 3] | | | |
+| DQN extrinsic (final checkpoint) | 7 [6, 8] | | | |
+| DQN NovelD (final checkpoint) | 4 [2, 6] | | | |
+| DQN APT (final checkpoint) | 0 [0, 1] | | | |
+| **scripted OaK** (one life, ≤ 5,000 steps) | **16 [15, 16]** | | | |
+| learned OaK | | | | |
+| children, per episode / whole session | 4 [2, 6] / 10 [8, 11] | | | |
+| adults, per episode / whole session | 5 [4, 7] / 12 [11, 14] | | | |
+
+Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes, median episode 598 steps. It is hand-written with full knowledge of the rules, so it measures what the options structure plus game knowledge buys, not what an agent can learn. Details, unlock order, action histogram and death causes: [learning/manager](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/manager/README.md).
+
+**Status.** Scripted OaK row filled (2026-12-08). Next rows: exploration scores (#4), learned OaK (#6–#8).
 
 ## Q2. Human priors vs blank slate
 

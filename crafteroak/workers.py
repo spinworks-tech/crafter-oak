@@ -91,7 +91,9 @@ class Game:
         is_obj = win > len(MAT)
         # An object hides the material under it: keep what we knew, else assume
         # the material that kind of object stands on.
-        under = np.where(np.isin(win, [OBJ['skeleton'], OBJ['arrow']]), MAT['path'], MAT['grass'])
+        # Arrows also fly over water and lava, so under an arrow stays unknown.
+        under = np.where(win == OBJ['skeleton'], MAT['path'],
+                         np.where(win == OBJ['arrow'], 0, MAT['grass']))
         self.mem[x0:x1, y0:y1] = np.where(is_obj, np.where(old > 0, old, under), win)
         self.objects = {tuple(int(c) for c in xy): int(self.sem[tuple(xy)])
                         for xy in np.argwhere(is_obj) + (x0, y0)}
@@ -376,7 +378,11 @@ class Make(Worker):
 
     def _at(self, g, c):
         x, y = c
-        box = g.mem[max(x - 1, 0):x + 2, max(y - 1, 0):y + 2]
+        if x < 1 or y < 1:
+            # World.nearby slices [x-1:x+2]; at x=0 or y=0 that starts at -1 and
+            # comes back empty, so the env never sees a table from the top/left edge.
+            return False
+        box = g.mem[x - 1:x + 2, y - 1:y + 2]
         return all((box == m).any() for m in self.near)
 
     def policy(self, g):
@@ -432,7 +438,8 @@ class WakeUp(Worker):
         skel = [xy for xy, k in near.items() if k == OBJ['skeleton']]
         if skel:
             self._spot = None
-            free = [d for d in DIRS if int(g.mem[p[0] + d[0], p[1] + d[1]]) in WALKABLE
+            free = [d for d in DIRS if _inside((p[0] + d[0], p[1] + d[1]), g.mem.shape)
+                    and int(g.mem[p[0] + d[0], p[1] + d[1]]) in WALKABLE
                     and not g.blocked((p[0] + d[0], p[1] + d[1]))]
             if free:
                 far = max(free, key=lambda d: min(abs(p[0] + d[0] - s[0]) + abs(p[1] + d[1] - s[1])
