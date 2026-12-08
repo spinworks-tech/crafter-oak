@@ -42,13 +42,14 @@ def main() -> None:
         tmp = Path(tmp)
         rec_dir = tmp / 'rec' / 'oak_test' / 'seed3'
 
-        # 1. Env ends the episode (length 60): saved on done.
+        # 1. Env ends the episode (length 60): saved on done. Stock's recorder
+        # wraps ours on the same env, so both record the very same steps (two
+        # same-seed envs can diverge: creature balancing iterates a set, #10).
         env = EpisodeRecorder(crafter.Env(seed=3, length=60), rec_dir)
+        stock = StockRecorder(env, tmp / 'stock')
         infos = []
-        play(env, actions, infos)
+        play(stock, actions, infos)
         assert len(env.paths) == 1 and len(infos) == 60
-        stock = StockRecorder(crafter.Env(seed=3, length=60), tmp / 'stock')
-        play(stock, actions)
         ours_raw = dict(np.load(env.paths[0], allow_pickle=False))
         stock_raw = dict(np.load(next((tmp / 'stock').glob('*.npz')), allow_pickle=False))
 
