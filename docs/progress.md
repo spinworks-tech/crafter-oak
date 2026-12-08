@@ -4,6 +4,66 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
+## 2026-12-08 — Behaviour profiles per group, Q3 ([#5](https://github.com/spinworks-tech/crafter-oak/issues/5))
+
+**Built.** [`crafteroak/profiles.py`](../crafteroak/profiles.py): per-episode
+profiles on `load_episode` for any folder of dataset-format logs. They cover:
+- unlock order: first-unlock sequence, steps to each unlock, edit distance
+  between groups;
+- time: asleep / idle / move / `do` / craft shares, blocked moves;
+- space: cells moved, revisit rate, share of the map seen, whole episode and
+  first 200 steps;
+- death: cause and step.
+
+DQN agents are profiled at their final checkpoint (65 episodes each). Tests:
+[`tests/test_profiles.py`](../tests/test_profiles.py). Write-up and all
+tables: wiki Behaviour Profiles.
+
+**Checked.**
+- Death cause: in a live env with the zombie, arrow and lava code
+  instrumented, 600 of 600 random-play deaths are classified to a source
+  that hit on the fatal step. Three fixes came from this check. Arrow deaths at health 1 came out as drain deaths: the arrow is
+  gone after the hit, so the rule now looks for one flying at the player in
+  the frame before. A zombie that hit and despawned in the same step came
+  out as an arrow: a zombie within 2 cells in the frame before now counts.
+  An incoming arrow now wins over an adjacent zombie, which may be on its
+  cooldown.
+- The scripted manager's own death log agrees: zombie 5 vs 4, arrow 25 vs 24,
+  and its 6 "unknown" deaths split into arrow and drain.
+
+| | adults | children | DQN extrinsic | NovelD | APT | random | scripted OaK |
+|---|---|---|---|---|---|---|---|
+| idle | 38% | 45% | 2% | 2% | 0% | 42% | 0% |
+| asleep | 0% | 0% | 17% | 14% | 0% | 19% | 20% |
+| place / make presses | 2% | 2% | 19% | 20% | 52% | 20% | 1% |
+| revisit rate | 0.18 | 0.19 | 0.37 | 0.38 | 0.00 | 0.47 | 0.25 |
+| map seen, first 200 steps | 8.0% | 6.9% | 5.7% | 5.8% | 2.4% | 3.3% | 16.0% |
+| main death | zombie 67% | zombie 64% | vitals 51% | vitals 35% | vitals 51% | vitals 46% | arrow 60% (35% die) |
+
+**Learned.** The six largest human-vs-agent divergences, with the hypothesis
+for each:
+- **Opening (reward).** DQN opens with sapling and plant; humans open with
+  wood → table → tools. On the first three unlocks DQN is 0.89 from adults,
+  against 0.62 between adults.
+- **Sleep (reward + budget).** DQN sleeps 17% of steps; the median human
+  never sleeps.
+- **Death (reward).** Humans die fighting zombies at about step 200. DQN dies
+  of thirst at steps 340–410, the timeline of a drink meter it never refills
+  (2 drinks per episode), or of arrows.
+- **Failed recipes (perception + reward).** DQN spends 19% of steps pressing
+  recipes that fail.
+- **Back and forth (perception).** DQN revisits cells twice as often as
+  humans, and sees less of the map in 200 steps despite humans idling 40%
+  of the time.
+- **Idling (budget).** Humans idle about 40% of steps (real-time play).
+
+Scripted OaK plays the adults' most common opening every time: on the first
+three unlocks it is closer to adults (0.55) than adults are to each other.
+Nothing else in its profile looks human.
+
+**Next.** The learned OaK row: [#6](https://github.com/spinworks-tech/crafter-oak/issues/6)
+(behaviour-cloned workers), whose profile goes into the same tables.
+
 ## 2026-12-08 — Exploration metrics: entropy, information gain, empowerment ([#4](https://github.com/spinworks-tech/crafter-oak/issues/4))
 
 **Built.** [`crafteroak/metrics.py`](../crafteroak/metrics.py): the paper's

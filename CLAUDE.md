@@ -53,6 +53,11 @@ designing rewards here.
   reset state from `env._sem_view()` / `env._player`.
 - Sleeping players take 7 per zombie hit and wake only when hurt; arrows fly
   over water and lava.
+- `semantic` (env and logs) is the whole 64×64 map, not the 9×7 view: "was X
+  on screen" needs a window around `player_pos` (x±4, y±3).
+- Objects update from a snapshot list, and an arrow removes itself when it
+  hits, so the arrow that killed the player is visible only in the frame
+  before (`profiles.death_cause`).
 
 ## Conventions carried over from gta1-gym
 

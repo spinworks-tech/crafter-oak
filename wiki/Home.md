@@ -5,6 +5,7 @@ Options (OaK) agents in [simplified Crafter](https://github.com/alyd/simple-craf
 Pages:
 
 - [Research Questions](Research-Questions): the four open questions this repo exists to answer, with what "answered" would look like for each.
+- [Behaviour Profiles](Behaviour-Profiles): how each group plays (order, time, space, death) and where agents diverge from people (Q3).
 - [Dataset](Dataset): what the human and agent logs contain, how big they are, and the traps in them.
 - [Approach](Approach): how the gta1-gym options architecture maps onto Crafter, and the planned order of work.
 

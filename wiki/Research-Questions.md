@@ -62,7 +62,15 @@ Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes
 
 **Answered when** there is a behaviour profile per group (adult, child, DQN, OaK scripted, OaK learned) and a short list of the largest divergences, each with a hypothesis about its cause (reward, budget, perception, or option set).
 
-**Status.** Not started. Depends on Q1 for the agent logs.
+**Status.** Profiles for adults, children, the three DQN agents, random and scripted OaK, with seven divergences and hypotheses, are on [Behaviour Profiles](Behaviour-Profiles) (2026-12-08, [#5](https://github.com/spinworks-tech/crafter-oak/issues/5)). The largest divergences:
+- Agents open with sapling and plant; humans open with wood and tools (reward).
+- Agents sleep; humans almost never do (reward + budget).
+- Humans die fighting zombies; agents die of thirst and arrows (reward).
+- Agents press recipes that cannot work (perception + reward).
+- Agents walk back and forth (perception).
+- Humans idle 40% of the time (budget).
+
+The learned OaK row is still to add (#6–#8).
 
 ## Q4. Making the agent play like an adult, or like a child
 

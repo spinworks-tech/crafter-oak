@@ -81,6 +81,7 @@ crafteroak/workers.py scripted achievement options: termination, masks, policy
 crafteroak/manager.py scripted tech-tree manager over the workers
 crafteroak/recorder.py env wrapper that saves our episodes in the dataset's npz format
 crafteroak/metrics.py the paper's entropy, information gain and empowerment, per participant
+crafteroak/profiles.py behaviour profiles per group: unlock order, time, space, death cause
 learning/             one folder per evaluated run, with its table and failure modes
 docs/progress.md      dated log of results so far
 scripts/              download_data.sh
