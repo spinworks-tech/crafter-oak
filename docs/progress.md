@@ -4,6 +4,57 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
+## 2026-12-08 — Exploration metrics: entropy, information gain, empowerment ([#4](https://github.com/spinworks-tech/crafter-oak/issues/4))
+
+**Built.** [`crafteroak/metrics.py`](../crafteroak/metrics.py): the paper's
+three scores on `load_episode`, per participant, with a CLI that takes any
+episode folder, `--group` filters and `--curves E` for per-episode medians.
+DQN seeds are cut to 25 episodes spread over training, as in the paper.
+Tests: [`tests/test_metrics.py`](../tests/test_metrics.py).
+
+**Checked against the reference code.** On a child and a DQN seed, the
+transition tables, entropy and information gain are identical to the
+`examples/` scripts. Empowerment follows the paper's text instead of the
+shipped `empowerment.py`. That script hands Blahut-Arimoto the transposed
+channel (maximising over next states rather than actions) and gives untried
+actions a near-zero row where the paper says uniform. The reduced per-state
+channel used here, (tried actions + 1) × (seen next states + 1), equals the
+full dense one on random tables. The arrow-pixel facing matches the live
+env's `player.facing` on every awake frame.
+
+| group | entropy | information gain | empowerment |
+|---|---|---|---|
+| random | 1.77 [1.69, 1.93] | 0.14 [0.13, 0.18] | 39 [30, 42] |
+| APT | 3.00 [2.82, 3.22] | 0.14 [0.12, 0.15] | 93 [75, 100] |
+| NovelD | 3.64 [3.56, 3.82] | 0.20 [0.19, 0.22] | 151 [144, 170] |
+| extrinsic DQN | 3.78 [3.63, 3.88] | 0.18 [0.17, 0.19] | 188 [170, 228] |
+| children | 3.88 [3.74, 4.42] | 0.40 [0.37, 0.44] | 80 [60, 130] |
+| adults | 4.96 [4.71, 5.25] | 0.41 [0.37, 0.43] | 269 [208, 323] |
+| scripted OaK (3 seeds × 25 eps) | 4.95 [4.85, 4.95] | 0.16 [0.15, 0.17] | 570 [545, 578] |
+
+**Reproduced.** The paper gives orderings, not numbers, and every one it
+states holds:
+- Adults are top on all three scores.
+- Children's information gain is on par with adults'.
+- Children's entropy is at least the agents'.
+- NovelD and extrinsic DQN are comparable to each other and beat children on
+  empowerment.
+- NovelD has more information gain than extrinsic DQN.
+- APT is the worst RL agent on everything.
+
+Curve shapes match too: entropy rises and then flattens, and empowerment
+grows about linearly. Humans' information gain per episode falls but stays
+about 2× the agents'. Write-up: wiki Dataset page.
+
+**Learned.** Scripted OaK has adult-level entropy and twice adult
+empowerment, but information gain at the DQN level. It never tries actions
+that it knows do nothing, which is the behaviour this score rewards in
+humans. The empowerment lead is partly episode length (about 650 vs about
+220 steps), because the score sums over states seen. A step-matched
+comparison is still to do.
+
+**Next.** Q1 now needs the learned OaK row.
+
 ## 2026-12-08 — Recorder in the dataset's npz format ([#3](https://github.com/spinworks-tech/crafter-oak/issues/3))
 
 **Built.** [`crafteroak/recorder.py`](../crafteroak/recorder.py): `EpisodeRecorder(env, dir)`

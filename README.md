@@ -67,6 +67,9 @@ scripts/download_data.sh                              # 2.4 GB into data/
 # record the scripted agent in the same format, then summarise it with the same tool
 .venv/bin/python learning/manager/eval_manager.py --record runs/rec
 .venv/bin/python -m crafteroak.stats runs/rec --agents
+# the paper's exploration scores (entropy, information gain, empowerment), any folder
+.venv/bin/python -m crafteroak.metrics data/humans_in_crafter_data --curves 12
+.venv/bin/python -m crafteroak.metrics runs/rec
 ```
 
 ## Layout
@@ -77,6 +80,7 @@ crafteroak/stats.py   dataset summary (the tables above)
 crafteroak/workers.py scripted achievement options: termination, masks, policy
 crafteroak/manager.py scripted tech-tree manager over the workers
 crafteroak/recorder.py env wrapper that saves our episodes in the dataset's npz format
+crafteroak/metrics.py the paper's entropy, information gain and empowerment, per participant
 learning/             one folder per evaluated run, with its table and failure modes
 docs/progress.md      dated log of results so far
 scripts/              download_data.sh

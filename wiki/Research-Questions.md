@@ -14,18 +14,20 @@ The paper's own result is the starting point: adults out-explored children, and 
 
 **Answered when** there is one table with rows {random, DQN×3 (from the logs), scripted OaK, learned OaK, children, adults} and columns {achievements, entropy, information gain, empowerment}, and the sample-efficiency ratio agent/adult is stated.
 
-**Table so far.** Achievements per episode, median [q1, q3], ≥ 40 episodes. Exploration scores wait on the metrics CLI ([#4](https://github.com/spinworks-tech/crafter-oak/issues/4)).
+**Table so far.** Achievements per episode, median [q1, q3], ≥ 40 episodes. Exploration scores come from `python -m crafteroak.metrics` ([#4](https://github.com/spinworks-tech/crafter-oak/issues/4), method on the [Dataset](Dataset#exploration-scores) page). They are per participant, median [q1, q3]: a person, a random-agent folder, or one seed cut to 25 episodes (spread over training for DQN). Entropy is in nats; empowerment is in bits summed over states.
 
 | row | achievements | entropy | information gain | empowerment |
 |---|---|---|---|---|
-| random | 3 [1, 3] | | | |
-| DQN extrinsic (final checkpoint) | 7 [6, 8] | | | |
-| DQN NovelD (final checkpoint) | 4 [2, 6] | | | |
-| DQN APT (final checkpoint) | 0 [0, 1] | | | |
-| **scripted OaK** (one life, ≤ 5,000 steps) | **16 [15, 16]** | | | |
+| random | 3 [1, 3] | 1.77 [1.69, 1.93] | 0.14 [0.13, 0.18] | 39 [30, 42] |
+| DQN extrinsic (achievements: final checkpoint) | 7 [6, 8] | 3.78 [3.63, 3.88] | 0.18 [0.17, 0.19] | 188 [170, 228] |
+| DQN NovelD (achievements: final checkpoint) | 4 [2, 6] | 3.64 [3.56, 3.82] | 0.20 [0.19, 0.22] | 151 [144, 170] |
+| DQN APT (achievements: final checkpoint) | 0 [0, 1] | 3.00 [2.82, 3.22] | 0.14 [0.12, 0.15] | 93 [75, 100] |
+| **scripted OaK** (one life, ≤ 5,000 steps; 3 seeds) | **16 [15, 16]** | 4.95 [4.85, 4.95] | 0.16 [0.15, 0.17] | 570 [545, 578] |
 | learned OaK | | | | |
-| children, per episode / whole session | 4 [2, 6] / 10 [8, 11] | | | |
-| adults, per episode / whole session | 5 [4, 7] / 12 [11, 14] | | | |
+| children, per episode / whole session | 4 [2, 6] / 10 [8, 11] | 3.88 [3.74, 4.42] | 0.40 [0.37, 0.44] | 80 [60, 130] |
+| adults, per episode / whole session | 5 [4, 7] / 12 [11, 14] | 4.96 [4.71, 5.25] | 0.41 [0.37, 0.43] | 269 [208, 323] |
+
+Scripted OaK matches adults on entropy and has about twice their empowerment. Its information gain is at the DQN level, under half the humans': it repeats the same (state, action) pairs instead of trying new actions. Part of the empowerment gap is episode length: about 650 steps per OaK episode against about 220 per human episode, and empowerment sums over the states seen.
 
 Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes, median episode 598 steps. It is hand-written with full knowledge of the rules, so it measures what the options structure plus game knowledge buys, not what an agent can learn. Details, unlock order, action histogram and death causes: [learning/manager](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/manager/README.md).
 
