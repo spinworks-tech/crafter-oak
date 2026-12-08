@@ -71,6 +71,9 @@ scripts/download_data.sh                              # 2.4 GB into data/
 ```
 crafteroak/data.py    episode loader, achievement-unlock segmentation, action remap
 crafteroak/stats.py   dataset summary (the tables above)
+crafteroak/workers.py scripted achievement options: termination, masks, policy
+learning/             one folder per evaluated run, with its table and failure modes
+docs/progress.md      dated log of results so far
 scripts/              download_data.sh
 tests/                plain-python tests, no pytest
 wiki/                 source of the GitHub wiki pages
@@ -78,7 +81,7 @@ wiki/                 source of the GitHub wiki pages
 
 ## Status
 
-2026-12-04: dataset loader and summary only. No agent yet. The plan, in
-order: a scripted tech-tree manager over achievement-terminated options as
-the baseline, the paper's exploration metrics as a second evaluation axis,
-then human-seeded learned workers. See the wiki.
+Scripted achievement workers are done: 16 options, 11 succeed in 120/120
+fresh worlds, the weakest (`defeat_zombie`, `wake_up`) in 83–85%. Next is the
+scripted manager and the first benchmark row. Dated results are in
+[docs/progress.md](docs/progress.md); the plan is in the wiki.
