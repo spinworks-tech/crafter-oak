@@ -4,6 +4,20 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
+## Where things stand (2026-12-09)
+
+| question | status | headline |
+|---|---|---|
+| Q1 benchmark | scripted and learned OaK rows filled | scripted OaK 16 achievements per life; learned OaK 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
+| Q2 human priors | method 1 done (#6, #11); methods 2-3 open (#7) | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none; +1 achievement per life under the manager |
+| Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
+| Q4 adult vs child | not started (#9) | group split of the data is ready |
+
+Done: #1-#6, #10, #11. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
+(learned workers under the manager), [#7](https://github.com/spinworks-tech/crafter-oak/issues/7)
+(manager prior), [#8](https://github.com/spinworks-tech/crafter-oak/issues/8)
+(learned manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4).
+
 ## 2026-12-09 — Learned workers with memory, and the learned OaK rows ([#11](https://github.com/spinworks-tech/crafter-oak/issues/11))
 
 **Built.**
@@ -48,9 +62,11 @@ wood and eat_cow and has a higher ceiling on zombie; make_stone_pickaxe
   over scratch, with 2-3× the pickaxe, stone and zombie rates. It does not
   make the unlock order more human; the manager sets that.
 
-**Next.** [#7](https://github.com/spinworks-tech/crafter-oak/issues/7) (manager
-prior). Fixing crafting transfer (train make_* from manager-like starts)
-would likely add more achievements than any worker change.
+**Next.** [#12](https://github.com/spinworks-tech/crafter-oak/issues/12):
+train workers from the states where the manager calls them, and try a
+better map encoding. Then [#7](https://github.com/spinworks-tech/crafter-oak/issues/7)
+(manager prior, first with the scripted manager's order replaced by the
+human one).
 
 ## 2026-12-09 — Behaviour-cloned vs from-scratch workers, Q2 method 1 ([#6](https://github.com/spinworks-tech/crafter-oak/issues/6))
 

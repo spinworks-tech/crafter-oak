@@ -91,15 +91,29 @@ wiki/                 source of the GitHub wiki pages
 
 ## Status
 
-The scripted OaK agent (16 achievement-terminated workers under a tech-tree
-manager, no reward) unlocks a median of 16 achievements per episode, against
-5 for adults per episode, 12 for adults over a whole session, and 7 for the
-best DQN. It is hand-written, so it is a reference point, not a learning
-result. Learned workers (PPO, 300k steps each) initialised by behaviour
-cloning from human segments learn faster than from scratch on 6 of 16
-workers, end higher on 2 (eat_cow, defeat_zombie), and lower on none
-([learning/bc_workers](learning/bc_workers/README.md)). Under the same
-manager, the learned workers reach 6 achievements per life (BC + RL) and 5
-(scratch); giving them a remembered map as a flat input made both worse
-([learning/manager](learning/manager/README.md#learned-workers-under-the-manager-11-2026-12-09)). Dated results are in [docs/progress.md](docs/progress.md); the plan is
-in the wiki.
+Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
+
+| agent | achievements |
+|---|---|
+| scripted OaK (hand-written workers, tech-tree manager, no reward) | 16 [15, 16] |
+| DQN extrinsic, 1M steps (from the dataset) | 7 [6, 8] |
+| learned OaK, behaviour-cloned + PPO workers | 6 [5, 9] |
+| adults, per episode / whole session | 5 [4, 7] / 12 [11, 14] |
+| learned OaK, PPO-from-scratch workers | 5 [4, 6] |
+
+- **Q1 benchmark:** done for scripted and learned OaK. The options structure
+  with scripted workers beats everything; with learned workers it is at the
+  DQN and human-per-episode level.
+- **Q2 human priors:** method 1 done. Cloning workers from human play speeds
+  6 of 16 workers, raises 2 ceilings (eat_cow, defeat_zombie), lowers none,
+  and adds one achievement per life
+  ([learning/bc_workers](learning/bc_workers/README.md)). A remembered map
+  given as a flat input made workers worse. Methods 2-3 are open.
+- **Q3 behaviour:** profiles and eight human-vs-agent divergences for every
+  group ([wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Behaviour-Profiles)).
+- **Q4 adult vs child:** not started.
+- **Next:** make learned workers work from the states the manager calls
+  them in ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12)),
+  then the human manager prior ([#7](https://github.com/spinworks-tech/crafter-oak/issues/7)).
+
+Dated results are in [docs/progress.md](docs/progress.md); the plan is in the wiki.
