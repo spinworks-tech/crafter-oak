@@ -1,0 +1,219 @@
+"""GIFs for the results announcements (docs/media/).
+
+Two sources: recorded episodes (runs/rec, the human dataset), upscaled from
+64x64, and live worker runs on the evaluation worlds, rendered at full size.
+Every clip is one example; captions carry the aggregate numbers.
+
+    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py
+"""
+from __future__ import annotations
+
+import pickle
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import crafter  # noqa: E402
+
+from crafteroak.data import ACHIEVEMENTS, STOCK_ACTIONS  # noqa: E402
+from crafteroak.imitation import obs_dim  # noqa: E402
+from crafteroak.learned import LearnedWorker, Policy, WorkerEnv  # noqa: E402
+from crafteroak.workers import fixture, make_workers, run  # noqa: E402
+
+OUT = Path('docs/media')
+SIZE = 256
+BAR = 40
+
+
+def _font():
+    try:
+        return ImageFont.load_default(size=14)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def panel(frame: np.ndarray, title: str, note: str = '') -> Image.Image:
+    img = Image.fromarray(frame).resize((SIZE, SIZE), Image.NEAREST)
+    out = Image.new('RGB', (SIZE, SIZE + BAR), (24, 24, 24))
+    out.paste(img, (0, BAR))
+    d = ImageDraw.Draw(out)
+    d.text((6, 3), title, fill=(255, 255, 255), font=_font())
+    d.text((6, 21), note, fill=(255, 210, 90), font=_font())
+    return out
+
+
+def side(*panels: Image.Image) -> Image.Image:
+    out = Image.new('RGB', (sum(p.width for p in panels) + 8 * (len(panels) - 1), panels[0].height),
+                    (0, 0, 0))
+    x = 0
+    for p in panels:
+        out.paste(p, (x, 0))
+        x += p.width + 8
+    return out
+
+
+def save(frames: list[Image.Image], name: str, ms: int = 90, hold: int = 15) -> None:
+    frames = frames + [frames[-1]] * hold
+    pal = [f.convert('P', palette=Image.ADAPTIVE, colors=128) for f in frames]
+    pal[0].save(OUT / name, save_all=True, append_images=pal[1:], duration=ms, loop=0, optimize=True)
+    print(name, len(frames), 'frames', f'{(OUT / name).stat().st_size / 1e6:.1f} MB')
+
+
+# -- recorded episodes --------------------------------------------------------
+
+def episode(path: Path):
+    d = np.load(path, allow_pickle=True)
+    ach = np.stack([d[f'achievement_{k}'] for k in ACHIEVEMENTS], 1)
+    return d['image'][1:], d['action'][1:], ach[1:]
+
+
+def unlock_notes(ach: np.ndarray) -> list[str]:
+    notes, last = [], ''
+    prev = np.zeros(ach.shape[1])
+    for row in ach:
+        new = [ACHIEVEMENTS[i] for i in np.nonzero(row > prev)[0]]
+        if new:
+            last = '+ ' + ', '.join(new)
+        notes.append(last)
+        prev = np.maximum(prev, row)
+    return notes
+
+
+def scripted_full() -> None:
+    paths = sorted(Path('runs/rec/oak_scripted/seed0').glob('*-ach16-*.npz'),
+                   key=lambda p: int(p.stem.split('len')[1]))
+    img, _, ach = episode(paths[len(paths) // 2])     # median length, not the best run
+    notes = unlock_notes(ach)
+    frames = [panel(img[t], f'scripted OaK  step {t}  {int((ach[t] > 0).sum())}/22', notes[t])
+              for t in range(0, len(img), 5)]
+    save(frames, 'scripted_oak_16.gif', ms=70)
+
+
+def adult_opening() -> None:
+    """An adult episode whose first three unlocks are wood, table, pickaxe, next to scripted OaK."""
+    root = Path('data/humans_in_crafter_data/gameplay_logs')
+    best = None
+    for p in sorted(root.rglob('*.npz')):
+        if 'trial' in p.parent.name or 'adult' not in str(p):
+            continue
+        img, act, ach = episode(p)
+        firsts = sorted((int(np.argmax(ach[:, i] > 0)), ACHIEVEMENTS[i])
+                        for i in range(ach.shape[1]) if ach[-1, i] > 0)
+        names = [n for _, n in firsts[:3]]
+        if names == ['collect_wood', 'place_table', 'make_wood_pickaxe'] and firsts[2][0] < 160:
+            best = (p, img, ach, firsts[2][0])
+            break
+    assert best, 'no adult opening found'
+    _, himg, hach, hend = best
+    spath = sorted(Path('runs/rec/oak_scripted/seed0').glob('*.npz'))[0]
+    simg, _, sach = episode(spath)
+    hn, sn = unlock_notes(hach), unlock_notes(sach)
+    T = min(hend + 20, len(himg))
+    frames = [side(panel(himg[t], f'adult (human)  step {t}', hn[t]),
+                   panel(simg[min(t, len(simg) - 1)], f'scripted OaK  step {t}', sn[min(t, len(simg) - 1)]))
+              for t in range(0, T, 2)]
+    save(frames, 'opening_adult_vs_oak.gif', ms=90)
+
+
+def failed_recipes() -> None:
+    """The longest run of make_* presses in a learned OaK (BC + RL) episode."""
+    best = (0, None, 0)
+    for p in sorted(Path('runs/rec/oakbc/seed0').glob('*.npz')):
+        _, act, _ = episode(p)
+        is_make = np.array([STOCK_ACTIONS[a].startswith('make') for a in act])
+        run_len, start, i = 0, 0, 0
+        while i < len(is_make):
+            j = i
+            while j < len(is_make) and (is_make[j] or STOCK_ACTIONS[act[j]].startswith('move')) and \
+                    is_make[i:j + 1].mean() > 0.5:
+                j += 1
+            if j - i > best[0]:
+                best = (j - i, p, i)
+            i = max(j, i + 1)
+    n, p, s = best
+    img, act, ach = episode(p)
+    lo, hi = max(s - 10, 0), min(s + n + 10, len(img))
+    frames = [panel(img[t], f'learned OaK (BC + RL)  step {t}', f'pressed: {STOCK_ACTIONS[act[t]]}')
+              for t in range(lo, hi)]
+    save(frames, 'learned_failed_recipes.gif', ms=110)
+
+
+# -- live worker runs ----------------------------------------------------------
+
+def _render(env) -> np.ndarray:
+    env._size = np.array((SIZE, SIZE))   # render() reads size from here
+    return crafter.Env.render(env)
+
+
+def live(name: str, net_path: Path | None, world: bytes, seed: int) -> tuple[list[np.ndarray], str, int]:
+    we = WorkerEnv(name, [world], seed, reseed=False)
+    env = pickle.loads(world)
+    we.g.attach(env)
+    fixture(we.g, name)
+    base = make_workers(seed)[name]
+    if net_path is None:
+        w = base
+    else:
+        state = torch.load(net_path)
+        net = Policy(memory=state['actor.0.weight'].shape[1] == obs_dim(True))
+        net.load_state_dict(state)
+        w = LearnedWorker(base, net, seed=seed, greedy=False)
+    frames = [_render(env)]
+
+    def hook(g):
+        we.hook(g)
+        frames.append(_render(g.env))
+    status, steps = run(we.g, w, hook=hook)
+    return frames, status, steps
+
+
+def duel(name: str, a: tuple[str, Path], b: tuple[str, Path], out: str, want) -> None:
+    """Pick the first eval world where ``want(result_a, result_b)`` holds, render both."""
+    pool = pickle.load(open('runs/imitation/worlds_eval_s0.pkl', 'rb'))
+    for i, world in enumerate(pool):
+        ra = live(name, a[1], world, 1000 + i)
+        rb = live(name, b[1], world, 1000 + i)
+        if want(ra, rb):
+            break
+    else:
+        raise RuntimeError(f'no world fits for {out}')
+    T = max(len(ra[0]), len(rb[0]))
+    frames = []
+    for t in range(0, T, 2):
+        pa = []
+        for label, (fr, status, steps) in ((a[0], ra), (b[0], rb)):
+            k = min(t, len(fr) - 1)
+            note = f'{status} after {steps} steps' if k == len(fr) - 1 else ''
+            pa.append(panel(fr[k], f'{label}  step {k}', note))
+        frames.append(side(*pa))
+    print(out, 'world', i, a[0], ra[1:], b[0], rb[1:])
+    save(frames, out, ms=60)
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    torch.set_num_threads(1)
+    rl, rlm = Path('runs/imitation/rl'), Path('runs/imitation/rl_mem')
+    which = set(sys.argv[1:]) or {'full', 'opening', 'recipes', 'cow', 'memory'}
+    if 'full' in which:
+        scripted_full()
+    if 'opening' in which:
+        adult_opening()
+    if 'recipes' in which:
+        failed_recipes()
+    if 'cow' in which:
+        duel('eat_cow', ('BC + RL', rl / 'bc/eat_cow_s0.pt'), ('scratch', rl / 'scratch/eat_cow_s0.pt'),
+             'cow_bc_vs_scratch.gif',
+             lambda a, b: a[1] == 'success' and a[2] < 60 and (b[1] != 'success' or b[2] > 3 * a[2]))
+    if 'memory' in which:
+        duel('eat_cow', ('reactive', rl / 'scratch/eat_cow_s0.pt'), ('with memory', rlm / 'scratch/eat_cow_s0.pt'),
+             'cow_memory_collapse.gif',
+             lambda a, b: a[1] == 'success' and a[2] < 80 and b[1] != 'success')
+
+
+if __name__ == '__main__':
+    main()
