@@ -23,7 +23,10 @@ The paper's own result is the starting point: adults out-explored children, and 
 | DQN NovelD (achievements: final checkpoint) | 4 [2, 6] | 3.64 [3.56, 3.82] | 0.20 [0.19, 0.22] | 151 [144, 170] |
 | DQN APT (achievements: final checkpoint) | 0 [0, 1] | 3.00 [2.82, 3.22] | 0.14 [0.12, 0.15] | 93 [75, 100] |
 | **scripted OaK** (one life, ≤ 5,000 steps; 3 seeds) | **16 [15, 16]** | 4.95 [4.85, 4.95] | 0.16 [0.15, 0.17] | 570 [545, 578] |
-| learned OaK | | | | |
+| **learned OaK, BC + RL** (one life; 3 seeds; workers 16 × 300k PPO steps) | **6 [5, 9]** | 4.78 [4.73, 4.98] | 0.18 [0.16, 0.19] | 490 [481, 547] |
+| learned OaK, scratch (same budget) | 5 [4, 6] | 4.73 [4.64, 4.73] | 0.18 [0.18, 0.19] | 330 [323, 347] |
+| learned OaK, BC + RL, with memory | 5 [4, 6] | 3.94 [3.90, 4.01] | 0.13 [0.13, 0.14] | 223 [216, 236] |
+| learned OaK, scratch, with memory | 4 [3, 6] | 4.17 [4.12, 4.34] | 0.15 [0.15, 0.16] | 234 [230, 246] |
 | children, per episode / whole session | 4 [2, 6] / 10 [8, 11] | 3.88 [3.74, 4.42] | 0.40 [0.37, 0.44] | 80 [60, 130] |
 | adults, per episode / whole session | 5 [4, 7] / 12 [11, 14] | 4.96 [4.71, 5.25] | 0.41 [0.37, 0.43] | 269 [208, 323] |
 
@@ -31,7 +34,9 @@ Scripted OaK matches adults on entropy and has about twice their empowerment. It
 
 Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes, median episode 598 steps. It is hand-written with full knowledge of the rules, so it measures what the options structure plus game knowledge buys, not what an agent can learn. Details, unlock order, action histogram and death causes: [learning/manager](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/manager/README.md).
 
-**Status.** Scripted OaK row filled (2026-12-08). Next rows: exploration scores (#4), learned OaK (#6–#8).
+**Learned OaK** is the scripted manager over learned workers (behaviour-cloned + PPO, or PPO from scratch, [#6](https://github.com/spinworks-tech/crafter-oak/issues/6), [#11](https://github.com/spinworks-tech/crafter-oak/issues/11)). The best variant, BC + RL without memory, gets 6 [5, 9] achievements per life: above adults per episode (5 [4, 7]) and below extrinsic DQN's final checkpoint (7 [6, 8]). Its exploration scores are at the scripted level for entropy and empowerment and at the DQN level for information gain. Its training cost is 16 workers × 300k = 4.8M env steps plus the human data, against 1M for DQN, so on sample efficiency it does not beat DQN. Against adults, who reach 12 [11, 14] over a ~5,000-step session, it is roughly 1,000× less sample-efficient. The gap to scripted OaK (16) is mostly crafting under the manager: the make_* workers were trained with the table 2-5 cells away and fail when it is further. Memory, as a 15×15 one-hot map window, makes every variant worse. Details: [learning/manager](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/manager/README.md#learned-workers-under-the-manager-11-2026-12-09). The learned rows' exploration scores come from a recording made alongside them; the scripted OaK recorded in the same session scores 4.84 [4.78, 4.89], 0.15 [0.15, 0.17], 541 [505, 554].
+
+**Status.** Scripted OaK (2026-12-08) and learned OaK (2026-12-09, #11) rows filled. Q1's answer so far: the options structure with hand-written workers beats every other row; with learned workers it is at the human-per-episode / DQN level, and a learned manager (#7) or better crafting transfer is where the next gain is.
 
 ## Q2. Human priors vs blank slate
 
@@ -47,7 +52,7 @@ Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes
 
 **Answered when** we can say for each injection method whether it speeds learning, raises the ceiling, lowers it, or does nothing, with intervals.
 
-**Status.** Method 1 done (2026-12-09, [#6](https://github.com/spinworks-tech/crafter-oak/issues/6)); methods 2 and 3 not started. Each of the 16 workers was trained twice with PPO for 300k steps per seed (3 seeds × 40 evaluation worlds): once initialised by behaviour cloning on the human segments ending in its achievement, once from scratch. Same mask, termination and sparse success reward in both arms. The rules for each verdict were fixed before the runs.
+**Status.** Method 1 done (2026-12-09, [#6](https://github.com/spinworks-tech/crafter-oak/issues/6); rerun with memory in [#11](https://github.com/spinworks-tech/crafter-oak/issues/11)); methods 2 and 3 not started. Each of the 16 workers was trained twice with PPO for 300k steps per seed (3 seeds × 40 evaluation worlds): once initialised by behaviour cloning on the human segments ending in its achievement, once from scratch. Same mask, termination and sparse success reward in both arms. The rules for each verdict were fixed before the runs.
 
 | verdict | workers |
 |---|---|
@@ -57,6 +62,10 @@ Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes
 | does nothing | collect_sapling, place_table, place_furnace, place_plant, make_wood_pickaxe, make_wood_sword, make_stone_pickaxe, wake_up, collect_iron, defeat_skeleton |
 
 The `noop` share does not matter for workers: dropping noops, collapsing runs of them, or keeping them and masking at inference all give the same behaviour-cloned policies (1,261 / 1,242 / 1,245 successes of 1,920). Human shallowness does not lower any worker's ceiling: with the fixture supplying the pickaxes, the 18 iron segments are a weak prior, not a wrong one. Both learned arms trail the scripted workers on coal, iron, zombies, skeletons and cows; the scripted workers plan on a remembered map and the nets have no memory. Tables and curves: [learning/bc_workers](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/bc_workers/README.md).
+
+**With memory** (#11: both arms also get a 15×15 window of the remembered map), the prior's verdicts mostly hold: faster on collect_wood and eat_cow, a higher ceiling on defeat_zombie (17 vs 3 / 120). One new lowered ceiling, make_stone_pickaxe (110 vs 120), comes from one seed collapsing late in training. Memory itself helps nothing and hurts the creature workers in both arms: eat_cow 113 → 42 (BC + RL) and 102 → 28 (scratch), defeat_zombie 45 → 17 and 20 → 3. BC with memory overfits (held-out accuracy on eat_cow 0.47 → 0.37), and PPO collapses on the moving targets. This says a flat one-hot map into an MLP is the wrong encoding, not that memory is useless.
+
+**Whole agent.** Under the scripted manager, BC-initialised workers give 6 [5, 9] achievements per life against 5 [4, 6] from scratch (Q1 table). The prior's worker-level gains on eat_cow and the tools carry through to the episode.
 
 ## Q3. Learned behaviour vs human behaviour
 
@@ -79,7 +88,7 @@ The `noop` share does not matter for workers: dropping noops, collapsing runs of
 - Agents walk back and forth (perception).
 - Humans idle 40% of the time (budget).
 
-The learned OaK row is still to add (#6–#8).
+Learned OaK profiles (2026-12-09, [#11](https://github.com/spinworks-tech/crafter-oak/issues/11)) are on the same page, with an eighth divergence: the learned agent keeps the human opening but presses recipes that fail (6-15% of steps), walks back and forth more than DQN (revisit rate 0.45-0.57) and dies in every episode. Behaviour-cloned workers do not make the whole episode more human: the unlock order's distance to adults is 0.70 (BC + RL) against 0.69 (scratch), because the manager, not the workers, sets the order.
 
 ## Q4. Making the agent play like an adult, or like a child
 

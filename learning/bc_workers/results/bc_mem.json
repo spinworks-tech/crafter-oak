@@ -1,0 +1,2784 @@
+[
+ {
+  "worker": "collect_sapling",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 4398,
+   "val": 649,
+   "val_loss": 1.3337048292160034,
+   "val_acc": 0.49768874049186707,
+   "epoch": 1
+  },
+  "labels": {
+   "do": 2385,
+   "move_up": 693,
+   "move_left": 703,
+   "move_right": 653,
+   "move_down": 613
+  },
+  "actions": {
+   "do": 570,
+   "move_down": 103,
+   "move_right": 150,
+   "move_up": 100,
+   "move_left": 99
+  },
+  "success": 39,
+  "n": 40,
+  "steps": [
+   16,
+   96,
+   27,
+   40,
+   4,
+   29,
+   4,
+   33,
+   22,
+   41,
+   5,
+   12,
+   9,
+   16,
+   29,
+   11,
+   27,
+   24,
+   15,
+   50,
+   18,
+   18,
+   13,
+   10,
+   2,
+   35,
+   9,
+   4,
+   50,
+   10,
+   89,
+   10,
+   6,
+   50,
+   29,
+   28,
+   38,
+   4,
+   39
+  ],
+  "fails": {
+   "dead": 1
+  }
+ },
+ {
+  "worker": "collect_sapling",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 4419,
+   "val": 628,
+   "val_loss": 1.371222734451294,
+   "val_acc": 0.45382165908813477,
+   "epoch": 1
+  },
+  "labels": {
+   "do": 2385,
+   "move_up": 693,
+   "move_left": 703,
+   "move_right": 653,
+   "move_down": 613
+  },
+  "actions": {
+   "move_up": 97,
+   "do": 403,
+   "move_down": 128,
+   "move_right": 199,
+   "move_left": 86
+  },
+  "success": 39,
+  "n": 40,
+  "steps": [
+   38,
+   8,
+   8,
+   13,
+   8,
+   40,
+   55,
+   2,
+   14,
+   6,
+   108,
+   51,
+   11,
+   23,
+   8,
+   36,
+   38,
+   25,
+   11,
+   2,
+   19,
+   14,
+   11,
+   9,
+   42,
+   14,
+   38,
+   22,
+   9,
+   12,
+   7,
+   15,
+   15,
+   27,
+   34,
+   4,
+   29,
+   19,
+   34
+  ],
+  "fails": {
+   "dead": 1
+  }
+ },
+ {
+  "worker": "collect_stone",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 4755,
+   "val": 714,
+   "val_loss": 1.2410194873809814,
+   "val_acc": 0.46778711676597595,
+   "epoch": 2
+  },
+  "labels": {
+   "do": 1740,
+   "move_right": 953,
+   "move_down": 842,
+   "move_left": 983,
+   "move_up": 951
+  },
+  "actions": {
+   "move_down": 676,
+   "move_left": 670,
+   "do": 351,
+   "move_right": 420,
+   "move_up": 340
+  },
+  "success": 36,
+  "n": 40,
+  "steps": [
+   17,
+   11,
+   57,
+   58,
+   69,
+   8,
+   29,
+   143,
+   125,
+   17,
+   116,
+   25,
+   33,
+   19,
+   33,
+   46,
+   34,
+   83,
+   114,
+   15,
+   13,
+   21,
+   39,
+   20,
+   20,
+   19,
+   69,
+   15,
+   32,
+   15,
+   21,
+   60,
+   203,
+   61,
+   87,
+   21
+  ],
+  "fails": {
+   "dead": 2,
+   "budget": 2
+  }
+ },
+ {
+  "worker": "collect_drink",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 6203,
+   "val": 925,
+   "val_loss": 1.0685901641845703,
+   "val_acc": 0.6237837672233582,
+   "epoch": 2
+  },
+  "labels": {
+   "move_left": 1091,
+   "move_up": 1030,
+   "do": 3002,
+   "move_right": 1056,
+   "move_down": 949
+  },
+  "actions": {
+   "move_up": 337,
+   "do": 337,
+   "move_left": 514,
+   "move_down": 223,
+   "move_right": 127
+  },
+  "success": 38,
+  "n": 40,
+  "steps": [
+   14,
+   12,
+   18,
+   21,
+   43,
+   112,
+   117,
+   7,
+   93,
+   13,
+   17,
+   43,
+   43,
+   25,
+   43,
+   24,
+   32,
+   34,
+   21,
+   36,
+   37,
+   71,
+   25,
+   13,
+   13,
+   20,
+   34,
+   182,
+   9,
+   9,
+   15,
+   31,
+   66,
+   39,
+   47,
+   28,
+   7,
+   26
+  ],
+  "fails": {
+   "dead": 2
+  }
+ },
+ {
+  "worker": "collect_stone",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 4547,
+   "val": 922,
+   "val_loss": 1.398497462272644,
+   "val_acc": 0.39696311950683594,
+   "epoch": 2
+  },
+  "labels": {
+   "do": 1740,
+   "move_right": 953,
+   "move_down": 842,
+   "move_left": 983,
+   "move_up": 951
+  },
+  "actions": {
+   "move_up": 564,
+   "do": 216,
+   "move_down": 390,
+   "move_left": 163,
+   "move_right": 345
+  },
+  "success": 38,
+  "n": 40,
+  "steps": [
+   24,
+   64,
+   18,
+   76,
+   28,
+   16,
+   22,
+   16,
+   31,
+   26,
+   34,
+   18,
+   60,
+   33,
+   28,
+   29,
+   52,
+   12,
+   25,
+   17,
+   24,
+   63,
+   14,
+   14,
+   64,
+   54,
+   22,
+   11,
+   66,
+   41,
+   42,
+   104,
+   49,
+   14,
+   13,
+   27,
+   45,
+   15
+  ],
+  "fails": {
+   "budget": 1,
+   "dead": 1
+  }
+ },
+ {
+  "worker": "collect_drink",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 6190,
+   "val": 938,
+   "val_loss": 1.0582078695297241,
+   "val_acc": 0.6055437326431274,
+   "epoch": 2
+  },
+  "labels": {
+   "move_left": 1091,
+   "move_up": 1030,
+   "do": 3002,
+   "move_right": 1056,
+   "move_down": 949
+  },
+  "actions": {
+   "move_right": 696,
+   "move_down": 305,
+   "do": 362,
+   "move_left": 465,
+   "move_up": 199
+  },
+  "success": 34,
+  "n": 40,
+  "steps": [
+   30,
+   8,
+   121,
+   27,
+   33,
+   61,
+   7,
+   44,
+   22,
+   22,
+   13,
+   12,
+   270,
+   23,
+   73,
+   108,
+   9,
+   62,
+   10,
+   32,
+   54,
+   102,
+   15,
+   41,
+   57,
+   35,
+   18,
+   18,
+   16,
+   29,
+   13,
+   32,
+   41,
+   8
+  ],
+  "fails": {
+   "dead": 5,
+   "budget": 1
+  }
+ },
+ {
+  "worker": "collect_sapling",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 4078,
+   "val": 969,
+   "val_loss": 1.3734054565429688,
+   "val_acc": 0.45820432901382446,
+   "epoch": 1
+  },
+  "labels": {
+   "do": 2385,
+   "move_up": 693,
+   "move_left": 703,
+   "move_right": 653,
+   "move_down": 613
+  },
+  "actions": {
+   "move_right": 83,
+   "move_down": 113,
+   "move_left": 112,
+   "move_up": 170,
+   "do": 364
+  },
+  "success": 38,
+  "n": 40,
+  "steps": [
+   72,
+   8,
+   15,
+   5,
+   3,
+   12,
+   13,
+   23,
+   8,
+   74,
+   2,
+   4,
+   11,
+   28,
+   49,
+   24,
+   9,
+   9,
+   40,
+   20,
+   14,
+   17,
+   2,
+   5,
+   11,
+   8,
+   36,
+   28,
+   5,
+   24,
+   6,
+   54,
+   18,
+   1,
+   9,
+   50,
+   15,
+   13
+  ],
+  "fails": {
+   "dead": 2
+  }
+ },
+ {
+  "worker": "collect_drink",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 5979,
+   "val": 1149,
+   "val_loss": 1.197148084640503,
+   "val_acc": 0.5587467551231384,
+   "epoch": 1
+  },
+  "labels": {
+   "move_left": 1091,
+   "move_up": 1030,
+   "do": 3002,
+   "move_right": 1056,
+   "move_down": 949
+  },
+  "actions": {
+   "move_right": 521,
+   "move_up": 640,
+   "do": 495,
+   "move_left": 490,
+   "move_down": 389
+  },
+  "success": 36,
+  "n": 40,
+  "steps": [
+   173,
+   18,
+   32,
+   27,
+   40,
+   119,
+   24,
+   16,
+   64,
+   47,
+   38,
+   42,
+   63,
+   20,
+   24,
+   67,
+   23,
+   19,
+   48,
+   39,
+   217,
+   180,
+   32,
+   27,
+   243,
+   17,
+   157,
+   10,
+   16,
+   29,
+   165,
+   10,
+   13,
+   44,
+   136,
+   10
+  ],
+  "fails": {
+   "dead": 4
+  }
+ },
+ {
+  "worker": "collect_stone",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 4552,
+   "val": 917,
+   "val_loss": 1.3576253652572632,
+   "val_acc": 0.40021809935569763,
+   "epoch": 1
+  },
+  "labels": {
+   "do": 1740,
+   "move_right": 953,
+   "move_down": 842,
+   "move_left": 983,
+   "move_up": 951
+  },
+  "actions": {
+   "move_right": 731,
+   "move_down": 495,
+   "move_up": 306,
+   "do": 511,
+   "move_left": 868
+  },
+  "success": 36,
+  "n": 40,
+  "steps": [
+   58,
+   139,
+   93,
+   108,
+   22,
+   31,
+   76,
+   24,
+   30,
+   28,
+   54,
+   24,
+   239,
+   20,
+   36,
+   50,
+   86,
+   70,
+   222,
+   106,
+   45,
+   182,
+   20,
+   58,
+   108,
+   22,
+   77,
+   54,
+   43,
+   14,
+   50,
+   19,
+   79,
+   162,
+   18,
+   36
+  ],
+  "fails": {
+   "budget": 1,
+   "dead": 3
+  }
+ },
+ {
+  "worker": "collect_coal",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 928,
+   "val": 228,
+   "val_loss": 1.4869486093521118,
+   "val_acc": 0.38596490025520325,
+   "epoch": 1
+  },
+  "labels": {
+   "do": 344,
+   "move_down": 205,
+   "move_right": 220,
+   "move_left": 187,
+   "move_up": 200
+  },
+  "actions": {
+   "move_right": 1942,
+   "move_down": 1667,
+   "move_up": 982,
+   "do": 1774,
+   "move_left": 967
+  },
+  "success": 14,
+  "n": 40,
+  "steps": [
+   154,
+   169,
+   254,
+   42,
+   227,
+   90,
+   260,
+   217,
+   33,
+   198,
+   151,
+   29,
+   145,
+   175
+  ],
+  "fails": {
+   "dead": 23,
+   "budget": 3
+  }
+ },
+ {
+  "worker": "collect_coal",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 967,
+   "val": 189,
+   "val_loss": 1.4446015357971191,
+   "val_acc": 0.32275131344795227,
+   "epoch": 1
+  },
+  "labels": {
+   "do": 344,
+   "move_down": 205,
+   "move_right": 220,
+   "move_left": 187,
+   "move_up": 200
+  },
+  "actions": {
+   "move_up": 1040,
+   "move_left": 816,
+   "do": 1194,
+   "move_down": 2477,
+   "move_right": 1501
+  },
+  "success": 13,
+  "n": 40,
+  "steps": [
+   117,
+   62,
+   27,
+   28,
+   31,
+   63,
+   152,
+   56,
+   87,
+   166,
+   120,
+   59,
+   134
+  ],
+  "fails": {
+   "budget": 6,
+   "dead": 21
+  }
+ },
+ {
+  "worker": "collect_coal",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 961,
+   "val": 195,
+   "val_loss": 1.5159287452697754,
+   "val_acc": 0.3025641143321991,
+   "epoch": 1
+  },
+  "labels": {
+   "do": 344,
+   "move_down": 205,
+   "move_right": 220,
+   "move_left": 187,
+   "move_up": 200
+  },
+  "actions": {
+   "move_right": 2286,
+   "move_down": 1315,
+   "move_up": 1364,
+   "move_left": 911,
+   "do": 1612
+  },
+  "success": 15,
+  "n": 40,
+  "steps": [
+   44,
+   369,
+   475,
+   41,
+   200,
+   113,
+   108,
+   35,
+   18,
+   315,
+   74,
+   41,
+   100,
+   315,
+   277
+  ],
+  "fails": {
+   "dead": 21,
+   "budget": 4
+  }
+ },
+ {
+  "worker": "place_furnace",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 157,
+   "val": 21,
+   "val_loss": 1.7456731796264648,
+   "val_acc": 0.2380952388048172,
+   "epoch": 3
+  },
+  "labels": {
+   "move_down": 32,
+   "place_furnace": 33,
+   "do": 20,
+   "move_left": 37,
+   "move_right": 35,
+   "move_up": 21
+  },
+  "actions": {
+   "move_left": 57,
+   "do": 21,
+   "move_down": 36,
+   "place_furnace": 41,
+   "move_right": 25,
+   "move_up": 18
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   5,
+   2,
+   2,
+   1,
+   2,
+   2,
+   3,
+   9,
+   2,
+   17,
+   1,
+   3,
+   2,
+   1,
+   5,
+   9,
+   1,
+   13,
+   1,
+   4,
+   2,
+   1,
+   2,
+   7,
+   15,
+   3,
+   4,
+   6,
+   4,
+   3,
+   6,
+   7,
+   7,
+   4,
+   1,
+   3,
+   4,
+   24,
+   2,
+   8
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "place_furnace",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 168,
+   "val": 10,
+   "val_loss": 1.6456706523895264,
+   "val_acc": 0.30000001192092896,
+   "epoch": 3
+  },
+  "labels": {
+   "move_down": 32,
+   "place_furnace": 33,
+   "do": 20,
+   "move_left": 37,
+   "move_right": 35,
+   "move_up": 21
+  },
+  "actions": {
+   "move_right": 46,
+   "move_down": 28,
+   "move_up": 21,
+   "place_furnace": 41,
+   "move_left": 65,
+   "do": 23
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   4,
+   13,
+   11,
+   5,
+   6,
+   4,
+   5,
+   8,
+   6,
+   15,
+   1,
+   23,
+   10,
+   1,
+   1,
+   10,
+   1,
+   1,
+   4,
+   4,
+   6,
+   1,
+   6,
+   7,
+   4,
+   5,
+   5,
+   3,
+   6,
+   7,
+   4,
+   7,
+   3,
+   4,
+   1,
+   2,
+   10,
+   3,
+   2,
+   5
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "place_furnace",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 165,
+   "val": 13,
+   "val_loss": 1.6702945232391357,
+   "val_acc": 0.38461539149284363,
+   "epoch": 5
+  },
+  "labels": {
+   "move_down": 32,
+   "place_furnace": 33,
+   "do": 20,
+   "move_left": 37,
+   "move_right": 35,
+   "move_up": 21
+  },
+  "actions": {
+   "move_right": 30,
+   "move_down": 29,
+   "place_furnace": 40,
+   "move_up": 10,
+   "move_left": 22,
+   "do": 11
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   3,
+   2,
+   1,
+   2,
+   18,
+   11,
+   2,
+   2,
+   6,
+   11,
+   1,
+   8,
+   4,
+   2,
+   3,
+   1,
+   3,
+   4,
+   4,
+   1,
+   1,
+   2,
+   5,
+   3,
+   1,
+   3,
+   3,
+   1,
+   2,
+   6,
+   7,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   7,
+   1,
+   3
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "place_table",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 3920,
+   "val": 628,
+   "val_loss": 1.7240360975265503,
+   "val_acc": 0.2675159275531769,
+   "epoch": 0
+  },
+  "labels": {
+   "do": 462,
+   "place_table": 700,
+   "move_down": 720,
+   "move_left": 859,
+   "move_up": 922,
+   "move_right": 885
+  },
+  "actions": {
+   "move_right": 87,
+   "place_table": 46,
+   "move_down": 30,
+   "move_left": 41,
+   "do": 33,
+   "move_up": 33
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   2,
+   5,
+   8,
+   7,
+   6,
+   4,
+   4,
+   6,
+   1,
+   7,
+   2,
+   1,
+   7,
+   5,
+   21,
+   2,
+   1,
+   9,
+   7,
+   3,
+   4,
+   2,
+   3,
+   13,
+   2,
+   3,
+   1,
+   2,
+   4,
+   12,
+   24,
+   19,
+   10,
+   13,
+   8,
+   21,
+   7,
+   4,
+   4,
+   6
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "collect_iron",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 66,
+   "val": 9,
+   "val_loss": 1.1642460823059082,
+   "val_acc": 0.5555555820465088,
+   "epoch": 7
+  },
+  "labels": {
+   "move_right": 10,
+   "move_up": 18,
+   "do": 20,
+   "move_left": 19,
+   "move_down": 8
+  },
+  "actions": {
+   "move_left": 6261,
+   "move_down": 391,
+   "move_up": 6099,
+   "do": 4936,
+   "move_right": 959
+  },
+  "success": 3,
+  "n": 40,
+  "steps": [
+   161,
+   84,
+   108
+  ],
+  "fails": {
+   "budget": 13,
+   "dead": 24
+  }
+ },
+ {
+  "worker": "place_table",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 3765,
+   "val": 783,
+   "val_loss": 1.6989303827285767,
+   "val_acc": 0.3077905476093292,
+   "epoch": 0
+  },
+  "labels": {
+   "do": 462,
+   "place_table": 700,
+   "move_down": 720,
+   "move_left": 859,
+   "move_up": 922,
+   "move_right": 885
+  },
+  "actions": {
+   "move_up": 66,
+   "move_left": 33,
+   "do": 21,
+   "move_down": 21,
+   "move_right": 42,
+   "place_table": 41
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   17,
+   3,
+   4,
+   17,
+   5,
+   2,
+   1,
+   1,
+   8,
+   11,
+   6,
+   3,
+   6,
+   2,
+   1,
+   2,
+   23,
+   17,
+   1,
+   3,
+   2,
+   6,
+   2,
+   5,
+   6,
+   3,
+   6,
+   18,
+   5,
+   3,
+   5,
+   3,
+   2,
+   12,
+   3,
+   2,
+   1,
+   1,
+   1,
+   5
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "place_plant",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 410,
+   "val": 61,
+   "val_loss": 1.7794207334518433,
+   "val_acc": 0.14754098653793335,
+   "epoch": 0
+  },
+  "labels": {
+   "do": 69,
+   "move_up": 55,
+   "move_down": 77,
+   "move_left": 109,
+   "place_plant": 111,
+   "move_right": 50
+  },
+  "actions": {
+   "place_plant": 40,
+   "do": 23,
+   "move_left": 28,
+   "move_down": 15,
+   "move_right": 19,
+   "move_up": 21
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   1,
+   3,
+   13,
+   2,
+   2,
+   2,
+   3,
+   3,
+   6,
+   15,
+   8,
+   7,
+   1,
+   2,
+   1,
+   3,
+   1,
+   2,
+   4,
+   2,
+   1,
+   7,
+   4,
+   2,
+   5,
+   6,
+   1,
+   1,
+   3,
+   5,
+   4,
+   1,
+   4,
+   4,
+   3,
+   3,
+   3,
+   1,
+   2,
+   5
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "place_table",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 3574,
+   "val": 974,
+   "val_loss": 1.7038582563400269,
+   "val_acc": 0.3264887034893036,
+   "epoch": 1
+  },
+  "labels": {
+   "do": 462,
+   "place_table": 700,
+   "move_down": 720,
+   "move_left": 859,
+   "move_up": 922,
+   "move_right": 885
+  },
+  "actions": {
+   "move_right": 23,
+   "move_down": 27,
+   "move_left": 40,
+   "move_up": 18,
+   "place_table": 41,
+   "do": 23
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   10,
+   1,
+   7,
+   3,
+   5,
+   3,
+   2,
+   3,
+   2,
+   6,
+   9,
+   5,
+   12,
+   3,
+   6,
+   2,
+   4,
+   5,
+   3,
+   1,
+   1,
+   1,
+   2,
+   3,
+   8,
+   1,
+   12,
+   6,
+   13,
+   4,
+   1,
+   1,
+   2,
+   5,
+   1,
+   5,
+   5,
+   1,
+   5,
+   3
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "collect_iron",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 71,
+   "val": 4,
+   "val_loss": 0.9642345905303955,
+   "val_acc": 0.5,
+   "epoch": 24
+  },
+  "labels": {
+   "move_right": 10,
+   "move_up": 18,
+   "do": 20,
+   "move_left": 19,
+   "move_down": 8
+  },
+  "actions": {
+   "move_left": 8983,
+   "do": 6446,
+   "move_up": 7247,
+   "move_down": 281,
+   "move_right": 34
+  },
+  "success": 1,
+  "n": 40,
+  "steps": [
+   207
+  ],
+  "fails": {
+   "dead": 22,
+   "budget": 17
+  }
+ },
+ {
+  "worker": "place_plant",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 393,
+   "val": 78,
+   "val_loss": 1.7378897666931152,
+   "val_acc": 0.23076923191547394,
+   "epoch": 4
+  },
+  "labels": {
+   "do": 69,
+   "move_up": 55,
+   "move_down": 77,
+   "move_left": 109,
+   "place_plant": 111,
+   "move_right": 50
+  },
+  "actions": {
+   "move_up": 27,
+   "move_left": 26,
+   "do": 23,
+   "place_plant": 41,
+   "move_down": 34,
+   "move_right": 6
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   5,
+   10,
+   3,
+   8,
+   9,
+   2,
+   5,
+   1,
+   5,
+   11,
+   7,
+   12,
+   6,
+   1,
+   4,
+   2,
+   1,
+   3,
+   3,
+   3,
+   2,
+   1,
+   4,
+   1,
+   1,
+   2,
+   1,
+   1,
+   2,
+   3,
+   5,
+   3,
+   8,
+   3,
+   1,
+   2,
+   12,
+   1,
+   2,
+   1
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "place_plant",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 394,
+   "val": 77,
+   "val_loss": 1.7571983337402344,
+   "val_acc": 0.2467532455921173,
+   "epoch": 2
+  },
+  "labels": {
+   "do": 69,
+   "move_up": 55,
+   "move_down": 77,
+   "move_left": 109,
+   "place_plant": 111,
+   "move_right": 50
+  },
+  "actions": {
+   "move_right": 17,
+   "move_down": 32,
+   "place_plant": 40,
+   "move_left": 32,
+   "do": 42,
+   "move_up": 24
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   3,
+   2,
+   8,
+   13,
+   6,
+   10,
+   2,
+   2,
+   3,
+   6,
+   6,
+   6,
+   1,
+   7,
+   1,
+   2,
+   6,
+   6,
+   1,
+   1,
+   3,
+   4,
+   5,
+   3,
+   4,
+   1,
+   4,
+   3,
+   2,
+   7,
+   10,
+   15,
+   1,
+   8,
+   9,
+   2,
+   5,
+   3,
+   5,
+   1
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "collect_iron",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 71,
+   "val": 4,
+   "val_loss": 0.9671939611434937,
+   "val_acc": 0.5,
+   "epoch": 17
+  },
+  "labels": {
+   "move_right": 10,
+   "move_up": 18,
+   "do": 20,
+   "move_left": 19,
+   "move_down": 8
+  },
+  "actions": {
+   "move_left": 8640,
+   "do": 6898,
+   "move_up": 9018,
+   "move_right": 109,
+   "move_down": 280
+  },
+  "success": 3,
+  "n": 40,
+  "steps": [
+   16,
+   124,
+   99
+  ],
+  "fails": {
+   "dead": 18,
+   "budget": 19
+  }
+ },
+ {
+  "worker": "collect_wood",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 29273,
+   "val": 5440,
+   "val_loss": 1.1423847675323486,
+   "val_acc": 0.5058823823928833,
+   "epoch": 1
+  },
+  "labels": {
+   "move_left": 7013,
+   "do": 8837,
+   "move_down": 5467,
+   "move_right": 6904,
+   "move_up": 6492
+  },
+  "actions": {
+   "move_right": 158,
+   "do": 122,
+   "move_down": 76,
+   "move_left": 129,
+   "move_up": 125
+  },
+  "success": 40,
+  "n": 40,
+  "steps": [
+   14,
+   13,
+   50,
+   14,
+   28,
+   8,
+   11,
+   19,
+   9,
+   24,
+   14,
+   11,
+   9,
+   9,
+   11,
+   6,
+   21,
+   5,
+   10,
+   9,
+   15,
+   14,
+   7,
+   3,
+   9,
+   34,
+   16,
+   13,
+   21,
+   5,
+   9,
+   17,
+   13,
+   44,
+   9,
+   13,
+   31,
+   15,
+   17,
+   10
+  ],
+  "fails": {}
+ },
+ {
+  "worker": "collect_wood",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 29202,
+   "val": 5511,
+   "val_loss": 1.1801531314849854,
+   "val_acc": 0.514970064163208,
+   "epoch": 3
+  },
+  "labels": {
+   "move_left": 7013,
+   "do": 8837,
+   "move_down": 5467,
+   "move_right": 6904,
+   "move_up": 6492
+  },
+  "actions": {
+   "move_right": 209,
+   "do": 117,
+   "move_down": 63,
+   "move_up": 344,
+   "move_left": 95
+  },
+  "success": 39,
+  "n": 40,
+  "steps": [
+   7,
+   52,
+   21,
+   24,
+   20,
+   21,
+   11,
+   13,
+   7,
+   4,
+   25,
+   7,
+   14,
+   12,
+   17,
+   28,
+   13,
+   9,
+   12,
+   6,
+   8,
+   150,
+   11,
+   18,
+   13,
+   6,
+   8,
+   8,
+   6,
+   18,
+   4,
+   17,
+   50,
+   8,
+   8,
+   14,
+   45,
+   8,
+   44
+  ],
+  "fails": {
+   "dead": 1
+  }
+ },
+ {
+  "worker": "collect_wood",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 29526,
+   "val": 5187,
+   "val_loss": 1.1796040534973145,
+   "val_acc": 0.5197609663009644,
+   "epoch": 3
+  },
+  "labels": {
+   "move_left": 7013,
+   "do": 8837,
+   "move_down": 5467,
+   "move_right": 6904,
+   "move_up": 6492
+  },
+  "actions": {
+   "move_up": 176,
+   "do": 113,
+   "move_down": 188,
+   "move_left": 116,
+   "move_right": 136
+  },
+  "success": 39,
+  "n": 40,
+  "steps": [
+   25,
+   3,
+   8,
+   13,
+   6,
+   13,
+   17,
+   68,
+   11,
+   11,
+   15,
+   6,
+   22,
+   7,
+   25,
+   48,
+   8,
+   22,
+   7,
+   7,
+   18,
+   7,
+   12,
+   9,
+   42,
+   7,
+   9,
+   18,
+   5,
+   22,
+   19,
+   15,
+   6,
+   11,
+   20,
+   15,
+   7,
+   42,
+   44
+  ],
+  "fails": {
+   "dead": 1
+  }
+ },
+ {
+  "worker": "make_wood_pickaxe",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 639,
+   "val": 172,
+   "val_loss": 1.8111262321472168,
+   "val_acc": 0.30813953280448914,
+   "epoch": 0
+  },
+  "labels": {
+   "move_left": 86,
+   "make_wood_pickaxe": 380,
+   "do": 91,
+   "move_down": 82,
+   "move_up": 95,
+   "move_right": 77
+  },
+  "actions": {
+   "make_wood_pickaxe": 1398,
+   "move_right": 266,
+   "do": 205,
+   "move_down": 314,
+   "move_up": 304,
+   "move_left": 236
+  },
+  "success": 17,
+  "n": 40,
+  "steps": [
+   13,
+   37,
+   95,
+   33,
+   43,
+   20,
+   15,
+   23,
+   18,
+   70,
+   16,
+   43,
+   10,
+   100,
+   28,
+   28,
+   27
+  ],
+  "fails": {
+   "budget": 19,
+   "dead": 3,
+   "precondition": 1
+  }
+ },
+ {
+  "worker": "make_wood_pickaxe",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 701,
+   "val": 110,
+   "val_loss": 1.5153173208236694,
+   "val_acc": 0.48181816935539246,
+   "epoch": 2
+  },
+  "labels": {
+   "move_left": 86,
+   "make_wood_pickaxe": 380,
+   "do": 91,
+   "move_down": 82,
+   "move_up": 95,
+   "move_right": 77
+  },
+  "actions": {
+   "make_wood_pickaxe": 1136,
+   "move_down": 241,
+   "move_left": 270,
+   "move_up": 286,
+   "move_right": 243,
+   "do": 141
+  },
+  "success": 20,
+  "n": 40,
+  "steps": [
+   21,
+   46,
+   19,
+   16,
+   8,
+   20,
+   56,
+   19,
+   7,
+   39,
+   41,
+   9,
+   26,
+   8,
+   34,
+   25,
+   12,
+   9,
+   10,
+   21
+  ],
+  "fails": {
+   "budget": 16,
+   "dead": 3,
+   "precondition": 1
+  }
+ },
+ {
+  "worker": "make_wood_pickaxe",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 695,
+   "val": 116,
+   "val_loss": 1.3658804893493652,
+   "val_acc": 0.517241358757019,
+   "epoch": 9
+  },
+  "labels": {
+   "move_left": 86,
+   "make_wood_pickaxe": 380,
+   "do": 91,
+   "move_down": 82,
+   "move_up": 95,
+   "move_right": 77
+  },
+  "actions": {
+   "make_wood_pickaxe": 1790,
+   "move_left": 277,
+   "move_down": 131,
+   "move_up": 145,
+   "move_right": 110,
+   "do": 39
+  },
+  "success": 18,
+  "n": 40,
+  "steps": [
+   43,
+   5,
+   25,
+   11,
+   18,
+   27,
+   15,
+   77,
+   20,
+   17,
+   57,
+   36,
+   79,
+   37,
+   31,
+   57,
+   95,
+   10
+  ],
+  "fails": {
+   "budget": 15,
+   "dead": 4,
+   "precondition": 3
+  }
+ },
+ {
+  "worker": "make_stone_pickaxe",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 292,
+   "val": 39,
+   "val_loss": 1.6955307722091675,
+   "val_acc": 0.23076923191547394,
+   "epoch": 3
+  },
+  "labels": {
+   "make_stone_pickaxe": 60,
+   "move_down": 67,
+   "move_right": 65,
+   "do": 18,
+   "move_left": 75,
+   "move_up": 46
+  },
+  "actions": {
+   "move_right": 633,
+   "move_down": 334,
+   "move_left": 647,
+   "move_up": 285,
+   "make_stone_pickaxe": 635,
+   "do": 42
+  },
+  "success": 18,
+  "n": 40,
+  "steps": [
+   42,
+   39,
+   6,
+   51,
+   20,
+   13,
+   91,
+   3,
+   7,
+   29,
+   6,
+   99,
+   44,
+   12,
+   22,
+   24,
+   10,
+   57
+  ],
+  "fails": {
+   "budget": 18,
+   "precondition": 1,
+   "dead": 3
+  }
+ },
+ {
+  "worker": "make_stone_pickaxe",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 271,
+   "val": 60,
+   "val_loss": 1.7876454591751099,
+   "val_acc": 0.13333334028720856,
+   "epoch": 0
+  },
+  "labels": {
+   "make_stone_pickaxe": 60,
+   "move_down": 67,
+   "move_right": 65,
+   "do": 18,
+   "move_left": 75,
+   "move_up": 46
+  },
+  "actions": {
+   "move_up": 344,
+   "move_left": 470,
+   "do": 270,
+   "make_stone_pickaxe": 483,
+   "move_down": 431,
+   "move_right": 365
+  },
+  "success": 16,
+  "n": 40,
+  "steps": [
+   4,
+   52,
+   5,
+   6,
+   31,
+   6,
+   10,
+   10,
+   9,
+   9,
+   4,
+   8,
+   3,
+   9,
+   11,
+   7
+  ],
+  "fails": {
+   "budget": 19,
+   "precondition": 4,
+   "dead": 1
+  }
+ },
+ {
+  "worker": "make_stone_pickaxe",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 307,
+   "val": 24,
+   "val_loss": 1.836024284362793,
+   "val_acc": 0.1666666716337204,
+   "epoch": 0
+  },
+  "labels": {
+   "make_stone_pickaxe": 60,
+   "move_down": 67,
+   "move_right": 65,
+   "do": 18,
+   "move_left": 75,
+   "move_up": 46
+  },
+  "actions": {
+   "make_stone_pickaxe": 540,
+   "move_down": 664,
+   "move_up": 499,
+   "move_right": 605,
+   "move_left": 613,
+   "do": 330
+  },
+  "success": 10,
+  "n": 40,
+  "steps": [
+   15,
+   24,
+   13,
+   20,
+   13,
+   76,
+   25,
+   28,
+   16,
+   49
+  ],
+  "fails": {
+   "budget": 29,
+   "dead": 1
+  }
+ },
+ {
+  "worker": "make_wood_sword",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 1159,
+   "val": 166,
+   "val_loss": 1.4564893245697021,
+   "val_acc": 0.5542168617248535,
+   "epoch": 8
+  },
+  "labels": {
+   "move_up": 126,
+   "move_right": 178,
+   "move_down": 146,
+   "do": 172,
+   "make_wood_sword": 556,
+   "move_left": 147
+  },
+  "actions": {
+   "make_wood_sword": 1465,
+   "move_right": 408,
+   "move_left": 274,
+   "move_down": 183,
+   "do": 223,
+   "move_up": 235
+  },
+  "success": 14,
+  "n": 40,
+  "steps": [
+   22,
+   13,
+   75,
+   38,
+   35,
+   59,
+   57,
+   10,
+   32,
+   77,
+   11,
+   14,
+   77,
+   26
+  ],
+  "fails": {
+   "budget": 20,
+   "dead": 5,
+   "precondition": 1
+  }
+ },
+ {
+  "worker": "make_wood_sword",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 1096,
+   "val": 229,
+   "val_loss": 1.5691090822219849,
+   "val_acc": 0.4104803502559662,
+   "epoch": 4
+  },
+  "labels": {
+   "move_up": 126,
+   "move_right": 178,
+   "move_down": 146,
+   "do": 172,
+   "make_wood_sword": 556,
+   "move_left": 147
+  },
+  "actions": {
+   "make_wood_sword": 1918,
+   "move_down": 227,
+   "move_left": 346,
+   "move_right": 384,
+   "do": 260,
+   "move_up": 177
+  },
+  "success": 10,
+  "n": 40,
+  "steps": [
+   24,
+   24,
+   51,
+   19,
+   14,
+   76,
+   77,
+   22,
+   77,
+   67
+  ],
+  "fails": {
+   "budget": 27,
+   "dead": 3
+  }
+ },
+ {
+  "worker": "make_wood_sword",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 1075,
+   "val": 250,
+   "val_loss": 1.6117030382156372,
+   "val_acc": 0.40400001406669617,
+   "epoch": 2
+  },
+  "labels": {
+   "move_up": 126,
+   "move_right": 178,
+   "move_down": 146,
+   "do": 172,
+   "make_wood_sword": 556,
+   "move_left": 147
+  },
+  "actions": {
+   "make_wood_sword": 1393,
+   "do": 328,
+   "move_down": 233,
+   "move_up": 240,
+   "move_left": 287,
+   "move_right": 352
+  },
+  "success": 13,
+  "n": 40,
+  "steps": [
+   21,
+   19,
+   38,
+   93,
+   65,
+   13,
+   17,
+   3,
+   48,
+   14,
+   68,
+   9,
+   16
+  ],
+  "fails": {
+   "budget": 22,
+   "precondition": 2,
+   "dead": 3
+  }
+ },
+ {
+  "worker": "eat_cow",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 3852,
+   "val": 815,
+   "val_loss": 1.4805068969726562,
+   "val_acc": 0.33987730741500854,
+   "epoch": 1
+  },
+  "labels": {
+   "move_left": 709,
+   "move_down": 606,
+   "do": 1761,
+   "move_up": 727,
+   "move_right": 864
+  },
+  "actions": {
+   "do": 3809,
+   "move_down": 1438,
+   "move_right": 1391,
+   "move_up": 873,
+   "move_left": 1416
+  },
+  "success": 10,
+  "n": 40,
+  "steps": [
+   59,
+   97,
+   273,
+   67,
+   123,
+   288,
+   49,
+   152,
+   276,
+   161
+  ],
+  "fails": {
+   "budget": 22,
+   "dead": 8
+  }
+ },
+ {
+  "worker": "eat_cow",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 3969,
+   "val": 698,
+   "val_loss": 1.4119837284088135,
+   "val_acc": 0.4183381199836731,
+   "epoch": 2
+  },
+  "labels": {
+   "move_left": 709,
+   "move_down": 606,
+   "do": 1761,
+   "move_up": 727,
+   "move_right": 864
+  },
+  "actions": {
+   "move_right": 1334,
+   "move_down": 1503,
+   "do": 3377,
+   "move_left": 1198,
+   "move_up": 1112
+  },
+  "success": 13,
+  "n": 40,
+  "steps": [
+   158,
+   198,
+   166,
+   23,
+   105,
+   81,
+   270,
+   264,
+   269,
+   149,
+   164,
+   201,
+   229
+  ],
+  "fails": {
+   "budget": 18,
+   "dead": 9
+  }
+ },
+ {
+  "worker": "eat_cow",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 4018,
+   "val": 649,
+   "val_loss": 1.4165438413619995,
+   "val_acc": 0.3420647084712982,
+   "epoch": 1
+  },
+  "labels": {
+   "move_left": 709,
+   "move_down": 606,
+   "do": 1761,
+   "move_up": 727,
+   "move_right": 864
+  },
+  "actions": {
+   "move_up": 1456,
+   "do": 3183,
+   "move_down": 1546,
+   "move_right": 2366,
+   "move_left": 1038
+  },
+  "success": 7,
+  "n": 40,
+  "steps": [
+   243,
+   16,
+   224,
+   26,
+   233,
+   238,
+   275
+  ],
+  "fails": {
+   "budget": 23,
+   "dead": 10
+  }
+ },
+ {
+  "worker": "wake_up",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 860,
+   "val": 105,
+   "val_loss": 1.7657214403152466,
+   "val_acc": 0.3333333432674408,
+   "epoch": 1
+  },
+  "labels": {
+   "sleep": 299,
+   "move_up": 163,
+   "do": 143,
+   "move_right": 144,
+   "move_down": 114,
+   "move_left": 102
+  },
+  "actions": {
+   "move_right": 444,
+   "move_down": 262,
+   "move_left": 283,
+   "move_up": 798,
+   "sleep": 484,
+   "do": 424
+  },
+  "success": 33,
+  "n": 40,
+  "steps": [
+   74,
+   70,
+   70,
+   76,
+   69,
+   75,
+   87,
+   69,
+   78,
+   82,
+   72,
+   82,
+   67,
+   74,
+   69,
+   67,
+   69,
+   70,
+   80,
+   67,
+   70,
+   92,
+   77,
+   69,
+   69,
+   70,
+   81,
+   73,
+   70,
+   126,
+   78,
+   74,
+   93
+  ],
+  "fails": {
+   "dead": 7
+  }
+ },
+ {
+  "worker": "wake_up",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 834,
+   "val": 131,
+   "val_loss": 1.7071568965911865,
+   "val_acc": 0.25954198837280273,
+   "epoch": 2
+  },
+  "labels": {
+   "sleep": 299,
+   "move_up": 163,
+   "do": 143,
+   "move_right": 144,
+   "move_down": 114,
+   "move_left": 102
+  },
+  "actions": {
+   "move_up": 838,
+   "move_left": 312,
+   "do": 214,
+   "move_down": 188,
+   "sleep": 676,
+   "move_right": 305
+  },
+  "success": 31,
+  "n": 40,
+  "steps": [
+   78,
+   67,
+   67,
+   72,
+   69,
+   69,
+   77,
+   78,
+   72,
+   67,
+   67,
+   69,
+   70,
+   74,
+   71,
+   69,
+   77,
+   67,
+   69,
+   71,
+   70,
+   70,
+   76,
+   71,
+   67,
+   70,
+   70,
+   71,
+   67,
+   69,
+   73
+  ],
+  "fails": {
+   "dead": 9
+  }
+ },
+ {
+  "worker": "wake_up",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 880,
+   "val": 85,
+   "val_loss": 1.6316684484481812,
+   "val_acc": 0.24705882370471954,
+   "epoch": 1
+  },
+  "labels": {
+   "sleep": 299,
+   "move_up": 163,
+   "do": 143,
+   "move_right": 144,
+   "move_down": 114,
+   "move_left": 102
+  },
+  "actions": {
+   "sleep": 557,
+   "move_up": 808,
+   "move_right": 429,
+   "do": 305,
+   "move_left": 185,
+   "move_down": 234
+  },
+  "success": 32,
+  "n": 40,
+  "steps": [
+   67,
+   67,
+   69,
+   67,
+   67,
+   92,
+   67,
+   74,
+   71,
+   82,
+   69,
+   70,
+   73,
+   67,
+   71,
+   67,
+   67,
+   67,
+   70,
+   71,
+   75,
+   74,
+   75,
+   67,
+   67,
+   70,
+   67,
+   69,
+   74,
+   67,
+   71,
+   78
+  ],
+  "fails": {
+   "dead": 8
+  }
+ },
+ {
+  "worker": "defeat_zombie",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 6258,
+   "val": 1012,
+   "val_loss": 1.3611083030700684,
+   "val_acc": 0.44565218687057495,
+   "epoch": 2
+  },
+  "labels": {
+   "move_right": 1157,
+   "move_up": 986,
+   "move_down": 769,
+   "do": 3252,
+   "move_left": 1106
+  },
+  "actions": {
+   "move_up": 2909,
+   "do": 8602,
+   "move_down": 2435,
+   "move_right": 3298,
+   "move_left": 2554
+  },
+  "success": 4,
+  "n": 40,
+  "steps": [
+   332,
+   312,
+   328,
+   75
+  ],
+  "fails": {
+   "dead": 28,
+   "budget": 8
+  }
+ },
+ {
+  "worker": "defeat_zombie",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 6193,
+   "val": 1077,
+   "val_loss": 1.392582893371582,
+   "val_acc": 0.4596100151538849,
+   "epoch": 2
+  },
+  "labels": {
+   "move_right": 1157,
+   "move_up": 986,
+   "move_down": 769,
+   "do": 3252,
+   "move_left": 1106
+  },
+  "actions": {
+   "move_right": 2534,
+   "move_down": 1576,
+   "do": 10951,
+   "move_left": 3491,
+   "move_up": 3144
+  },
+  "success": 1,
+  "n": 40,
+  "steps": [
+   25
+  ],
+  "fails": {
+   "dead": 30,
+   "budget": 9
+  }
+ },
+ {
+  "worker": "defeat_zombie",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 6156,
+   "val": 1114,
+   "val_loss": 1.4183017015457153,
+   "val_acc": 0.43447038531303406,
+   "epoch": 0
+  },
+  "labels": {
+   "move_right": 1157,
+   "move_up": 986,
+   "move_down": 769,
+   "do": 3252,
+   "move_left": 1106
+  },
+  "actions": {
+   "move_right": 3855,
+   "move_down": 2708,
+   "do": 10213,
+   "move_up": 3080,
+   "move_left": 3325
+  },
+  "success": 3,
+  "n": 40,
+  "steps": [
+   931,
+   340,
+   312
+  ],
+  "fails": {
+   "dead": 28,
+   "budget": 9
+  }
+ },
+ {
+  "worker": "defeat_skeleton",
+  "mode": "drop",
+  "seed": 1,
+  "fit": {
+   "train": 1164,
+   "val": 147,
+   "val_loss": 1.260466456413269,
+   "val_acc": 0.5170068144798279,
+   "epoch": 4
+  },
+  "labels": {
+   "move_left": 212,
+   "do": 339,
+   "move_up": 280,
+   "move_down": 213,
+   "move_right": 267
+  },
+  "actions": {
+   "move_right": 2538,
+   "move_down": 3636,
+   "move_up": 4811,
+   "do": 7320,
+   "move_left": 2011
+  },
+  "success": 3,
+  "n": 40,
+  "steps": [
+   414,
+   237,
+   29
+  ],
+  "fails": {
+   "dead": 31,
+   "budget": 6
+  }
+ },
+ {
+  "worker": "defeat_skeleton",
+  "mode": "drop",
+  "seed": 0,
+  "fit": {
+   "train": 1011,
+   "val": 300,
+   "val_loss": 1.542231798171997,
+   "val_acc": 0.3400000035762787,
+   "epoch": 4
+  },
+  "labels": {
+   "move_left": 212,
+   "do": 339,
+   "move_up": 280,
+   "move_down": 213,
+   "move_right": 267
+  },
+  "actions": {
+   "do": 11236,
+   "move_up": 3750,
+   "move_right": 2279,
+   "move_down": 1949,
+   "move_left": 2287
+  },
+  "success": 3,
+  "n": 40,
+  "steps": [
+   575,
+   189,
+   91
+  ],
+  "fails": {
+   "dead": 29,
+   "budget": 8
+  }
+ },
+ {
+  "worker": "defeat_skeleton",
+  "mode": "drop",
+  "seed": 2,
+  "fit": {
+   "train": 1092,
+   "val": 219,
+   "val_loss": 1.5545158386230469,
+   "val_acc": 0.3287671208381653,
+   "epoch": 5
+  },
+  "labels": {
+   "move_left": 212,
+   "do": 339,
+   "move_up": 280,
+   "move_down": 213,
+   "move_right": 267
+  },
+  "actions": {
+   "move_left": 2113,
+   "do": 12934,
+   "move_up": 4564,
+   "move_down": 1388,
+   "move_right": 2980
+  },
+  "success": 4,
+  "n": 40,
+  "steps": [
+   207,
+   868,
+   285,
+   96
+  ],
+  "fails": {
+   "dead": 28,
+   "budget": 8
+  }
+ }
+]

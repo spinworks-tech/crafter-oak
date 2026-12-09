@@ -4,6 +4,54 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
+## 2026-12-09 — Learned workers with memory, and the learned OaK rows ([#11](https://github.com/spinworks-tech/crafter-oak/issues/11))
+
+**Built.**
+- Memory for learned workers: a 15×15 window of the remembered map
+  (`imitation.mem_crop`, one-hot over never seen / 12 materials / off-map),
+  written by `workers.remember()`. The scripted `Game` uses the same pure
+  function, and `episode_samples` replays it over the logs.
+  `tests/test_imitation.py` checks that the log-side memory matches the live
+  one, except where the log has not seen a cell.
+- `run.py --memory` reruns BC and PPO with memory in both arms.
+- `eval_manager.py --learned DIR --name NAME` runs the scripted manager over
+  `LearnedWorker`s and records the episodes in dataset format, so
+  `metrics` and `profiles` read them as new groups.
+
+**Numbers.**
+
+| | achievements / life | entropy | info gain | empowerment |
+|---|---|---|---|---|
+| learned OaK, BC + RL | **6 [5, 9]** | 4.78 | 0.18 | 490 |
+| learned OaK, scratch | 5 [4, 6] | 4.73 | 0.18 | 330 |
+| learned OaK, BC + RL, memory | 5 [4, 6] | 3.94 | 0.13 | 223 |
+| learned OaK, scratch, memory | 4 [3, 6] | 4.17 | 0.15 | 234 |
+| scripted OaK / adults per episode / DQN extrinsic | 16 / 5 / 7 | | | |
+
+Memory effect per worker, success / 120, reactive → memory: eat_cow
+113 → 42 (BC + RL) and 102 → 28 (scratch); defeat_zombie 45 → 17 and 20 → 3.
+No worker improved. With memory, BC + RL is still faster than scratch on
+wood and eat_cow and has a higher ceiling on zombie; make_stone_pickaxe
+110 vs 120 comes from one seed collapsing late.
+
+**Learned.**
+- The flat one-hot memory hurts. BC overfits the larger input (eat_cow
+  held-out accuracy 0.47 → 0.37), and PPO collapses on moving targets.
+  Coal and iron, where memory should help, did not move. Next encoding to
+  try: a conv encoder over the map, or direction and distance to the
+  nearest remembered material of each kind.
+- With learned workers the whole agent is at the human-per-episode / DQN
+  level, not near scripted OaK. Most of the gap is crafting under the
+  manager: make_* workers trained with the table 2-5 cells away press
+  recipes on 6-15% of steps when it is further.
+- The human prior carries to the whole episode: BC + RL is +1 achievement
+  over scratch, with 2-3× the pickaxe, stone and zombie rates. It does not
+  make the unlock order more human; the manager sets that.
+
+**Next.** [#7](https://github.com/spinworks-tech/crafter-oak/issues/7) (manager
+prior). Fixing crafting transfer (train make_* from manager-like starts)
+would likely add more achievements than any worker change.
+
 ## 2026-12-09 — Behaviour-cloned vs from-scratch workers, Q2 method 1 ([#6](https://github.com/spinworks-tech/crafter-oak/issues/6))
 
 **Built.**

@@ -2,9 +2,17 @@
 
     .venv/bin/python learning/manager/eval_manager.py [--episodes 40] [--seeds 0 1 2] \
         [--data data/humans_in_crafter_data] [--record runs/rec]
+    # learned OaK (#11): the same manager over learned workers
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/manager/eval_manager.py \
+        --learned runs/imitation/rl_mem/bc --name oakbc_mem --record runs/rec --chunks 5 \
+        --out learning/manager/results_oakbc_mem.json
+
+``--learned DIR`` replaces every worker that has a net ``DIR/<name>_s<seed>.pt``
+with a ``learned.LearnedWorker`` (scripted start/status/mask, the net's
+actions). The net trained with seed ``s`` plays on env seed ``s``.
 
 With ``--record ROOT`` every episode is also saved in the dataset's npz format
-under ``ROOT/oak_scripted/seed<s>/`` (see ``crafteroak/recorder.py``), for
+under ``ROOT/<name>/seed<s>/`` (default name ``oak_scripted``) (see ``crafteroak/recorder.py``), for
 the tools that read human and DQN logs.
 
 Each episode is one life of up to 10,000 steps (the env's limit). The score
@@ -46,16 +54,37 @@ BUDGETS = (5_000, 10_000)
 _RE = re.compile(r'ach(\d+)-len(\d+)')
 
 
+def _learned(manager: Manager, nets: Path, seed: int, ep: int) -> None:
+    import torch
+    from crafteroak.learned import LearnedWorker, Policy
+    from crafteroak.imitation import obs_dim
+    for name, base in list(manager.workers.items()):
+        path = nets / f'{name}_s{seed}.pt'
+        if not path.exists():
+            continue
+        state = torch.load(path)
+        net = Policy(memory=state['actor.0.weight'].shape[1] == obs_dim(True))
+        net.load_state_dict(state)
+        manager.workers[name] = LearnedWorker(base, net, seed=seed * 1000 + ep)
+
+
 def play(args) -> list[dict]:
-    seed, episodes, record = args
+    seed, start, episodes, record, learned, name = args
+    if learned is not None:
+        import torch
+        torch.set_num_threads(1)
     env = crafter.Env(seed=seed)
+    env._episode = start   # reset() makes world hash((seed, episode + 1)): chunks see the same worlds
     if record is not None:
-        env = EpisodeRecorder(env, record / 'oak_scripted' / f'seed{seed}')
+        env = EpisodeRecorder(env, record / name / f'seed{seed}')
     g = Game(env)
     out = []
-    for ep in range(episodes):
+    for ep in range(start, start + episodes):
         g.reset()
-        log = Manager(seed=seed * 1000 + ep).play(g, max_steps=max(BUDGETS))
+        manager = Manager(seed=seed * 1000 + ep)
+        if learned is not None:
+            _learned(manager, learned, seed, ep)
+        log = manager.play(g, max_steps=max(BUDGETS))
         exits = collections.Counter(f'{n}:{r}' for n, r, _ in log.options)
         out.append(dict(seed=seed, episode=ep, length=log.length, died=log.died, cause=log.cause,
                         unlocks=log.unlocks, actions={ACTIONS[a]: c for a, c in log.actions.items()},
@@ -111,10 +140,17 @@ def main() -> None:
     ap.add_argument('--data', type=Path, default=ROOT / 'data' / 'humans_in_crafter_data')
     ap.add_argument('--record', type=Path, help='also save episodes as dataset-format npz under this folder')
     ap.add_argument('--out', type=Path, default=Path(__file__).with_name('results.json'))
+    ap.add_argument('--learned', type=Path, help='folder of learned worker nets <name>_s<seed>.pt')
+    ap.add_argument('--name', default='oak_scripted', help='agent folder name under --record')
+    ap.add_argument('--chunks', type=int, default=1, help='processes per seed')
     a = ap.parse_args()
 
-    with Pool(len(a.seeds)) as pool:
-        eps = [e for r in pool.map(play, [(s, a.episodes, a.record) for s in a.seeds]) for e in r]
+    size = -(-a.episodes // a.chunks)
+    jobs = [(s, c, min(size, a.episodes - c), a.record, a.learned, a.name)
+            for s in a.seeds for c in range(0, a.episodes, size)]
+    with Pool(len(jobs)) as pool:
+        eps = [e for r in pool.map(play, jobs) for e in r]
+    label = 'scripted OaK' if a.learned is None else a.name
 
     ref = reference_rows(a.data) if a.data.exists() else []
     unions = {g: session_union(a.data, g) for g in ('adult', 'child')} if a.data.exists() else {}
@@ -127,7 +163,7 @@ def main() -> None:
         sc = [sum(t < b for t in e['unlocks'].values()) for e in eps]
         per_seed = ' / '.join(
             f"{np.median([x for x, e in zip(sc, eps) if e['seed'] == s]):.0f}" for s in a.seeds)
-        print(f'| **scripted OaK, {b:,} steps** (seed medians {per_seed}) | {len(sc)} | {q(sc)} | '
+        print(f'| **{label}, {b:,} steps** (seed medians {per_seed}) | {len(sc)} | {q(sc)} | '
               f'{np.mean(sc):.1f} | {max(sc)} |')
     for label, xs in ref:
         print(f'| {label} | {len(xs)} | {q(xs)} | {np.mean(xs):.1f} | {max(xs)} |')

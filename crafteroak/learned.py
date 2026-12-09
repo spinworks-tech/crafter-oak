@@ -28,7 +28,7 @@ import torch.nn.functional as F
 
 import crafter
 
-from .imitation import OBS_DIM, features, game_obs
+from .imitation import features, game_obs, obs_dim
 from .workers import ACTIONS, Game, Worker, fixture, hold_vitals, make_workers
 
 N_ACT = len(ACTIONS)
@@ -55,21 +55,24 @@ def world_pool(seed: int, n: int) -> list[bytes]:
     return out
 
 
-def obs_tensor(g: Game) -> torch.Tensor:
-    v, inv, f = game_obs(g)
-    return torch.from_numpy(features(v[None], inv[None], np.array([f])))
+def obs_tensor(g: Game, memory: bool = False) -> torch.Tensor:
+    v, inv, f, m = game_obs(g)
+    return torch.from_numpy(features(v[None], inv[None], np.array([f]), m[None] if memory else None))
 
 
-def _mlp(out: int, hidden: int) -> nn.Sequential:
-    return nn.Sequential(nn.Linear(OBS_DIM, hidden), nn.ReLU(),
+def _mlp(inp: int, out: int, hidden: int) -> nn.Sequential:
+    return nn.Sequential(nn.Linear(inp, hidden), nn.ReLU(),
                          nn.Linear(hidden, hidden), nn.ReLU(), nn.Linear(hidden, out))
 
 
 class Policy(nn.Module):
-    def __init__(self, hidden: int = 256):
+    """``memory``: the input includes the remembered-map window (#11)."""
+
+    def __init__(self, hidden: int = 256, memory: bool = False):
         super().__init__()
-        self.actor = _mlp(N_ACT, hidden)
-        self.critic = _mlp(1, hidden)
+        self.memory = memory
+        self.actor = _mlp(obs_dim(memory), N_ACT, hidden)
+        self.critic = _mlp(obs_dim(memory), 1, hidden)
 
     def logits(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
         return self.actor(x).masked_fill(~mask, -1e9)
@@ -92,7 +95,8 @@ def train_bc(net: Policy, wd: dict[str, np.ndarray], epochs: int = 30, lr: float
     """
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    x = torch.from_numpy(features(wd['view'], wd['inv'], wd['face']))
+    x = torch.from_numpy(features(wd['view'], wd['inv'], wd['face'],
+                                  wd['mem'] if net.memory else None))
     y = torch.from_numpy(wd['action'].astype(np.int64))
     mask = torch.from_numpy(wd['train_mask'])
     eps = np.unique(wd['episode'])
@@ -131,10 +135,24 @@ class LearnedWorker:
 
     def __init__(self, base: Worker, net: Policy, seed: int = 0, greedy: bool = False):
         self.base, self.net, self.greedy = base, net, greedy
-        self.name, self.budget, self.mask = base.name, base.budget, base.mask
+        self.name, self.mask = base.name, base.mask
         self._mask = torch.from_numpy(base.mask)
         self.gen = torch.Generator().manual_seed(seed)
         self.counts: collections.Counter = collections.Counter()
+
+    @property
+    def budget(self) -> int:
+        return self.base.budget
+
+    @budget.setter
+    def budget(self, v: int) -> None:   # the manager caps budgets near the step limit
+        self.base.budget = v
+
+    def __getattr__(self, name):
+        # anything else (e.g. the manager's use of Make._at) is the scripted worker's
+        if name in ('base', '__setstate__') or name.startswith('__'):
+            raise AttributeError(name)
+        return getattr(self.base, name)
 
     def start(self, g: Game) -> str | None:
         return self.base.start(g)
@@ -144,7 +162,7 @@ class LearnedWorker:
 
     @torch.no_grad()
     def act(self, g: Game) -> int:
-        lg = self.net.logits(obs_tensor(g), self._mask)[0]
+        lg = self.net.logits(obs_tensor(g, self.net.memory), self._mask)[0]
         a = int(lg.argmax()) if self.greedy else int(
             torch.multinomial(F.softmax(lg, -1), 1, generator=self.gen))
         assert self.mask[a], f'{self.name} emitted masked action {ACTIONS[a]}'
@@ -155,8 +173,9 @@ class LearnedWorker:
 class WorkerEnv:
     """One worker's option as an RL episode, from a pool of saved worlds."""
 
-    def __init__(self, name: str, pool: list[bytes], seed: int = 0, reseed: bool = True):
-        self.name, self.pool, self.reseed = name, pool, reseed
+    def __init__(self, name: str, pool: list[bytes], seed: int = 0, reseed: bool = True,
+                 memory: bool = False):
+        self.name, self.pool, self.reseed, self.memory = name, pool, reseed, memory
         self.rng = np.random.default_rng(seed)
         self.base = make_workers(seed)[name]
         self.mask = self.base.mask
@@ -175,7 +194,7 @@ class WorkerEnv:
             fixture(self.g, self.name)
             if self.base.start(self.g) is None:
                 self.steps = 0
-                return obs_tensor(self.g)[0]
+                return obs_tensor(self.g, self.memory)[0]
             if index is not None:
                 raise RuntimeError(f'{self.name} cannot start in world {index}')
         raise RuntimeError(f'{self.name} never startable')
@@ -185,7 +204,7 @@ class WorkerEnv:
         self.hook(self.g)
         self.steps += 1
         s = self.base.status(self.g)
-        return obs_tensor(self.g)[0], float(s == 'success'), s
+        return obs_tensor(self.g, self.memory)[0], float(s == 'success'), s
 
 
 # -- PPO --------------------------------------------------------------------------

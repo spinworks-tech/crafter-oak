@@ -98,5 +98,8 @@ best DQN. It is hand-written, so it is a reference point, not a learning
 result. Learned workers (PPO, 300k steps each) initialised by behaviour
 cloning from human segments learn faster than from scratch on 6 of 16
 workers, end higher on 2 (eat_cow, defeat_zombie), and lower on none
-([learning/bc_workers](learning/bc_workers/README.md)). Dated results are in [docs/progress.md](docs/progress.md); the plan is
+([learning/bc_workers](learning/bc_workers/README.md)). Under the same
+manager, the learned workers reach 6 achievements per life (BC + RL) and 5
+(scratch); giving them a remembered map as a flat input made both worse
+([learning/manager](learning/manager/README.md#learned-workers-under-the-manager-11-2026-12-09)). Dated results are in [docs/progress.md](docs/progress.md); the plan is
 in the wiki.

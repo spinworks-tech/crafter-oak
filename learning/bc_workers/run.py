@@ -3,6 +3,8 @@
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py worlds   # world pools
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc       # BC x 3 noop modes, eval
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --mode drop
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc --memory --modes drop   # #11
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --memory --mode drop
     .venv/bin/python learning/bc_workers/run.py report
 
 Needs ``runs/imitation/segments.npz`` (``imitation.build_dataset``). Nets and
@@ -82,8 +84,13 @@ def cmd_worlds(a) -> None:
 
 # -- BC -----------------------------------------------------------------------
 
+def _sfx(memory: bool) -> str:
+    """Suffix for nets and result files of the memory variant (#11)."""
+    return '_mem' if memory else ''
+
+
 def bc_job(args) -> dict:
-    name, mode, seed = args
+    name, mode, seed, memory = args
     torch = _torch()
     from crafteroak import imitation as I
     from crafteroak.learned import Policy, evaluate, train_bc
@@ -92,9 +99,9 @@ def bc_job(args) -> dict:
     wd = I.worker_data(data, name, make_workers()[name].mask, mode)
     labels = dict(collections.Counter(I.ACTIONS[k] for k in wd['action']))
     torch.manual_seed(seed)
-    net = Policy()
+    net = Policy(memory=memory)
     fit = train_bc(net, wd, seed=seed) if len(wd['action']) else dict(train=0, val=0)
-    path = RUNS / 'bc' / mode / f'{name}_s{seed}.pt'
+    path = RUNS / f'bc{_sfx(memory)}' / mode / f'{name}_s{seed}.pt'
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(net.state_dict(), path)
     ev = evaluate(net, name, eval_pool(seed), seed)
@@ -111,34 +118,35 @@ def scripted_job(args) -> dict:
 def cmd_bc(a) -> None:
     HERE.mkdir(exist_ok=True)
     names = a.workers or worker_names()
-    jobs = [(n, m, s) for n in names for m in MODES for s in SEEDS]
+    jobs = [(n, m, s, a.memory) for n in names for m in a.modes for s in SEEDS]
     # big datasets first so the pool stays busy
     with Pool(a.jobs) as p:
         res = list(p.imap_unordered(bc_job, sorted(jobs, key=lambda j: j[0] != 'collect_wood'), chunksize=1))
-        scripted = p.map(scripted_job, [(n, s) for n in names for s in SEEDS], chunksize=1)
-    (HERE / 'bc.json').write_text(json.dumps(res, indent=1))
-    (HERE / 'scripted.json').write_text(json.dumps(scripted, indent=1))
+        if not (HERE / 'scripted.json').exists():
+            scripted = p.map(scripted_job, [(n, s) for n in names for s in SEEDS], chunksize=1)
+            (HERE / 'scripted.json').write_text(json.dumps(scripted, indent=1))
+    (HERE / f'bc{_sfx(a.memory)}.json').write_text(json.dumps(res, indent=1))
 
 
 # -- RL -----------------------------------------------------------------------
 
 def rl_job(args) -> dict:
-    name, arm, seed, mode, steps = args
+    name, arm, seed, mode, steps, memory = args
     torch = _torch()
     from crafteroak.learned import Policy, WorkerEnv, evaluate, ppo
     train = pickle.loads((RUNS / 'worlds_train.pkl').read_bytes())
     torch.manual_seed(1000 + seed)
-    net = Policy()
+    net = Policy(memory=memory)
     if arm == 'bc':
-        net.load_state_dict(torch.load(RUNS / 'bc' / mode / f'{name}_s{seed}.pt'))
+        net.load_state_dict(torch.load(RUNS / f'bc{_sfx(memory)}' / mode / f'{name}_s{seed}.pt'))
     pool = eval_pool(seed)
     start = summarise(evaluate(net, name, pool, seed))
-    episodes = ppo(net, lambda s: WorkerEnv(name, train, s), steps, seed=seed)
-    path = RUNS / 'rl' / arm / f'{name}_s{seed}.pt'
+    episodes = ppo(net, lambda s: WorkerEnv(name, train, s, memory=memory), steps, seed=seed)
+    path = RUNS / f'rl{_sfx(memory)}' / arm / f'{name}_s{seed}.pt'
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(net.state_dict(), path)
     ev = evaluate(net, name, pool, seed)
-    return dict(worker=name, arm=arm, seed=seed, mode=mode, budget=steps, start=start,
+    return dict(worker=name, arm=arm, seed=seed, mode=mode, memory=memory, budget=steps, start=start,
                 curve=[(t, s == 'success', n) for t, s, n in episodes],
                 actions=ev['actions'], **summarise(ev))
 
@@ -147,9 +155,9 @@ def cmd_rl(a) -> None:
     HERE.mkdir(exist_ok=True)
     names = a.workers or worker_names()
     slow = {'collect_iron', 'defeat_zombie', 'defeat_skeleton', 'wake_up', 'collect_coal'}
-    jobs = [(n, arm, s, a.mode, a.steps) for n in names for arm in ('bc', 'scratch') for s in SEEDS]
+    jobs = [(n, arm, s, a.mode, a.steps, a.memory) for n in names for arm in ('bc', 'scratch') for s in SEEDS]
     jobs.sort(key=lambda j: j[0] not in slow)
-    out = HERE / 'rl.json'
+    out = HERE / f'rl{_sfx(a.memory)}.json'
     res = json.loads(out.read_text()) if out.exists() and a.workers else []
     keep = [r for r in res if r['worker'] not in names]
     with Pool(a.jobs) as p:
@@ -157,7 +165,7 @@ def cmd_rl(a) -> None:
         for r in p.imap_unordered(rl_job, jobs, chunksize=1):
             new.append(r)
             print(r['worker'], r['arm'], r['seed'], f"{r['start']['success']}->{r['success']}/{r['n']}", flush=True)
-    (RUNS / 'rl_raw.json').write_text(json.dumps(keep + new))
+    (RUNS / f'rl_raw{_sfx(a.memory)}.json').write_text(json.dumps(keep + new))
     out.write_text(json.dumps([compact(r) for r in keep + new]))
 
 
@@ -262,15 +270,51 @@ def cmd_report(a) -> None:
               + '; policy ' + ', '.join(f'{k} {100 * act[k] / sum(act.values()):.0f}%' for k in keys if act[k]))
     print()
 
-    rl_path = HERE / 'rl.json'
-    if not rl_path.exists():
-        return
-    rl = json.loads(rl_path.read_text())
+    runs = {}
+    for memory in (False, True):
+        path = HERE / f'rl{_sfx(memory)}.json'
+        if path.exists():
+            runs[memory] = json.loads(path.read_text())
+            q2_tables(runs[memory], names, sc_by, rate, 'with memory' if memory else 'reactive (no memory)')
+    if len(runs) == 2:
+        memory_table(runs[False], runs[True], names, rate)
+
+
+def _by_arm(rl: list[dict]) -> dict:
+    rb = collections.defaultdict(list)
+    for r in rl:
+        rb[r['worker'], r['arm']].append(r)
+    return rb
+
+
+def memory_table(off: list[dict], on: list[dict], names: list[str], rate) -> None:
+    """Per worker and arm: final success and curve AUC without vs with memory."""
+    a, b = _by_arm(off), _by_arm(on)
+    auc = lambda rs: np.mean([np.nanmean(curve(r)) for r in rs])  # noqa: E731
+    print('### Memory effect: reactive vs with memory, same arm, same budget\n')
+    print('| worker | BC + RL: success, reactive / memory (Fisher p) | AUC | '
+          'scratch: success, reactive / memory (Fisher p) | AUC |')
+    print('|---|---|---|---|---|')
+    for n in names:
+        cells = []
+        for arm in ('bc', 'scratch'):
+            x, y = a[n, arm], b[n, arm]
+            if not x or not y:
+                cells += ['-', '-']
+                continue
+            p = fisher(sum(r['success'] for r in x), sum(r['n'] for r in x),
+                       sum(r['success'] for r in y), sum(r['n'] for r in y))
+            cells += [f'{rate(x)} / {rate(y)} ({p:.2g})', f'{auc(x):.2f} / {auc(y):.2f}']
+        print(f"| {n} | {' | '.join(cells)} |")
+    print()
+
+
+def q2_tables(rl: list[dict], names: list[str], sc_by: dict, rate, label: str) -> None:
     rb = collections.defaultdict(list)
     for r in rl:
         rb[r['worker'], r['arm']].append(r)
     budget = rl[0]['budget']
-    print(f'### Q2 method 1: BC-initialised vs scratch, PPO {budget // 1000}k steps per worker, 3 seeds x 40\n')
+    print(f'### Q2 method 1, {label}: BC-initialised vs scratch, PPO {budget // 1000}k steps per worker, 3 seeds x 40\n')
     print('| worker | segments | BC only | BC + RL | scratch | steps to success, BC + RL / scratch | '
           'curve AUC, BC + RL / scratch | ceiling (Fisher p) | speed | scripted |')
     print('|---|---|---|---|---|---|---|---|---|---|')
@@ -291,7 +335,7 @@ def cmd_report(a) -> None:
               f"{_q([x for r in s for x in r['steps']])} | {auc(b):.2f} / {auc(s):.2f} | {ceil} ({p:.2g}) | "
               f"{speed} ({d:+.2f}) | {rate(sc_by[n])} |")
     print()
-    print('### Learning curves: mean 0.99^steps x success per budget bin (5 bins shown), mean of 3 seeds\n')
+    print(f'### Learning curves, {label}: mean 0.99^steps x success per budget bin (5 bins shown), mean of 3 seeds\n')
     print('| worker | arm | ' + ' | '.join(f'{int(budget * (i + 1) / 5 / 1000)}k' for i in range(5)) + ' |')
     print('|---|---|' + '---|' * 5)
     for n in names:
@@ -308,6 +352,7 @@ def cmd_report(a) -> None:
     for arm, c in act.items():
         tot_ = sum(c.values())
         print(f"- {arm} + RL, evaluation actions: " + ', '.join(f'{k} {100 * v / tot_:.0f}%' for k, v in c.most_common()))
+    print()
 
 
 def main() -> None:
@@ -317,6 +362,8 @@ def main() -> None:
     ap.add_argument('--workers', nargs='*')
     ap.add_argument('--mode', default='drop', choices=MODES)
     ap.add_argument('--steps', type=int, default=300_000)
+    ap.add_argument('--memory', action='store_true', help='remembered-map input (#11)')
+    ap.add_argument('--modes', nargs='+', default=list(MODES), choices=MODES, help='noop treatments for bc')
     a = ap.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', '')
     {'worlds': cmd_worlds, 'bc': cmd_bc, 'rl': cmd_rl, 'report': cmd_report}[a.stage](a)

@@ -9,6 +9,7 @@ Produced by `python -m crafteroak.profiles data/humans_in_crafter_data runs/rec`
 - DQN agents: the final checkpoint, which is the last 5 evaluation episodes of each of the 13 seeds (65 per agent).
 - Random agent: all 297 episodes.
 - Scripted OaK: 40 episodes × 3 seeds, recorded with `eval_manager.py --record`.
+- Learned OaK (four variants, [#11](https://github.com/spinworks-tech/crafter-oak/issues/11)): the same manager and worlds with learned workers, 40 episodes × 3 seeds each, recorded with `eval_manager.py --learned … --record`. Profiled in [Learned OaK](#learned-oak) below.
 
 ## Profile per group
 
@@ -161,7 +162,40 @@ Each divergence gets a hypothesis tagged with one of four causes: **reward**, **
 6. **Humans idle 38–45% of steps; no agent idles.** *Budget:* humans play in real time, and `noop` is time spent thinking and reacting, not a choice. The dataset's random agent is built with 47.5% noop to match. Any per-step comparison gives humans only about 60% of the active steps the agents get.
 7. **Scripted OaK has the human opening, but nothing else in its profile looks human.** On the first three unlocks it is closer to adults (0.55) than adults are to each other (0.62): it plays the adults' most common opening, wood → table → pickaxe, every time. Otherwise it is idle 0%, moving 67%, reaches wood in 5 steps (adults 18) and sees twice the adults' map per step. *Option set:* the workers are hand-written with the rules built in. This sets a reference point for the learned OaK (#6–#8); it is not a target.
 
+8. **Learned OaK keeps the human opening, then fails the recipes and dies.** On the first three unlocks it is as close to adults as scripted OaK is (0.56-0.57 against 0.55). After that it presses recipes on 6-15% of steps, against 1-2% for scripted OaK and humans. Its revisit rate is 0.45-0.57, above DQN, and it dies in every episode, mostly of the drain, arrows and zombies. *Option set + perception:* each worker was trained from a fixture start with the table 2-5 cells away, and the manager calls it with the table up to 25 steps away. The workers act on the current view, so a worker that cannot see the table presses the recipe anyway.
+
 **Children vs adults** differ in degree, not kind. Children are more idle (45% vs 38%), see less of the map (6.9% vs 8.0% in 200 steps), are slower to each unlock, and have the same death profile.
+
+## Learned OaK
+
+The scripted manager over learned workers (#11): BC + RL or scratch, each with or without a 15×15 remembered-map window. The full tables, with every group as a row, come from the same command. Medians, with scripted OaK and adults for reference.
+
+| | adults | scripted OaK | BC + RL | scratch | BC + RL, memory | scratch, memory |
+|---|---|---|---|---|---|---|
+| episodes | 446 | 120 | 120 | 120 | 120 | 120 |
+| episode length (steps) | 203 | 568 | 426 | 336 | 329 | 338 |
+| achievements | 5 | 16 | 6 | 5 | 5 | 4 |
+| steps to first unlock | 17 | 6 | 6 | 6 | 6 | 6 |
+| idle (`noop`) | 38% | 0% | 0% | 0% | 0% | 0% |
+| asleep | 0% | 20% | 14% | 10% | 0% | 0% |
+| moving | 40% | 67% | 54% | 61% | 49% | 52% |
+| `do` | 16% | 11% | 14% | 18% | 28% | 26% |
+| place / make presses | 2% | 1% | 15% | 6% | 12% | 1% |
+| moves blocked | 22% | 4% | 18% | 19% | 21% | 18% |
+| cells moved per 100 steps | 30 | 64 | 39 | 44 | 34 | 36 |
+| revisit rate | 0.18 | 0.25 | 0.45 | 0.48 | 0.50 | 0.57 |
+| map seen, first 200 steps | 8.0% | 16.0% | 7.0% | 6.9% | 5.8% | 5.6% |
+| map seen, whole episode | 8.5% | 34.8% | 12.2% | 9.6% | 6.8% | 6.1% |
+| died | 100% | 35% | 100% | 100% | 100% | 100% |
+| main cause of death | zombie 67% | arrow 60% | arrow 38% | vitals 34% | vitals 42% | vitals 52% |
+| reach make_wood_pickaxe | 48% | 99% | 54% | 29% | 26% | 20% |
+| reach collect_stone | 27% | 98% | 32% | 9% | 7% | 3% |
+| reach defeat_zombie | 59% | 76% | 22% | 9% | 3% | 2% |
+| order distance to adults, first 3 / whole | 0.62 / 0.68 | 0.55 / 0.77 | 0.56 / 0.70 | 0.57 / 0.69 | 0.56 / 0.68 | 0.57 / 0.69 |
+
+- **The human prior changes how far the agent gets, not how human its order is.** BC + RL reaches the pickaxe, stone and zombie twice to three times as often as scratch. Its unlock order is the same distance from adults (0.70 vs 0.69, whole sequence), because the manager sets the order.
+- **Learned workers move like a policy, not a planner.** Revisit rates of 0.45-0.57 sit above DQN (0.37) and far above humans (0.18). Map seen in the first 200 steps (6-7%) is at the human level, half of scripted OaK.
+- **Memory makes the agent see less.** With the map window the agent sees 6-7% of the map over its life, against 10-12% without, and uses `do` more (26-28% vs 14-18%). That fits the collapsed creature-chasing workers ([learning/bc_workers](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/bc_workers/README.md#with-memory-11-2026-12-09)).
 
 ## Caveats
 

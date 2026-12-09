@@ -40,7 +40,10 @@ import numpy as np
 from .data import ACHIEVEMENTS, STOCK_ACTIONS, Episode, _classify, episode_paths, load_episode, unlocks
 from .metrics import GROUP_LABELS, SLEEPING, facing
 
-GROUP_LABELS = {**GROUP_LABELS, 'oak': 'scripted OaK'}
+GROUP_LABELS = {**GROUP_LABELS, 'oak': 'scripted OaK',
+                'oakbc': 'learned OaK, BC + RL', 'oakscratch': 'learned OaK, scratch',
+                'oakbcmem': 'learned OaK, BC + RL, memory',
+                'oakscratchmem': 'learned OaK, scratch, memory'}
 DQN_GROUPS = ('rewagent', 'noveldagent', 'aptagent')
 FINAL_EPISODES = 5          # per DQN seed: one evaluation round at the last checkpoint
 MAP = 64

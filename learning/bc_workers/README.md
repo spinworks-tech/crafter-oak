@@ -19,6 +19,8 @@ CUDA_VISIBLE_DEVICES= .venv/bin/python -c "from crafteroak.imitation import buil
 CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py worlds   # 3 min
 CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc       # ~25 min on 15 cores
 CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --mode drop   # ~3 h on 15 cores
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc --memory --modes drop   # #11
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --memory --mode drop    # ~6 h on 15 cores
 .venv/bin/python learning/bc_workers/run.py report > learning/bc_workers/report.md
 ```
 
@@ -27,7 +29,7 @@ CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --mode drop
 | piece | choice |
 |---|---|
 | observation | what a person sees, from fields the logs and the env both have: the 9×7 semantic window around the player (one-hot, 19 ids), the 16 inventory counts / 9, facing (4 ways or asleep). The logs have no facing field: it is read from the arrow on the player sprite. [`tests/test_imitation.py`](../../tests/test_imitation.py) records a live game and checks that the log-side observation equals the live one on every step, through a night and a sleep |
-| no memory | the net is reactive: no remembered map (the scripted workers have one) |
+| memory | #6: none, the net is reactive. #11 (`--memory`): also a 15×15 window of the remembered map around the player (one-hot over 14 values: never seen, 12 materials, off-map), written by the same `remember()` the scripted workers use and replayed over the logs the same way. Memory starts empty when the worker starts |
 | data | adults + children, no `_trial` episodes: 136,247 (obs, action) pairs in 12,363 segments (19 of the 12,394 unlocks have no steps: two counters rose on one step, or at step 0) |
 | net | separate actor and critic MLPs, 1,218 → 256 → 256; masked actions get −∞ logits |
 | BC | masked cross-entropy, Adam 1e-3, ≥ 30 epochs and ≥ 1,500 gradient steps, best epoch on 15% held-out episodes |
@@ -141,10 +143,56 @@ under 0.5% in both, because they succeed on the first press. No noop
   arrows, lava) or runs out of budget.
 - **Learned workers are below scripted** on coal, iron, zombie, skeleton
   and eat_cow. The scripted workers plan on a remembered map, which these
-  nets do not have. Adding memory (frame stack or recurrence) is the
-  obvious next variable. It should go into both arms.
+  nets do not have. Adding memory is the obvious next variable; it went
+  into both arms in #11 (next section) and did not close the gap.
 
 Caveats: 300k steps per worker is small next to DQN's 1M for the whole game.
 The ceiling verdicts are at that budget, not asymptotic. BC used adults and
 children pooled; the per-group split is Q4
 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9)).
+
+## With memory (#11, 2026-12-09)
+
+Same data, budget, seeds, worlds and decision rules; both arms get the
+15×15 remembered-map window (input 1,218 → 4,368). Tables:
+[`report.md`](report.md), sections "with memory" and "Memory effect".
+
+**Q2 with memory.** BC + RL faster on collect_wood (+0.08) and eat_cow
+(+0.05); higher ceiling on defeat_zombie (17 vs 3 / 120, p = 0.0017);
+**lower ceiling on make_stone_pickaxe** (110 vs 120, p = 0.0016: BC + RL seed 1
+collapses in its last ~15k steps, down to 12-40 successes per ~45 training
+episodes, and scores 30/40 at evaluation; the other five runs are 40/40). The other 13: no effect.
+The prior still helps the creature workers, in a smaller way.
+
+**Memory effect, same arm, reactive → memory** (success / 120):
+
+| worker | BC + RL | scratch |
+|---|---|---|
+| eat_cow | 113 → 42 (p = 2e-23) | 102 → 28 (p = 1e-22) |
+| defeat_zombie | 45 → 17 (p = 6e-5) | 20 → 3 (p = 3e-4) |
+| defeat_skeleton | 13 → 2 (p = 0.006) | 5 → 7 |
+| make_stone_pickaxe | 120 → 110 (p = 0.002) | 120 → 120 |
+| the other 12 | no significant change | no significant change |
+
+Memory raised no worker. It lowered the creature workers in both arms,
+which rules out the human data as the cause. What the runs show:
+
+- **BC overfits the larger input.** Held-out accuracy drops with memory
+  on eat_cow (0.47 → 0.37), defeat_zombie (0.52 → 0.45) and
+  make_stone_pickaxe (0.25 → 0.18), and is flat on wood, coal and
+  skeleton. 225 extra one-hot cells, most of them unique to an episode,
+  let the MLP memorise training episodes. Human memory also covers the
+  whole life so far, while the worker's starts empty, a second shift.
+- **PPO collapses on the moving targets.** Memory eat_cow policies die
+  10-12 times in 40 episodes against 0-1 reactive, and one scratch seed
+  presses move_left 8 times in 8,730 steps. The creature is in the 9×7
+  view; the memory window is 3.6× more input that is mostly irrelevant to
+  chasing it, through a plain MLP.
+- **Where memory should help, it does not yet.** coal and iron (search
+  underground, then go back) are unchanged: 79-88 and 25-31 / 120 in
+  every arm, against 118 and 116 scripted.
+
+So this says the encoding fails, not that memory is useless: a flat
+one-hot map into an MLP is the wrong inductive bias. A convolutional
+encoder over the map, or a coarser summary (direction and distance to the
+nearest remembered material of each kind), is the next thing to try.

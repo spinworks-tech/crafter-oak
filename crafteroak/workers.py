@@ -88,20 +88,7 @@ class Game:
         return self.inv['health'] <= 0
 
     def _look(self) -> None:
-        (px, py), (w, h) = self.pos, VIEW
-        x0, x1 = max(px - w // 2, 0), min(px + w // 2 + 1, self.mem.shape[0])
-        y0, y1 = max(py - h // 2, 0), min(py + h // 2 + 1, self.mem.shape[1])
-        win = self.sem[x0:x1, y0:y1]
-        old = self.mem[x0:x1, y0:y1]
-        is_obj = win > len(MAT)
-        # An object hides the material under it: keep what we knew, else assume
-        # the material that kind of object stands on.
-        # Arrows also fly over water and lava, so under an arrow stays unknown.
-        under = np.where(win == OBJ['skeleton'], MAT['path'],
-                         np.where(win == OBJ['arrow'], 0, MAT['grass']))
-        self.mem[x0:x1, y0:y1] = np.where(is_obj, np.where(old > 0, old, under), win)
-        self.objects = {tuple(int(c) for c in xy): int(self.sem[tuple(xy)])
-                        for xy in np.argwhere(is_obj) + (x0, y0)}
+        self.objects = remember(self.mem, self.sem, self.pos)
 
     def in_view(self, xy) -> bool:
         (px, py), (w, h) = self.pos, VIEW
@@ -122,6 +109,28 @@ class Game:
         if self.inv['stone_pickaxe']:
             out[MAT['iron']] = 1
         return out
+
+
+def remember(mem: np.ndarray, sem: np.ndarray, pos) -> dict[tuple[int, int], int]:
+    """Write the 9x7 view of ``sem`` around ``pos`` into ``mem`` (in place).
+
+    ``mem`` holds material ids, 0 where never seen. Returns the objects in
+    view, ``{(x, y): id}``. Pure, so the logs can replay it (``imitation``).
+    """
+    (px, py), (w, h) = (int(pos[0]), int(pos[1])), VIEW
+    x0, x1 = max(px - w // 2, 0), min(px + w // 2 + 1, mem.shape[0])
+    y0, y1 = max(py - h // 2, 0), min(py + h // 2 + 1, mem.shape[1])
+    win = sem[x0:x1, y0:y1]
+    old = mem[x0:x1, y0:y1]
+    is_obj = win > len(MAT)
+    # An object hides the material under it: keep what we knew, else assume
+    # the material that kind of object stands on.
+    # Arrows also fly over water and lava, so under an arrow stays unknown.
+    under = np.where(win == OBJ['skeleton'], MAT['path'],
+                     np.where(win == OBJ['arrow'], 0, MAT['grass']))
+    mem[x0:x1, y0:y1] = np.where(is_obj, np.where(old > 0, old, under), win)
+    return {tuple(int(c) for c in xy): int(sem[tuple(xy)])
+            for xy in np.argwhere(is_obj) + (x0, y0)}
 
 
 def _inside(xy, shape) -> bool:

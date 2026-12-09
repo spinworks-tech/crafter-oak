@@ -67,6 +67,22 @@ def test_ppo_and_evaluate_run():
     assert all(e['status'] == 'success' for e in L.evaluate(None, 'place_table', POOL)['episodes'])
 
 
+def test_memory_net_and_manager_hooks():
+    net = L.Policy(memory=True)
+    we = L.WorkerEnv('collect_stone', POOL, memory=True)
+    o = we.reset(0)
+    assert o.shape == (I.obs_dim(True),)
+    w = L.LearnedWorker(make_workers()['make_wood_pickaxe'], net)
+    w.budget = 7                       # the manager caps budgets; status must see it
+    assert w.base.budget == 7 and w.budget == 7
+    assert callable(w._at)             # the manager asks the scripted worker for table cells
+    wd = dict(view=np.ones((40, 9, 7), np.uint8), mem=np.zeros((40, I.MEM, I.MEM), np.uint8),
+              inv=np.zeros((40, 16), np.uint8), face=np.zeros(40, np.int64),
+              action=np.full(40, A['do']), episode=np.array([f'e{i % 8}' for i in range(40)]),
+              train_mask=make_workers()['collect_wood'].mask)
+    assert L.train_bc(net, wd, epochs=1, min_steps=5)['val'] > 0
+
+
 def test_learned_worker_runs_in_run():
     we = L.WorkerEnv('collect_drink', POOL)
     we.reset(1)

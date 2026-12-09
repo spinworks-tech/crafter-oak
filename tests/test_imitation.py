@@ -18,7 +18,7 @@ from crafteroak import imitation as I  # noqa: E402
 from crafteroak.data import ACHIEVEMENTS, INVENTORY, Episode, load_episode  # noqa: E402
 from crafteroak.metrics import facing_dirs  # noqa: E402
 from crafteroak.recorder import EpisodeRecorder  # noqa: E402
-from crafteroak.workers import ACTIONS, A, Game  # noqa: E402
+from crafteroak.workers import ACTIONS, A, Game, remember  # noqa: E402
 
 
 def test_log_obs_matches_live():
@@ -43,14 +43,23 @@ def test_log_obs_matches_live():
         ep = load_episode(env.paths[0])
     face = facing_dirs(ep.image)
     n = len(ep)
-    asleep = 0
+    asleep = differ = 0
+    mem = np.zeros((64, 64), np.uint8)
     for i in range(n):
-        view, inv, f = live[i + 1]   # live[0] is the reset state, dropped by the loader
+        view, inv, f, live_mem = live[i + 1]   # live[0] is the reset state, dropped by the loader
         assert (I.view_ids(ep.semantic[i], ep.player_pos[i]) == view).all(), i
         assert (ep.inventory[i] == inv).all(), i
         assert face[i] == f, (i, face[i], f)
         asleep += f == 4
+        # memory replayed from the logs = live memory, except cells the live
+        # game saw only in the reset view (the logs keep no reset semantic map)
+        remember(mem, ep.semantic[i], ep.player_pos[i])
+        log_mem = I.mem_crop(mem, ep.player_pos[i])
+        bad = log_mem != live_mem
+        assert (log_mem[bad] == 0).all(), i
+        differ += bad.sum()
     assert asleep > 50, asleep  # the sleep (and its darkened frames) was covered
+    assert differ < n * 10, differ  # only the edge strip of the reset view
 
 
 def test_view_edges():
@@ -61,6 +70,10 @@ def test_view_edges():
     assert (v[4:, 3:] == sem[:5, :4]).all()
     v = I.view_ids(sem, (30, 40))
     assert (v == sem[26:35, 37:44]).all()
+    m = I.mem_crop(sem.astype(np.uint8), (0, 63))
+    assert m.shape == (I.MEM, I.MEM)
+    assert (m[:7] == I.OFF_MAP).all() and (m[:, 8:] == I.OFF_MAP).all()
+    assert (m[7:, :8] == sem[:8, 56:]).all()
 
 
 def test_features():
@@ -69,6 +82,11 @@ def test_features():
     inv = np.full((2, 16), 9, np.uint8)
     f = I.features(view, inv, np.array([0, 4]))
     assert f.shape == (2, I.OBS_DIM)
+    mem = np.full((2, I.MEM, I.MEM), I.OFF_MAP, np.uint8)
+    fm = I.features(view, inv, np.array([0, 4]), mem)
+    assert fm.shape == (2, I.obs_dim(True)) and (fm[:, :I.OBS_DIM] == f).all()
+    assert fm[:, I.OBS_DIM:].sum(1).tolist() == [I.MEM * I.MEM] * 2
+    assert fm[0, I.OBS_DIM + I.OFF_MAP] == 1
     assert f[:, :63 * I.N_IDS].sum(1).tolist() == [63, 63]
     assert f[1, (4 * 7 + 3) * I.N_IDS + I.N_IDS - 1] == 1
     assert f[0, -5] == 1 and f[1, -1] == 1 and f[:, -5:].sum() == 2

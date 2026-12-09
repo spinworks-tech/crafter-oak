@@ -118,6 +118,57 @@ behavioural difference for Q3.
   so creature spawns differ between runs of the same seed. Within one
   process, runs repeat exactly. The world map itself is always the same.
 
+## Learned workers under the manager (#11, 2026-12-09)
+
+The same manager, worlds and rules, with every worker replaced by a
+`LearnedWorker` from [learning/bc_workers](../bc_workers/README.md) (PPO
+300k steps; the net for env seed *s* is the one trained with seed *s*). The
+scripted worker still decides when an option can start and when it ends.
+Four agents: {behaviour-cloned + RL, scratch} × {reactive, 15×15 remembered
+map}.
+
+```
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/manager/eval_manager.py --learned runs/imitation/rl/bc --name oakbc --record runs/rec --out learning/manager/results_oakbc.json
+```
+
+(`--learned runs/imitation/rl_mem/bc --name oakbcmem` for the memory nets;
+`scratch` for the other arm. The recorded folder name, up to the first `_`,
+is the group name in `metrics` and `profiles`.)
+
+| agent | episodes | achievements, median [q1, q3] | mean | max | episode length |
+|---|---|---|---|---|---|
+| scripted OaK | 120 | 16 [15, 16] | 15.0 | 16 | 598 [396, 866] |
+| **learned OaK, BC + RL** (seed medians 7 / 6 / 6) | 120 | **6 [5, 9]** | 7.0 | 14 | 426 [312, 842] |
+| learned OaK, scratch (5 / 6 / 6) | 120 | 5 [4, 6] | 5.6 | 12 | 336 [309, 515] |
+| learned OaK, BC + RL, memory (5 / 5 / 4) | 120 | 5 [4, 6] | 4.7 | 12 | 329 [244, 402] |
+| learned OaK, scratch, memory (4 / 4 / 4) | 120 | 4 [3, 6] | 4.5 | 10 | 338 [230, 402] |
+| adults, per episode | 446 | 5 [4, 7] | 5.7 | 13 | 203 [178, 242] |
+| DQN extrinsic, final checkpoint | 65 | 7 [6, 8] | 6.7 | 10 | 334 [251, 409] |
+
+Unlock rate, BC + RL / scratch (reactive): make_wood_pickaxe 54% / 29%,
+eat_cow 78% / 59%, collect_stone 32% / 9%, defeat_zombie 22% / 9%, wake_up
+75% / 61%, collect_coal 9% / 2%, place_furnace 7% / 0%, collect_iron 1% / 0%.
+Every learned agent dies in all 120 episodes (scripted: 35%), mostly to
+arrows, zombies and the vitals drain.
+
+What breaks the chain:
+
+- **Crafting fails under the manager.** The make_* workers are 120/120 in
+  their own evaluation, where the fixture puts the table 2-5 cells away.
+  The manager calls them whenever a table is within 25 steps. Under the
+  manager they exit on budget 17-37 times per 120 episodes and press recipes
+  on 6-15% of all steps (scripted: 1%). make_wood_pickaxe reaches 20-54% of
+  episodes against 99% scripted, and everything after it inherits that.
+  Likely cause: a start-state shift, not a bad worker.
+- **Refills are slower and riskier.** eat_cow exits `dead` 49-79 times and
+  collect_drink is called 600-1,700 times per 120 episodes: the learned
+  refills take long enough that the manager spends the episode on them.
+- **The human prior shows here too.** BC + RL beats scratch by one
+  achievement per episode in the reactive pair, through eat_cow,
+  make_wood_pickaxe and the stone chain behind it.
+- **Memory makes the whole agent worse** (5 and 4 against 6 and 5), as it
+  made eat_cow and defeat_zombie worse in isolation.
+
 ## Next
 
 The behaviour profile (Q3, #5) and the recorder (#3) can now use these
