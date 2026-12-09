@@ -4,6 +4,61 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
+## 2026-12-09 — Behaviour-cloned vs from-scratch workers, Q2 method 1 ([#6](https://github.com/spinworks-tech/crafter-oak/issues/6))
+
+**Built.**
+- [`crafteroak/imitation.py`](../crafteroak/imitation.py): the observation a
+  learned worker gets, built from fields the logs and the env share: the 9×7
+  semantic window, the inventory, and facing read from the sprite's arrow.
+  Also segment cutting and the three noop treatments. 136,247 human pairs in
+  12,363 segments.
+- [`crafteroak/learned.py`](../crafteroak/learned.py): masked actor-critic
+  MLP, BC, PPO on one worker's option (reward 1 on its own success, nothing
+  else), and `LearnedWorker`, a drop-in for a scripted worker in `run()` and
+  the manager.
+- Training resets from pickled worlds (1 ms against 2.8 s for world
+  generation) with rendering off (750 steps/s).
+- Evaluation uses the scripted table's worlds, identical across arms.
+- Tests: [`tests/test_imitation.py`](../tests/test_imitation.py) (the log-side
+  observation equals the live one on every step of a recorded game),
+  [`tests/test_learned.py`](../tests/test_learned.py).
+
+**Numbers.** Write-up:
+[`learning/bc_workers/`](../learning/bc_workers/README.md). PPO 300k steps per
+worker, 3 seeds × 40 worlds, verdict rules fixed before the runs.
+
+| verdict | workers |
+|---|---|
+| faster | collect_wood, collect_drink, collect_stone, collect_coal, eat_cow, defeat_zombie |
+| higher ceiling | eat_cow 113 vs 102 / 120, defeat_zombie 45 vs 20 |
+| lower ceiling | none |
+| no effect | sapling, the 3 place, the 3 make, wake_up, iron, skeleton |
+
+noop treatment (BC only, successes / 1,920): drop 1,261, collapse 1,242,
+keep 1,245. Action histograms are the same, since masking at inference
+renormalises. `drop` was used.
+
+**Learned.**
+- The human prior helps where the task is finding and approaching
+  something, most of all chasing a cow. Scratch PPO is at 0.03 return after
+  60k steps; BC + RL is at 0.43.
+- BC alone is no better than random on crafting. The segments that end in a
+  craft are mostly the wood-gathering and the walk to the table before it.
+- Human shallowness did not lower a worker's ceiling: the fixture supplies
+  the tools, so the 18 iron segments are a weak prior, not a wrong one.
+- Both learned arms trail the scripted workers on coal, iron, zombies,
+  skeletons and cows. The difference is memory: the scripted workers plan on
+  a remembered map.
+- The fixture was moved into `workers.py` (`fixture`, `hold_vitals`), and
+  `Game.attach` starts from a saved world.
+- The installed torch build has no kernels for the GTX 1050 Ti (sm_61), so
+  everything ran on CPU, one thread per run, 15 runs at a time.
+
+**Next.** Memory for learned workers, in both arms. Then the learned OaK row
+of Q1 and its Q3 profile, by running `LearnedWorker`s under the scripted
+manager. Then [#7](https://github.com/spinworks-tech/crafter-oak/issues/7), a
+manager prior from the human unlock order.
+
 ## 2026-12-08 — Behaviour profiles per group, Q3 ([#5](https://github.com/spinworks-tech/crafter-oak/issues/5))
 
 **Built.** [`crafteroak/profiles.py`](../crafteroak/profiles.py): per-episode

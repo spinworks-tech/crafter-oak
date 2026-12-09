@@ -55,6 +55,11 @@ designing rewards here.
   over water and lava.
 - `semantic` (env and logs) is the whole 64×64 map, not the 9×7 view: "was X
   on screen" needs a window around `player_pos` (x±4, y±3).
+- `env.reset()` costs 2.8 s (world generation, pure-Python opensimplex) and
+  rendering 4.5 ms per step. For RL, reset from pickled worlds (1 ms) and
+  use `learned.FastEnv` (no render, ~750 steps/s); reseed `env._world.random`.
+- The installed torch has no kernels for the GTX 1050 Ti (sm_61): train on
+  CPU, one thread per process (`CUDA_VISIBLE_DEVICES=`).
 - Objects update from a snapshot list, and an arrow removes itself when it
   hits, so the arrow that killed the player is visible only in the frame
   before (`profiles.death_cause`).

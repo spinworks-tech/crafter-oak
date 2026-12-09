@@ -47,7 +47,16 @@ Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes
 
 **Answered when** we can say for each injection method whether it speeds learning, raises the ceiling, lowers it, or does nothing, with intervals.
 
-**Status.** Not started.
+**Status.** Method 1 done (2026-12-09, [#6](https://github.com/spinworks-tech/crafter-oak/issues/6)); methods 2 and 3 not started. Each of the 16 workers was trained twice with PPO for 300k steps per seed (3 seeds × 40 evaluation worlds): once initialised by behaviour cloning on the human segments ending in its achievement, once from scratch. Same mask, termination and sparse success reward in both arms. The rules for each verdict were fixed before the runs.
+
+| verdict | workers |
+|---|---|
+| speeds learning | collect_wood, collect_drink, collect_stone, collect_coal, eat_cow (AUC 0.61 vs 0.20), defeat_zombie |
+| raises the ceiling at 300k | eat_cow (113 vs 102 / 120, p = 0.03), defeat_zombie (45 vs 20, p = 0.0004) |
+| lowers it | none |
+| does nothing | collect_sapling, place_table, place_furnace, place_plant, make_wood_pickaxe, make_wood_sword, make_stone_pickaxe, wake_up, collect_iron, defeat_skeleton |
+
+The `noop` share does not matter for workers: dropping noops, collapsing runs of them, or keeping them and masking at inference all give the same behaviour-cloned policies (1,261 / 1,242 / 1,245 successes of 1,920). Human shallowness does not lower any worker's ceiling: with the fixture supplying the pickaxes, the 18 iron segments are a weak prior, not a wrong one. Both learned arms trail the scripted workers on coal, iron, zombies, skeletons and cows; the scripted workers plan on a remembered map and the nets have no memory. Tables and curves: [learning/bc_workers](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/bc_workers/README.md).
 
 ## Q3. Learned behaviour vs human behaviour
 

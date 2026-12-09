@@ -1,0 +1,326 @@
+"""Behaviour-cloned vs from-scratch learned workers (#6, Q2 method 1).
+
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py worlds   # world pools
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc       # BC x 3 noop modes, eval
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --mode drop
+    .venv/bin/python learning/bc_workers/run.py report
+
+Needs ``runs/imitation/segments.npz`` (``imitation.build_dataset``). Nets and
+per-job outputs go to ``runs/imitation/``; summaries to ``results/*.json`` here.
+
+Every worker is evaluated on the same 3 x 40 worlds as the scripted table
+(``crafter.Env(seed)`` reset 40 times, seeds 0-2), with the scripted fixture
+and vitals held. Training uses 256 other worlds (seeds 1000-1015), reseeded
+per episode. Training seed ``s`` is evaluated on the seed-``s`` worlds.
+
+Decision rules, fixed before the runs:
+
+- curve metric: per training episode, ``0.99 ** steps`` on success else 0
+  (what PPO maximises: success and speed); AUC = mean over 20 bins of the budget;
+- ceiling: final success, 120 vs 120 episodes, Fisher exact p < 0.05;
+- speed: BC AUC above scratch in all 3 seed pairs and by >= 0.05 on average
+  (below in all 3 and by <= -0.05: slows).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import os
+import pickle
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+RUNS = ROOT / 'runs' / 'imitation'
+HERE = Path(__file__).resolve().parent / 'results'
+SEEDS = (0, 1, 2)
+MODES = ('drop', 'collapse', 'keep')
+GAMMA = 0.99
+BINS = 20          # curve bins in the report
+FINE = 100         # bins kept in results/rl.json (raw per-episode curves stay in runs/)
+
+
+def _torch():
+    import torch
+    torch.set_num_threads(1)
+    return torch
+
+
+def eval_pool(seed: int) -> list[bytes]:
+    return pickle.loads((RUNS / f'worlds_eval_s{seed}.pkl').read_bytes())
+
+
+def worker_names() -> list[str]:
+    from crafteroak.workers import make_workers
+    return list(make_workers())
+
+
+def summarise(ev: dict) -> dict:
+    st = [e['status'] for e in ev['episodes']]
+    ok = [e['steps'] for e in ev['episodes'] if e['status'] == 'success']
+    return dict(success=sum(s == 'success' for s in st), n=len(st), steps=ok,
+                fails=dict(collections.Counter(s for s in st if s != 'success')))
+
+
+# -- worlds -------------------------------------------------------------------
+
+def cmd_worlds(a) -> None:
+    from crafteroak.learned import world_pool
+    RUNS.mkdir(parents=True, exist_ok=True)
+    jobs = [(s, 40) for s in SEEDS] + [(1000 + k, 16) for k in range(16)]
+    with Pool(a.jobs) as p:
+        res = p.starmap(world_pool, jobs)
+    for i, s in enumerate(SEEDS):
+        (RUNS / f'worlds_eval_s{s}.pkl').write_bytes(pickle.dumps(res[i]))
+    (RUNS / 'worlds_train.pkl').write_bytes(pickle.dumps([w for r in res[len(SEEDS):] for w in r]))
+
+
+# -- BC -----------------------------------------------------------------------
+
+def bc_job(args) -> dict:
+    name, mode, seed = args
+    torch = _torch()
+    from crafteroak import imitation as I
+    from crafteroak.learned import Policy, evaluate, train_bc
+    from crafteroak.workers import make_workers
+    data = I.load_dataset(RUNS / 'segments.npz')
+    wd = I.worker_data(data, name, make_workers()[name].mask, mode)
+    labels = dict(collections.Counter(I.ACTIONS[k] for k in wd['action']))
+    torch.manual_seed(seed)
+    net = Policy()
+    fit = train_bc(net, wd, seed=seed) if len(wd['action']) else dict(train=0, val=0)
+    path = RUNS / 'bc' / mode / f'{name}_s{seed}.pt'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(net.state_dict(), path)
+    ev = evaluate(net, name, eval_pool(seed), seed)
+    return dict(worker=name, mode=mode, seed=seed, fit=fit, labels=labels,
+                actions=ev['actions'], **summarise(ev))
+
+
+def scripted_job(args) -> dict:
+    name, seed = args
+    from crafteroak.learned import evaluate
+    return dict(worker=name, seed=seed, **summarise(evaluate(None, name, eval_pool(seed), seed)))
+
+
+def cmd_bc(a) -> None:
+    HERE.mkdir(exist_ok=True)
+    names = a.workers or worker_names()
+    jobs = [(n, m, s) for n in names for m in MODES for s in SEEDS]
+    # big datasets first so the pool stays busy
+    with Pool(a.jobs) as p:
+        res = list(p.imap_unordered(bc_job, sorted(jobs, key=lambda j: j[0] != 'collect_wood'), chunksize=1))
+        scripted = p.map(scripted_job, [(n, s) for n in names for s in SEEDS], chunksize=1)
+    (HERE / 'bc.json').write_text(json.dumps(res, indent=1))
+    (HERE / 'scripted.json').write_text(json.dumps(scripted, indent=1))
+
+
+# -- RL -----------------------------------------------------------------------
+
+def rl_job(args) -> dict:
+    name, arm, seed, mode, steps = args
+    torch = _torch()
+    from crafteroak.learned import Policy, WorkerEnv, evaluate, ppo
+    train = pickle.loads((RUNS / 'worlds_train.pkl').read_bytes())
+    torch.manual_seed(1000 + seed)
+    net = Policy()
+    if arm == 'bc':
+        net.load_state_dict(torch.load(RUNS / 'bc' / mode / f'{name}_s{seed}.pt'))
+    pool = eval_pool(seed)
+    start = summarise(evaluate(net, name, pool, seed))
+    episodes = ppo(net, lambda s: WorkerEnv(name, train, s), steps, seed=seed)
+    path = RUNS / 'rl' / arm / f'{name}_s{seed}.pt'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(net.state_dict(), path)
+    ev = evaluate(net, name, pool, seed)
+    return dict(worker=name, arm=arm, seed=seed, mode=mode, budget=steps, start=start,
+                curve=[(t, s == 'success', n) for t, s, n in episodes],
+                actions=ev['actions'], **summarise(ev))
+
+
+def cmd_rl(a) -> None:
+    HERE.mkdir(exist_ok=True)
+    names = a.workers or worker_names()
+    slow = {'collect_iron', 'defeat_zombie', 'defeat_skeleton', 'wake_up', 'collect_coal'}
+    jobs = [(n, arm, s, a.mode, a.steps) for n in names for arm in ('bc', 'scratch') for s in SEEDS]
+    jobs.sort(key=lambda j: j[0] not in slow)
+    out = HERE / 'rl.json'
+    res = json.loads(out.read_text()) if out.exists() and a.workers else []
+    keep = [r for r in res if r['worker'] not in names]
+    with Pool(a.jobs) as p:
+        new = []
+        for r in p.imap_unordered(rl_job, jobs, chunksize=1):
+            new.append(r)
+            print(r['worker'], r['arm'], r['seed'], f"{r['start']['success']}->{r['success']}/{r['n']}", flush=True)
+    (RUNS / 'rl_raw.json').write_text(json.dumps(keep + new))
+    out.write_text(json.dumps([compact(r) for r in keep + new]))
+
+
+def compact(r: dict) -> dict:
+    """Replace the per-episode curve with FINE bins of [episodes, successes, sum 0.99**steps]."""
+    if 'bins' in r:
+        return r
+    edges = np.linspace(0, r['budget'], FINE + 1)
+    bins = np.zeros((FINE, 3))
+    for t, ok, n in r['curve']:
+        i = min(int(np.searchsorted(edges, t) - 1), FINE - 1)
+        bins[i] += (1, ok, GAMMA ** n * ok)
+    out = {k: v for k, v in r.items() if k != 'curve'}
+    out['bins'] = bins.tolist()
+    return out
+
+
+# -- report -------------------------------------------------------------------
+
+def _q(x) -> str:
+    if not len(x):
+        return '-'
+    m, a, b = np.percentile(x, [50, 25, 75])
+    return f'{m:.0f} [{a:.0f}, {b:.0f}]'
+
+
+def curve(r: dict) -> np.ndarray:
+    """Mean ``GAMMA ** steps * success`` of training episodes per budget bin."""
+    b = np.asarray(compact(r)['bins']).reshape(BINS, FINE // BINS, 3).sum(1)
+    with np.errstate(invalid='ignore'):
+        return np.where(b[:, 0] > 0, b[:, 2] / np.maximum(b[:, 0], 1), np.nan)
+
+
+def fisher(a: int, n: int, b: int, m: int) -> float:
+    """Two-sided Fisher exact p for a/n vs b/m."""
+    from math import comb
+    k, tot = a + b, n + m
+
+    def p(x):
+        return comb(n, x) * comb(m, k - x) / comb(tot, k)
+    p0 = p(a)
+    return min(1.0, sum(p(x) for x in range(max(0, k - m), min(k, n) + 1) if p(x) <= p0 * (1 + 1e-9)))
+
+
+def verdict(bc: list[dict], sc: list[dict]) -> tuple[str, str, float, float]:
+    a, n = sum(r['success'] for r in bc), sum(r['n'] for r in bc)
+    b, m = sum(r['success'] for r in sc), sum(r['n'] for r in sc)
+    pval = fisher(a, n, b, m)
+    ceil = 'same' if pval >= 0.05 else ('raises' if a > b else 'lowers')
+    by = {r['seed']: np.nanmean(curve(r)) for r in sc}
+    diffs = [np.nanmean(curve(r)) - by[r['seed']] for r in bc]
+    d = float(np.mean(diffs))
+    if all(x > 0 for x in diffs) and d >= 0.05:
+        speed = 'faster'
+    elif all(x < 0 for x in diffs) and d <= -0.05:
+        speed = 'slower'
+    else:
+        speed = 'same'
+    return ceil, speed, pval, d
+
+
+def cmd_report(a) -> None:
+    bc = json.loads((HERE / 'bc.json').read_text())
+    scripted = json.loads((HERE / 'scripted.json').read_text())
+    names = worker_names()
+    by = collections.defaultdict(list)
+    for r in bc:
+        by[r['worker'], r['mode']].append(r)
+    sc_by = collections.defaultdict(list)
+    for r in scripted:
+        sc_by[r['worker']].append(r)
+
+    def rate(rs):
+        return f"{sum(r['success'] for r in rs)}/{sum(r['n'] for r in rs)}" if rs else '-'
+
+    print('### Noop treatment: BC only, success / 120 (and median steps)\n')
+    print('| worker | samples (drop / collapse / keep) | val acc (drop) | drop | collapse | keep | scripted |')
+    print('|---|---|---|---|---|---|---|')
+    tot = collections.Counter()
+    for n in names:
+        cells = []
+        for mode in MODES:
+            rs = by[n, mode]
+            tot[mode] += sum(r['success'] for r in rs)
+            cells.append(f"{rate(rs)} ({_q([s for r in rs for s in r['steps']])})")
+        samples = ' / '.join(str(by[n, m][0]['fit']['train'] + by[n, m][0]['fit']['val']) for m in MODES)
+        acc = np.mean([r['fit'].get('val_acc', np.nan) for r in by[n, 'drop']])
+        print(f"| {n} | {samples} | {acc:.2f} | {' | '.join(cells)} | {rate(sc_by[n])} |")
+    print(f"| **all** | | | {tot['drop']} | {tot['collapse']} | {tot['keep']} | "
+          f"{sum(r['success'] for r in scripted)} |\n")
+
+    print('### Action histograms, BC only (share of actions in evaluation)\n')
+    for mode in MODES:
+        lab, act = collections.Counter(), collections.Counter()
+        for r in bc:
+            if r['mode'] == mode:
+                lab.update(r['labels'])
+                act.update(r['actions'])
+        keys = sorted(set(lab) | set(act), key=lambda k: -lab[k])
+        print(f"- {mode}: training labels "
+              + ', '.join(f'{k} {100 * lab[k] / sum(lab.values()):.0f}%' for k in keys if lab[k])
+              + '; policy ' + ', '.join(f'{k} {100 * act[k] / sum(act.values()):.0f}%' for k in keys if act[k]))
+    print()
+
+    rl_path = HERE / 'rl.json'
+    if not rl_path.exists():
+        return
+    rl = json.loads(rl_path.read_text())
+    rb = collections.defaultdict(list)
+    for r in rl:
+        rb[r['worker'], r['arm']].append(r)
+    budget = rl[0]['budget']
+    print(f'### Q2 method 1: BC-initialised vs scratch, PPO {budget // 1000}k steps per worker, 3 seeds x 40\n')
+    print('| worker | segments | BC only | BC + RL | scratch | steps to success, BC + RL / scratch | '
+          'curve AUC, BC + RL / scratch | ceiling (Fisher p) | speed | scripted |')
+    print('|---|---|---|---|---|---|---|---|---|---|')
+    data = None
+    for n in names:
+        b, s = rb[n, 'bc'], rb[n, 'scratch']
+        if not b or not s:
+            continue
+        if data is None:
+            from crafteroak import imitation as I
+            data = I.load_dataset(ROOT / 'runs' / 'imitation' / 'segments.npz')
+            segs = collections.Counter(n for n, _, _ in {(w, e, g) for w, e, g in zip(
+                data['worker'], data['episode'], data['segment'])})
+        ceil, speed, p, d = verdict(b, s)
+        auc = lambda rs: np.mean([np.nanmean(curve(r)) for r in rs])  # noqa: E731
+        print(f"| {n} | {segs[n]} | {rate([{'success': r['start']['success'], 'n': r['start']['n']} for r in b])} "
+              f"| {rate(b)} | {rate(s)} | {_q([x for r in b for x in r['steps']])} / "
+              f"{_q([x for r in s for x in r['steps']])} | {auc(b):.2f} / {auc(s):.2f} | {ceil} ({p:.2g}) | "
+              f"{speed} ({d:+.2f}) | {rate(sc_by[n])} |")
+    print()
+    print('### Learning curves: mean 0.99^steps x success per budget bin (5 bins shown), mean of 3 seeds\n')
+    print('| worker | arm | ' + ' | '.join(f'{int(budget * (i + 1) / 5 / 1000)}k' for i in range(5)) + ' |')
+    print('|---|---|' + '---|' * 5)
+    for n in names:
+        for arm in ('bc', 'scratch'):
+            rs = rb[n, arm]
+            if not rs:
+                continue
+            c = np.nanmean([curve(r) for r in rs], 0).reshape(5, -1)
+            print(f"| {n} | {arm} | " + ' | '.join(f'{x:.2f}' for x in np.nanmean(c, 1)) + ' |')
+    print()
+    act = {arm: collections.Counter() for arm in ('bc', 'scratch')}
+    for r in rl:
+        act[r['arm']].update(r['actions'])
+    for arm, c in act.items():
+        tot_ = sum(c.values())
+        print(f"- {arm} + RL, evaluation actions: " + ', '.join(f'{k} {100 * v / tot_:.0f}%' for k, v in c.most_common()))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('stage', choices=['worlds', 'bc', 'rl', 'report'])
+    ap.add_argument('--jobs', type=int, default=15)
+    ap.add_argument('--workers', nargs='*')
+    ap.add_argument('--mode', default='drop', choices=MODES)
+    ap.add_argument('--steps', type=int, default=300_000)
+    a = ap.parse_args()
+    os.environ.setdefault('CUDA_VISIBLE_DEVICES', '')
+    {'worlds': cmd_worlds, 'bc': cmd_bc, 'rl': cmd_rl, 'report': cmd_report}[a.stage](a)
+
+
+if __name__ == '__main__':
+    main()

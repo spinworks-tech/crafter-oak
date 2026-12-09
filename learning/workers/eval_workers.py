@@ -24,50 +24,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import crafter  # noqa: E402
-from crafteroak.workers import Game, make_workers, run  # noqa: E402
-
-GIVE = {
-    'collect_stone': dict(wood_pickaxe=1),
-    'collect_coal': dict(wood_pickaxe=1),
-    'collect_iron': dict(wood_pickaxe=1, stone_pickaxe=1),
-    'place_table': dict(wood=crafter.constants.place['table']['uses']['wood']),
-    'place_furnace': dict(stone=crafter.constants.place['furnace']['uses']['stone']),
-    'place_plant': dict(sapling=1),
-    'make_wood_pickaxe': dict(wood=1),
-    'make_wood_sword': dict(wood=1),
-    'make_stone_pickaxe': dict(wood=1, stone=1),
-    'defeat_skeleton': dict(wood_pickaxe=1),  # skeletons live in tunnels behind stone
-    'wake_up': dict(energy=3),
-}
-NEEDS_TABLE = {'make_wood_pickaxe', 'make_wood_sword', 'make_stone_pickaxe'}
-
-
-def _put_table(env) -> None:
-    px, py = env._player.pos
-    world = env._world
-    for r in (2, 3, 4, 5):
-        for dx in range(-r, r + 1):
-            for dy in range(-r, r + 1):
-                if max(abs(dx), abs(dy)) != r:
-                    continue
-                pos = (px + dx, py + dy)
-                mat, obj = world[pos]
-                if mat in ('grass', 'sand', 'path') and obj is None:
-                    world[pos] = 'table'
-                    return
-    raise RuntimeError('no room for a table')
-
-
-def _hold(name: str):
-    keep = ['food', 'drink'] + ([] if name == 'wake_up' else ['energy'])
-
-    def hook(g: Game) -> None:
-        for k in keep:
-            g.env._player.inventory[k] = 9
-            g.env._player._hunger = g.env._player._thirst = 0
-        if name != 'wake_up':
-            g.env._player._fatigue = 0
-    return hook
+from crafteroak.workers import Game, fixture, hold_vitals, make_workers, run  # noqa: E402
 
 
 def eval_one(args) -> dict:
@@ -77,13 +34,9 @@ def eval_one(args) -> dict:
     out = []
     for ep in range(episodes):
         g.reset()
-        for k, v in GIVE.get(name, {}).items():
-            env._player.inventory[k] = v
-        if name in NEEDS_TABLE:
-            _put_table(env)
-        g.refresh()
+        fixture(g, name)
         w = make_workers(seed=seed * 1000 + ep)[name]
-        status, steps = run(g, w, hook=_hold(name))
+        status, steps = run(g, w, hook=hold_vitals(name))
         out.append(dict(status=status, steps=steps))
     return dict(worker=name, seed=seed, episodes=out)
 

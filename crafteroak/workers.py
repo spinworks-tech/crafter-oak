@@ -56,6 +56,11 @@ class Game:
 
     def reset(self) -> None:
         self.env.reset()
+        self.attach(self.env)
+
+    def attach(self, env: crafter.Env) -> None:
+        """Start from ``env`` as it stands (already reset, e.g. a saved world)."""
+        self.env = env
         self.mem = np.zeros(self.env._area, np.uint8)
         self.t = 0
         self.done = False
@@ -494,3 +499,62 @@ def run(g: Game, w: Worker, hook: Callable[[Game], None] | None = None) -> tuple
         g.step(a)
         if hook:
             hook(g)
+
+
+# -- evaluation fixture ------------------------------------------------------
+# A worker is judged from a fresh world where its preconditions hold: give the
+# items it needs (and, for make_*, a table near spawn), then hold food, drink
+# and energy (except in wake_up) at max, because survival is the manager's job.
+
+GIVE = {
+    'collect_stone': dict(wood_pickaxe=1),
+    'collect_coal': dict(wood_pickaxe=1),
+    'collect_iron': dict(wood_pickaxe=1, stone_pickaxe=1),
+    'place_table': dict(wood=constants.place['table']['uses']['wood']),
+    'place_furnace': dict(stone=constants.place['furnace']['uses']['stone']),
+    'place_plant': dict(sapling=1),
+    'make_wood_pickaxe': dict(wood=1),
+    'make_wood_sword': dict(wood=1),
+    'make_stone_pickaxe': dict(wood=1, stone=1),
+    'defeat_skeleton': dict(wood_pickaxe=1),  # skeletons live in tunnels behind stone
+    'wake_up': dict(energy=3),
+}
+NEEDS_TABLE = {'make_wood_pickaxe', 'make_wood_sword', 'make_stone_pickaxe'}
+
+
+def _put_table(env) -> None:
+    px, py = env._player.pos
+    world = env._world
+    for r in (2, 3, 4, 5):
+        for dx in range(-r, r + 1):
+            for dy in range(-r, r + 1):
+                if max(abs(dx), abs(dy)) != r:
+                    continue
+                pos = (px + dx, py + dy)
+                mat, obj = world[pos]
+                if mat in ('grass', 'sand', 'path') and obj is None:
+                    world[pos] = 'table'
+                    return
+    raise RuntimeError('no room for a table')
+
+
+def fixture(g: Game, name: str) -> None:
+    """Edit the freshly reset world so worker ``name`` can start."""
+    for k, v in GIVE.get(name, {}).items():
+        g.env._player.inventory[k] = v
+    if name in NEEDS_TABLE:
+        _put_table(g.env)
+    g.refresh()
+
+
+def hold_vitals(name: str) -> Callable[[Game], None]:
+    """Step hook keeping food and drink (and energy, except in wake_up) at max."""
+    keep = ['food', 'drink'] + ([] if name == 'wake_up' else ['energy'])
+
+    def hook(g: Game) -> None:
+        for k in keep:
+            g.env._player.inventory[k] = 9
+            g.env._player._hunger = g.env._player._thirst = 0
+        if name != 'wake_up':
+            g.env._player._fatigue = 0
+    return hook

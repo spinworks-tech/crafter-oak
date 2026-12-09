@@ -95,5 +95,8 @@ The scripted OaK agent (16 achievement-terminated workers under a tech-tree
 manager, no reward) unlocks a median of 16 achievements per episode, against
 5 for adults per episode, 12 for adults over a whole session, and 7 for the
 best DQN. It is hand-written, so it is a reference point, not a learning
-result. Dated results are in [docs/progress.md](docs/progress.md); the plan is
+result. Learned workers (PPO, 300k steps each) initialised by behaviour
+cloning from human segments learn faster than from scratch on 6 of 16
+workers, end higher on 2 (eat_cow, defeat_zombie), and lower on none
+([learning/bc_workers](learning/bc_workers/README.md)). Dated results are in [docs/progress.md](docs/progress.md); the plan is
 in the wiki.

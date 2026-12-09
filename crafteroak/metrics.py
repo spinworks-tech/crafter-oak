@@ -62,26 +62,38 @@ Table = collections.Counter  # (s, a, s') -> count
 
 # --- state representation -------------------------------------------------
 
-def facing(ep: Episode) -> np.ndarray:
-    """(T,) semantic id of the cell the player faces; SLEEPING when no arrow shows.
+FACINGS = ((-1, 0), (1, 0), (0, -1), (0, 1))  # facing_dirs codes 0..3; 4 = no arrow (asleep)
+
+
+def facing_dirs(image: np.ndarray) -> np.ndarray:
+    """(T,) index into ``FACINGS`` of the way the player faces; 4 when no arrow shows.
 
     The player sprite sits at rows 21..27, cols 28..34 of the 64x64 image; its
     facing arrow is yellow (R, G >= 110, B <= 100) on the side it faces.
     """
-    img = ep.image
+    img = image
     r, c = 63 // 2 - 63 // 9, 63 // 2
-    arrows = {   # (dx, dy) in world coordinates -> 4 arrow pixels
-        (-1, 0): np.concatenate([img[:, r, c - 3, None], img[:, r - 1:r + 2, c - 2]], 1),
-        (1, 0): np.concatenate([img[:, r, c + 3, None], img[:, r - 1:r + 2, c + 2]], 1),
-        (0, -1): np.concatenate([img[:, r - 3, c, None], img[:, r - 2, c - 1:c + 2]], 1),
-        (0, 1): np.concatenate([img[:, r + 3, c, None], img[:, r + 2, c - 1:c + 2]], 1),
-    }
+    arrows = (   # FACINGS order -> 4 arrow pixels
+        np.concatenate([img[:, r, c - 3, None], img[:, r - 1:r + 2, c - 2]], 1),
+        np.concatenate([img[:, r, c + 3, None], img[:, r - 1:r + 2, c + 2]], 1),
+        np.concatenate([img[:, r - 3, c, None], img[:, r - 2, c - 1:c + 2]], 1),
+        np.concatenate([img[:, r + 3, c, None], img[:, r + 2, c - 1:c + 2]], 1),
+    )
+    out = np.full(len(img), len(FACINGS), dtype=np.int64)
+    for i, pix in enumerate(arrows):
+        out[((pix[..., 0] >= 110) & (pix[..., 1] >= 110) & (pix[..., 2] <= 100)).all(1)] = i
+    return out
+
+
+def facing(ep: Episode) -> np.ndarray:
+    """(T,) semantic id of the cell the player faces; SLEEPING when no arrow shows."""
+    code = facing_dirs(ep.image)
     sem = np.pad(ep.semantic, ((0, 0), (1, 1), (1, 1)))  # outside the map reads 0
     x, y = ep.player_pos[:, 0] + 1, ep.player_pos[:, 1] + 1
     t = np.arange(len(ep))
     out = np.full(len(ep), SLEEPING, dtype=np.int64)
-    for (dx, dy), pix in arrows.items():
-        hit = ((pix[..., 0] >= 110) & (pix[..., 1] >= 110) & (pix[..., 2] <= 100)).all(1)
+    for i, (dx, dy) in enumerate(FACINGS):
+        hit = code == i
         out[hit] = sem[t[hit], x[hit] + dx, y[hit] + dy]
     return out
 
