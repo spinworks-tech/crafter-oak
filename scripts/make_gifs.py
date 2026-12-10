@@ -4,7 +4,7 @@ Two sources: recorded episodes (runs/rec, the human dataset), upscaled from
 64x64, and live worker runs on the evaluation worlds, rendered at full size.
 Every clip is one example; captions carry the aggregate numbers.
 
-    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py
+    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior]
 """
 from __future__ import annotations
 
@@ -142,6 +142,63 @@ def failed_recipes() -> None:
     save(frames, 'learned_failed_recipes.gif', ms=110)
 
 
+def _rec(arm: str, seed: int, ep: int) -> Path:
+    """Episode ``ep`` of a recorded arm (files sort in play order; every arm plays the same worlds)."""
+    return sorted(Path(f'runs/rec/{arm}/seed{seed}').glob('*.npz'))[ep]
+
+
+def first_notes(ach: np.ndarray, short: bool = False) -> list[str]:
+    """Per step: the latest first unlock, or with ``short`` the first three so far
+    (``unlock_notes`` also shows repeats, such as a second piece of wood)."""
+    notes, seq = [], []
+    for row in ach:
+        for i in np.nonzero(row > 0)[0]:
+            name = ACHIEVEMENTS[i]
+            if name not in seq:
+                seq.append(name)
+        names = [n.split('_')[-1] for n in seq[:3]]   # short: the opening, as TV measures it
+        notes.append(' > '.join(names) if short else (f'+ {seq[-1]}' if seq else ''))
+    return notes
+
+
+def _count(row: np.ndarray) -> int:
+    return int((row > 0).sum())
+
+
+def prior_opening(seed: int = 1, ep: int = 38) -> None:
+    """#7: same world, tech-tree order vs goals sampled from the adult unlock order."""
+    a, b = (episode(_rec(arm, seed, ep)) for arm in ('oakorder', 'oakadult'))
+    na, nb = first_notes(a[2], short=True), first_notes(b[2], short=True)
+
+    def third(ach):
+        firsts = sorted(int(np.argmax(ach[:, i] > 0)) for i in range(ach.shape[1]) if ach[-1, i] > 0)
+        return firsts[2]
+    T = min(max(third(a[2]), third(b[2])) + 15, len(a[0]), len(b[0]))
+    frames = [side(panel(a[0][t], f'tech-tree order  step {t}', na[t]),
+                   panel(b[0][t], f'adult-prior order  step {t}', nb[t]))
+              for t in range(T)]
+    save(frames, 'prior_opening.gif', ms=120, hold=20)
+
+
+def prior_tunnel(seed: int = 1, ep: int = 29, tail: int = 160) -> None:
+    """#7: the adult-prior order goes after a skeleton before the safe goals and dies
+    to an arrow; the tech-tree order on the same world, at the same steps."""
+    safe = ('place_plant', 'place_furnace', 'make_wood_sword', 'collect_coal')
+    a, b = (episode(_rec(arm, seed, ep)) for arm in ('oakadult', 'oakorder'))
+    na, nb = first_notes(a[2]), first_notes(b[2])
+    end = len(a[0])
+    frames = []
+    for t in range(max(end - tail, 0), end):
+        k = min(t, len(b[0]) - 1)
+        title, note = f'adult-prior  step {t}  {_count(a[2][t])}/22', na[t]
+        if t == end - 1:
+            todo = [x.split('_')[-1] for x in safe if a[2][t, ACHIEVEMENTS.index(x)] == 0]
+            title, note = f'killed by an arrow, step {t}', 'not done: ' + ', '.join(todo)
+        frames.append(side(panel(a[0][t], title, note),
+                           panel(b[0][k], f'tech-tree  step {k}  {_count(b[2][k])}/22', nb[k])))
+    save(frames, 'prior_tunnel_death.gif', ms=80, hold=30)
+
+
 # -- live worker runs ----------------------------------------------------------
 
 def _render(env) -> np.ndarray:
@@ -198,11 +255,14 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(1)
     rl, rlm = Path('runs/imitation/rl'), Path('runs/imitation/rl_mem')
-    which = set(sys.argv[1:]) or {'full', 'opening', 'recipes', 'cow', 'memory'}
+    which = set(sys.argv[1:]) or {'full', 'opening', 'recipes', 'cow', 'memory', 'prior'}
     if 'full' in which:
         scripted_full()
     if 'opening' in which:
         adult_opening()
+    if 'prior' in which:
+        prior_opening()
+        prior_tunnel()
     if 'recipes' in which:
         failed_recipes()
     if 'cow' in which:
