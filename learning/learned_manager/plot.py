@@ -2,7 +2,8 @@
 
     .venv/bin/python learning/learned_manager/plot.py [--runs learning/learned_manager/logs]
 
-Writes ``learning/learned_manager/curves.png``. Thin lines: each seed,
+Writes ``curves.png`` (#8: flat, rules) and ``curves_prior.png`` (#15: flat
+from scratch and from the human-cloned manager) in this folder. Thin lines: each seed,
 smoothed over 10 updates. Thick: the mean of the seeds. Dashed: reference
 means from the Q1 table (episode means, one life).
 """
@@ -18,8 +19,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-ARMS = {'flat': ('#257de0', 'flat (net picks every option)', -24),
-        'rules': ('#f47230', 'rules (scripted survival, net picks goals)', 8)}
+# arm -> colour, end label. Colour follows the arm across figures.
+ARMS = {'flat': ('#257de0', 'flat, from scratch'),
+        'rules': ('#f47230', 'rules (scripted survival)'),
+        'bc': ('#00b894', 'flat, from the human-cloned manager'),
+        'bckl': ('#6a4ce2', 'same + KL to it (0.1)')}
+FIGURES = {'curves.png': ('flat', 'rules'), 'curves_prior.png': ('flat', 'bc', 'bckl')}
 REFS = [(15.0, 'scripted OaK'), (6.7, 'DQN extrinsic, final'), (5.7, 'adults, per episode')]
 
 
@@ -31,11 +36,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('--runs', type=Path, default=Path(__file__).with_name('logs'))
     a = ap.parse_args()
-    fig, ax = plt.subplots(figsize=(7.5, 4.2), dpi=150)
+    for name, arms in FIGURES.items():
+        draw(a.runs, arms, Path(__file__).with_name(name))
+
+
+def draw(runs: Path, arms, out: Path) -> None:
+    fig, ax = plt.subplots(figsize=(8.5, 4.2), dpi=150)
+    ends = []
     grid = np.linspace(0, 1_000_000, 201)
-    for arm, (color, label, dy) in ARMS.items():
+    for arm in arms:
+        color, label = ARMS[arm]
         curves = []
-        for f in sorted(a.runs.glob(f'{arm}_s[0-9].jsonl')):
+        for f in sorted(runs.glob(f'{arm}_s[0-9].jsonl')):
             recs = [json.loads(line) for line in f.read_text().splitlines()]
             x = np.array([r['step'] for r in recs])
             y = smooth(np.array([r['score'] for r in recs]))
@@ -44,9 +56,13 @@ def main() -> None:
         if curves:
             m = np.nanmean(curves, 0)
             ax.plot(grid, m, color=color, lw=2)
-            i = np.flatnonzero(~np.isnan(m))[-1]
-            ax.annotate(label, (grid[i], m[i]), xytext=(-4, dy), textcoords='offset points',
-                        ha='right', fontsize=8, color='#191919')
+            ends.append([m[~np.isnan(m)][-1], label])
+    ends.sort()
+    for k in range(1, len(ends)):   # keep end labels at least 0.7 apart
+        ends[k][0] = max(ends[k][0], ends[k - 1][0] + 0.7)
+    for y, label in ends:
+        ax.annotate(label, (1_000_000, y), xytext=(6, 0), textcoords='offset points',
+                    ha='left', va='center', fontsize=8, color='#191919', annotation_clip=False)
     for y, label in REFS:
         ax.axhline(y, color='#999999', lw=1, ls='--', zorder=0)
         ax.text(5_000, y + 0.15, label, fontsize=7, color='#666666', va='bottom')
@@ -61,9 +77,9 @@ def main() -> None:
         ax.spines[s].set_color('#cccccc')
     ax.tick_params(colors='#666666', labelsize=8)
     ax.grid(axis='y', color='#eeeeee', lw=0.6)
-    fig.tight_layout()
-    out = Path(__file__).with_name('curves.png')
+    fig.subplots_adjust(left=0.08, right=0.74, bottom=0.12, top=0.97)
     fig.savefig(out)
+    plt.close(fig)
     print(out)
 
 

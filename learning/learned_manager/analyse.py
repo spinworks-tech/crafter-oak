@@ -24,7 +24,10 @@ from compare import ci, human_orders, order, resamples, tv  # noqa: E402
 from crafteroak.manager import ORDER  # noqa: E402
 
 ARMS = {'scripted': ROOT / 'learning' / 'manager' / 'results.json',
-        'flat': HERE / 'results_flat.json', 'rules': HERE / 'results_rules.json'}
+        'flat': HERE / 'results_flat.json', 'rules': HERE / 'results_rules.json',
+        # #15: the human-cloned manager alone, and as PPO's start (with and without KL)
+        'bc only': HERE / 'results_bconly.json', 'bc': HERE / 'results_bc.json',
+        'bc+kl': HERE / 'results_bckl.json'}
 
 
 def score(e: dict, budget: int | None = None) -> int:
@@ -37,17 +40,21 @@ def main() -> None:
     rng = np.random.default_rng(0)
     idx = resamples(eps['scripted'], rng)
     adults = human_orders('adult')
-    print('| manager | by step 200 | whole life | Δ whole life vs scripted [95% CI] | died | '
-          'length | opening TV to adults |')
-    print('|---|---|---|---|---|---|---|')
+    print('| manager | by step 200 | whole life | Δ vs scripted [95% CI] | Δ vs flat [95% CI] | died | '
+          'length | opening TV to adults | defeat_zombie choices |')
+    print('|---|---|---|---|---|---|---|---|---|')
     for k, es in eps.items():
         s200 = np.array([score(e, 200) for e in es])
         s = np.array([score(e) for e in es])
-        base = np.array([score(e) for e in eps['scripted']])
-        d = '' if k == 'scripted' else f'{(s - base).mean():+.1f} {ci((s - base)[idx].mean(1))}'
-        print(f"| {k} | {s200.mean():.1f} | {s.mean():.1f} | {d} | "
+        d = {}
+        for b in ('scripted', 'flat'):
+            base = np.array([score(e) for e in eps[b]])
+            d[b] = '' if k == b else f'{(s - base).mean():+.1f} {ci((s - base)[idx].mean(1))}'
+        picks = sum((collections.Counter(e.get('picks', {})) for e in es), collections.Counter())
+        zr = f"{100 * picks['defeat_zombie'] / sum(picks.values()):.1f}%" if picks else ''
+        print(f"| {k} | {s200.mean():.1f} | {s.mean():.1f} | {d['scripted']} | {d['flat']} | "
               f"{sum(e['died'] for e in es)}/{len(es)} | {np.median([e['length'] for e in es]):.0f} | "
-              f"{tv([order(e) for e in es], adults):.2f} |")
+              f"{tv([order(e) for e in es], adults):.2f} | {zr} |")
     for k, es in eps.items():
         print(f'\n### {k}')
         dead = [e for e in es if e['died']]

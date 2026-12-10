@@ -9,12 +9,52 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | question | status | headline |
 |---|---|---|
 | Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
-| Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as the manager's goal order costs 1.1-1.3 per life, no better than uniform |
+| Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7) and as the learned manager's start (#15); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as a fixed goal order costs 1.1-1.3 per life; a manager cloned on human choices gets a learned manager to 10 achievements 40% sooner, same final score, and keeping it close (KL) costs 1.6 |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | not started (#9) | group split of the data is ready |
 
-Done: #1-#8, #10, #11. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
+Done: #1-#8, #10, #11, #15. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
 (learned workers under the manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4).
+
+## 2026-12-10 — Human prior as the learned manager's initial policy, Q2 ([#15](https://github.com/spinworks-tech/crafter-oak/issues/15))
+
+**Built.**
+- `learned_manager.log_choices`/`human_choices`: every achievement counter
+  rise in a human life as one option choice, with the manager's 94 features
+  rebuilt from the log (remembered map replayed, daylight from the step
+  index, asleep from the sprite). A test records a scripted game and checks
+  the rebuilt features against the live ones.
+- [`bc.py`](../learning/learned_manager/bc.py): the manager net cloned on
+  8,800 adult choices. Held-out participants: −1.06 nats per choice and 67%
+  accuracy, against −2.00 / 37% for the human choice frequencies and −2.31
+  for uniform.
+- `train.py --init NET --kl B`: PPO from the cloned net, optionally with
+  `B · KL(π ‖ π_cloned)`.
+
+**Numbers.** Flat arm, 1M steps × 3 seeds; verdict rules fixed in the issue first.
+
+| arm | steps to 10 / to 13 (k, per seed) | achievements / life | Δ vs scratch [95% CI] | opening TV to adults |
+|---|---|---|---|---|
+| scratch (#8) | 183 171 191 / 689 727 791 | 15 [14, 15] | | 0.95 |
+| cloned, no RL | | 7 [4, 9] | −6.9 [−7.6, −6.1] | 0.34 |
+| from cloned | **110 68 147** / 489 811 766 | 15 [14, 15] | +0.2 [−0.5, 0.8] | 0.93 |
+| from cloned + KL 0.1 | 104 184 116 / never | 14 [11, 15] | −1.6 [−2.4, −0.8] | 0.63 |
+
+**Learned.**
+- The prior is faster to 10 in every seed (~40% fewer steps), not to 13,
+  and the final score is the same. It knows the cheap repeated choices;
+  the late game, where scratch spends its budget, humans rarely reached.
+- Unconstrained, the return erases it: the opening ends as un-human as
+  scratch's and `defeat_zombie` drops out the same way. Keeping it with KL
+  keeps the opening half-human and costs 1.6 achievements, the same
+  conflict between human choices and the return that #7 found.
+- The cloned manager alone is the most human-like agent so far: DQN-level
+  score (7) with no env training, an opening as close to adults as adults
+  are to each other (TV 0.34 vs 0.31), information gain 0.35 (humans 0.41).
+
+**Next.** Q2 method 3 (human data as an exploration bonus), or the cloned
+manager over learned workers as a fully human-seeded OaK agent for Q3/Q4.
+Full tables: [learning/learned_manager](../learning/learned_manager/README.md#human-prior-as-the-initial-policy-15-2026-12-10).
 
 ## 2026-12-10 — Learned manager on achievement reward only ([#8](https://github.com/spinworks-tech/crafter-oak/issues/8))
 

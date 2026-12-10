@@ -1,0 +1,1 @@
+{"train": 7078, "val": 1722, "val_loss": 1.0613363981246948, "val_acc": 0.6655052304267883, "epoch": 28, "uniform_ll": -2.306820869445801, "marginal_ll": -1.9988454580307007, "marginal_acc": 0.36817654967308044, "val_participants": ["part15", "part2", "part22", "part4"]}

@@ -116,12 +116,18 @@ Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
   order as the manager's goal order, costs 1.1-1.3 achievements per life
   and does no better than uniform. It makes the opening more human, but it
   is no use as a fixed policy ([learning/prior](learning/prior/README.md)).
+  As the learned manager's starting policy (a manager cloned on human
+  choices), it reaches 10 achievements 40% sooner with the same final
+  score; held close with a KL term, it keeps a half-human opening and
+  costs 1.6 achievements. Alone, the cloned manager scores like DQN with
+  the most human opening of any agent
+  ([learning/learned_manager](learning/learned_manager/README.md#human-prior-as-the-initial-policy-15-2026-12-10)).
   Method 3 is open.
 - **Q3 behaviour:** profiles and eight human-vs-agent divergences for every
   group ([wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Behaviour-Profiles)).
 - **Q4 adult vs child:** not started.
 - **Next:** make learned workers work from the states the manager calls
   them in ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12)),
-  and the human unlock prior as the learned manager's starting policy.
+  and Q2 method 3.
 
 Dated results are in [docs/progress.md](docs/progress.md); the plan is in the wiki.

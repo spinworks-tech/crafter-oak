@@ -3,6 +3,9 @@
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/learned_manager/train.py \
         --arm flat --seed 0 [--steps 1000000] [--actors 2] [--out runs/manager]
 
+``--init NET --kl B`` (#15) starts from a saved manager net (the
+human behaviour-cloned manager, ``bc.py``) and adds ``B * KL(pi || NET)``.
+
 Writes ``OUT/<arm>_s<seed>.pt`` (also ``..._<k>k.pt`` every ``--save-every``
 steps) and ``OUT/<arm>_s<seed>.jsonl``, one line per update: env steps,
 training-episode scores, lengths, deaths, choice histogram, losses.
@@ -53,6 +56,8 @@ def main() -> None:
     ap.add_argument('--lr', type=float, default=3e-4)
     ap.add_argument('--warmup', type=int, default=3, help='critic-only updates at the start')
     ap.add_argument('--save-every', type=int, default=250_000)
+    ap.add_argument('--init', type=Path, help='start the actor from this net (#15: the human BC net)')
+    ap.add_argument('--kl', type=float, default=0.0, help='weight of KL(pi || init net)')
     ap.add_argument('--worlds', default=str(ROOT / 'runs' / 'imitation' / 'worlds_train.pkl'))
     ap.add_argument('--out', type=Path, default=ROOT / 'runs' / 'manager')
     a = ap.parse_args()
@@ -60,6 +65,12 @@ def main() -> None:
     torch.manual_seed(a.seed)
     torch.set_num_threads(1)
     net = lm.ManagerNet()
+    prior = None
+    if a.init is not None:
+        net.load_state_dict(torch.load(a.init))
+        prior = lm.ManagerNet()
+        prior.load_state_dict(torch.load(a.init))
+        prior.eval()
     opt = torch.optim.Adam(net.parameters(), lr=a.lr, eps=1e-5)
     tag = f'{a.arm}_s{a.seed}'
     logf = (a.out / f'{tag}.jsonl').open('w')
@@ -72,7 +83,7 @@ def main() -> None:
                     for _ in range(a.actors)]
             eps = [e for r in pool.map(_rollout, jobs) for e in r]
             step += sum(e['length'] for e in eps)
-            st = lm.update(net, opt, eps, actor=update >= a.warmup)
+            st = lm.update(net, opt, eps, actor=update >= a.warmup, prior=prior, kl=a.kl)
             update += 1
             picks = collections.Counter()
             for e in eps:

@@ -56,7 +56,7 @@ Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes
 
 **Answered when** we can say for each injection method whether it speeds learning, raises the ceiling, lowers it, or does nothing, with intervals.
 
-**Status.** Method 1 done (2026-12-09, [#6](https://github.com/spinworks-tech/crafter-oak/issues/6); rerun with memory in [#11](https://github.com/spinworks-tech/crafter-oak/issues/11)); method 2 done as a fixed manager prior (2026-12-10, [#7](https://github.com/spinworks-tech/crafter-oak/issues/7), see below); method 3 not started. Each of the 16 workers was trained twice with PPO for 300k steps per seed (3 seeds × 40 evaluation worlds): once initialised by behaviour cloning on the human segments ending in its achievement, once from scratch. Same mask, termination and sparse success reward in both arms. The rules for each verdict were fixed before the runs.
+**Status.** Method 1 done (2026-12-09, [#6](https://github.com/spinworks-tech/crafter-oak/issues/6); rerun with memory in [#11](https://github.com/spinworks-tech/crafter-oak/issues/11)); method 2 done as a fixed manager prior (2026-12-10, [#7](https://github.com/spinworks-tech/crafter-oak/issues/7)) and as the learned manager's initial policy ([#15](https://github.com/spinworks-tech/crafter-oak/issues/15)), see below; method 3 not started. Each of the 16 workers was trained twice with PPO for 300k steps per seed (3 seeds × 40 evaluation worlds): once initialised by behaviour cloning on the human segments ending in its achievement, once from scratch. Same mask, termination and sparse success reward in both arms. The rules for each verdict were fixed before the runs.
 
 | verdict | workers |
 |---|---|
@@ -76,7 +76,18 @@ The `noop` share does not matter for workers: dropping noops, collapsing runs of
 | scripted (tech-tree 14.7) | −1.6 [−2.5, −0.8] | −1.3 [−2.1, −0.4] | −1.8 [−2.6, −0.9] |
 | learned BC + RL (tech-tree 7.0) | −0.8 [−1.4, −0.2] | −1.1 [−1.7, −0.6] | −1.1 [−1.6, −0.5] |
 
-As a fixed policy it **lowers the ceiling** and is no better than uniform. It is slower to every achievement in the crafting chain, and humans never reached the late goals, so the prior cannot say to leave the dangerous tunnel goals for last. It does make the opening more human: total variation of the first 3 unlocks to adults falls from 0.82 to 0.42 with scripted workers (adults to themselves: 0.31), but only from 0.68 to 0.55 with learned workers. Whether it *speeds learning* needs it as the initial policy or a regulariser of the learned manager ([#8](https://github.com/spinworks-tech/crafter-oak/issues/8)); that manager's curve without it is the baseline (flat: 10 achievements per training episode by 200k steps, 13.5 by 1M). Tables: [learning/prior](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/prior/README.md).
+As a fixed policy it **lowers the ceiling** and is no better than uniform. It is slower to every achievement in the crafting chain, and humans never reached the late goals, so the prior cannot say to leave the dangerous tunnel goals for last. It does make the opening more human: total variation of the first 3 unlocks to adults falls from 0.82 to 0.42 with scripted workers (adults to themselves: 0.31), but only from 0.68 to 0.55 with learned workers. Tables: [learning/prior](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/prior/README.md).
+
+**Method 2 as the learned manager's initial policy** ([#15](https://github.com/spinworks-tech/crafter-oak/issues/15)). The learned manager from #8 (flat: PPO over the 16 scripted workers, achievement reward only) started from a manager net cloned on adults' option choices: every achievement counter rise is one choice, repeats included, with the manager's observation rebuilt from the log. The clone predicts held-out participants' choices at −1.06 nats (67% accuracy), against −2.00 for the human choice frequencies. Verdict rules were fixed before the runs. Results, 1M steps × 3 seeds:
+
+| arm | env steps to 10 achievements per training episode (per seed) | achievements / life | Δ vs scratch [95% CI] | opening TV to adults |
+|---|---|---|---|---|
+| scratch | 183k, 171k, 191k | 15 [14, 15] | | 0.95 |
+| cloned, no RL | | 7 [4, 9] | −6.9 [−7.6, −6.1] | 0.34 |
+| from cloned | 110k, 68k, 147k | 15 [14, 15] | +0.2 [−0.5, 0.8] | 0.93 |
+| from cloned + KL to it (0.1) | 104k, 184k, 116k | 14 [11, 15] | −1.6 [−2.4, −0.8] | 0.63 |
+
+The prior **speeds the early phase** (~40% fewer steps to 10, every seed), not the late one (no faster to 13), and the final score is unchanged. Unconstrained, the return erases it: the opening ends as far from adults as scratch's. Kept close with a KL term, it keeps a half-human opening and costs 1.6 achievements. Alone, the cloned manager is the most human-like agent so far: DQN's score with no env training, an opening as close to adults as adults are to each other (0.34 vs 0.31). Tables: [learning/learned_manager](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/learned_manager/README.md#human-prior-as-the-initial-policy-15-2026-12-10).
 
 **Whole agent.** Under the scripted manager, BC-initialised workers give 6 [5, 9] achievements per life against 5 [4, 6] from scratch (Q1 table). The prior's worker-level gains on eat_cow and the tools carry through to the episode.
 

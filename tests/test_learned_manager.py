@@ -78,6 +78,45 @@ def test_gae_smdp_discount():
     assert np.allclose(ret, [1 + 0.5 * 2, 2]), ret
 
 
+def test_log_choices_match_the_live_game():
+    """Record a scripted-manager game, rebuild the choices from the file, and
+    compare with ``manager_obs`` of the live game at the same step. Failure
+    counts and the last option are not compared (the logs have no failures;
+    the live snapshot has no history), nor the remembered map (the live one
+    also holds the reset view, which the logs drop)."""
+    import tempfile
+    from crafteroak.data import load_episode, unlocks
+    from crafteroak.manager import Manager
+    from crafteroak.recorder import EpisodeRecorder
+    from crafteroak.workers import make_workers
+    with tempfile.TemporaryDirectory() as tmp:
+        env = EpisodeRecorder(crafter.Env(seed=0, length=300), Path(tmp) / 'oaktest' / 'seed0')
+        g = Game(env)
+        g.reset()
+        live, step = {}, Game.step
+        ws = make_workers()
+
+        def snap(self, a):
+            step(self, a)
+            mask = np.array([ws[k].start(self) is None for k in ORDER])
+            live[self.t] = lm.manager_obs(self, mask, collections.Counter(), None, False)
+        Game.step = snap
+        try:
+            Manager(seed=0).play(g)
+        finally:
+            Game.step = step
+        env.close()
+        ep = load_episode(env.paths[0])
+    d = lm.log_choices(ep)
+    rises = [k for _, k in unlocks(ep) if k in ORDER]
+    assert d['dropped'] == 0 and [ORDER[a] for a in d['action']] == rises
+    starts = [0] + [t for t, k in unlocks(ep) if k in ORDER][:-1]
+    n = lm.N_OPT
+    same = np.r_[0:16 + 2 * n, 81 + 2 * len(lm._MAP):lm.OBS_DIM]   # inv, unlocked, mask; creatures, time
+    for obs, i in zip(d['obs'], starts):
+        assert np.allclose(obs[same], live[i + 1][same]), (i, np.flatnonzero(~np.isclose(obs, live[i + 1])))
+
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

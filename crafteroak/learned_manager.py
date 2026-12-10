@@ -30,6 +30,8 @@ from __future__ import annotations
 import collections
 import pickle
 from dataclasses import dataclass
+from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import torch
@@ -37,9 +39,11 @@ import torch.nn as nn
 import torch.nn.functional as F
 from crafter import constants
 
+from .data import ACHIEVEMENTS, INVENTORY, Episode, load_episode, unlocks
 from .learned import _mlp
 from .manager import ORDER, Manager
-from .workers import MAT, OBJ, Game
+from .metrics import FACINGS, facing_dirs
+from .workers import MAT, OBJ, Game, make_workers, remember
 
 ITEMS = list(constants.items)
 N_OPT = len(ORDER)
@@ -160,6 +164,114 @@ class LearnedManager(Manager):
         return name
 
 
+# -- human choices (#15) ------------------------------------------------------------
+
+def daylight(step: int) -> float:
+    """``crafter.Env._update_time`` at env step ``step`` (a human life is one reset)."""
+    progress = (step / 300) % 1 + 0.3
+    return float(1 - np.abs(np.cos(np.pi * progress / 2)) ** 12)
+
+
+def log_choices(ep: Episode) -> dict[str, np.ndarray]:
+    """The option choices in a human life, as the manager would have seen them.
+
+    Every achievement counter rise is one choice: the option whose
+    achievement rose. Its state is the record right after the previous rise
+    (the first choice: the first record), rebuilt into ``manager_obs`` with
+    the remembered map replayed over the views so far, daylight from the
+    step index, asleep from the sprite, and no failure counts (the logs show
+    none). Rises of achievements no option has (``eat_plant``), and choices
+    the start mask forbids, are dropped; ``dropped`` counts the latter.
+    """
+    rises = [(t, k) for t, k in unlocks(ep) if k in ORDER]
+    starts = [0] + [t for t, _ in rises[:-1]]
+    asleep = facing_dirs(ep.image) == len(FACINGS)
+    workers = make_workers()
+    mem = np.zeros(ep.semantic.shape[1:], np.uint8)
+    g = SimpleNamespace(mem=mem, env=SimpleNamespace(_world=SimpleNamespace(daylight=1.0)))
+    out = collections.defaultdict(list)
+    last, last_score, dropped, i = None, 0, 0, -1
+    for (_, name), at in zip(rises, starts):
+        while i < at:
+            i += 1
+            g.objects = remember(mem, ep.semantic[i], ep.player_pos[i])
+        g.pos = np.array(ep.player_pos[i])
+        g.inv = dict(zip(INVENTORY, ep.inventory[i].tolist()))
+        g.ach = dict(zip(ACHIEVEMENTS, ep.achievements[i].tolist()))
+        g.t, g.sleeping = i + 1, bool(asleep[i])
+        g.env._world.daylight = daylight(g.t)
+        score = int((ep.achievements[i] > 0).sum())
+        mask = np.array([workers[k].start(g) is None for k in ORDER])
+        if mask[ORDER.index(name)]:
+            out['obs'].append(manager_obs(g, mask, collections.Counter(), last, score > last_score))
+            out['mask'].append(mask)
+            out['action'].append(ORDER.index(name))
+        else:
+            dropped += 1
+        last, last_score = name, score
+    n = len(out['action'])
+    return dict(obs=np.array(out['obs'], np.float32).reshape(n, OBS_DIM),
+                mask=np.array(out['mask'], bool).reshape(n, N_OPT),
+                action=np.array(out['action'], np.int64), dropped=dropped)
+
+
+def _log_choices(path) -> tuple[str, dict]:
+    ep = load_episode(path)
+    return ep.participant, log_choices(ep)
+
+
+def human_choices(root: str | Path, group: str = 'adult', jobs: int = 8) -> dict[str, np.ndarray]:
+    """``log_choices`` over every life of ``group``, with a ``participant`` column."""
+    from multiprocessing import Pool
+
+    from .data import episode_paths
+    with Pool(jobs) as pool:
+        res = pool.map(_log_choices, episode_paths(root, group))
+    out = {k: np.concatenate([r[k] for _, r in res]) for k in ('obs', 'mask', 'action')}
+    out['participant'] = np.concatenate([[p] * len(r['action']) for p, r in res]).astype('U20')
+    out['dropped'] = np.array(sum(r['dropped'] for _, r in res))
+    return out
+
+
+def train_bc(net: ManagerNet, d: dict[str, np.ndarray], val_parts, epochs: int = 200,
+             lr: float = 1e-3, batch: int = 256, seed: int = 0, patience: int = 20) -> dict:
+    """Masked cross-entropy on human choices; the participants in ``val_parts``
+    are held out, and the epoch with the best held-out loss is kept."""
+    torch.manual_seed(seed)
+    x, m, y = (torch.from_numpy(d[k]) for k in ('obs', 'mask', 'action'))
+    is_val = torch.from_numpy(np.isin(d['participant'], list(val_parts)))
+    tr, va = torch.nonzero(~is_val).squeeze(1), torch.nonzero(is_val).squeeze(1)
+    opt = torch.optim.Adam(net.actor.parameters(), lr=lr, weight_decay=1e-4)
+    best = (float('inf'), None, 0.0, -1)
+    for epoch in range(epochs):
+        perm = tr[torch.randperm(len(tr))]
+        for i in range(0, len(perm), batch):
+            j = perm[i:i + batch]
+            loss = F.cross_entropy(net.logits(x[j], m[j]), y[j])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+        with torch.no_grad():
+            lg = net.logits(x[va], m[va])
+            vl = F.cross_entropy(lg, y[va]).item()
+            acc = (lg.argmax(1) == y[va]).float().mean().item()
+        if vl < best[0]:
+            best = (vl, {k: v.clone() for k, v in net.actor.state_dict().items()}, acc, epoch)
+        elif epoch - best[3] >= patience:
+            break
+    net.actor.load_state_dict(best[1])
+    with torch.no_grad():   # baselines on the same held-out choices
+        mv = m[va].float()
+        uniform = -torch.log(mv.sum(1)).mean().item()
+        freq = torch.bincount(y[tr], minlength=N_OPT).float() + 1
+        lp = torch.log(freq) + torch.log(mv)
+        lp = lp - torch.logsumexp(lp, 1, keepdim=True)
+        marginal = lp[torch.arange(len(va)), y[va]].mean().item()
+        marg_acc = (lp.argmax(1) == y[va]).float().mean().item()
+    return dict(train=len(tr), val=len(va), val_loss=best[0], val_acc=best[2], epoch=best[3],
+                uniform_ll=uniform, marginal_ll=marginal, marginal_acc=marg_acc)
+
+
 # -- training -----------------------------------------------------------------------
 
 def rollout(args) -> list[dict]:
@@ -213,7 +325,10 @@ def gae(ep: dict, lam: float) -> tuple[np.ndarray, np.ndarray]:
 
 def update(net: ManagerNet, opt: torch.optim.Optimizer, eps: list[dict], lam: float = 0.95,
            epochs: int = 4, minibatch: int = 64, clip: float = 0.2, ent_coef: float = 0.01,
-           vf_coef: float = 0.5, actor: bool = True) -> dict:
+           vf_coef: float = 0.5, actor: bool = True, prior: ManagerNet | None = None,
+           kl: float = 0.0) -> dict:
+    """PPO epochs on a batch of episodes. With ``prior`` and ``kl > 0`` the
+    loss adds ``kl * KL(pi || prior)`` over the open options (#15)."""
     eps = [e for e in eps if len(e['action'])]
     advs, rets = zip(*(gae(e, lam) for e in eps))
     O = torch.from_numpy(np.concatenate([e['obs'] for e in eps]))
@@ -236,6 +351,13 @@ def update(net: ManagerNet, opt: torch.optim.Optimizer, eps: list[dict], lam: fl
             pg = -torch.min(ratio * a, ratio.clamp(1 - clip, 1 + clip) * a).mean()
             ent = dist.entropy().mean()
             loss = vf_coef * vloss + ((pg - ent_coef * ent) if actor else 0)
+            if actor and prior is not None and kl > 0:
+                with torch.no_grad():
+                    lq = F.log_softmax(prior.logits(O[j], M[j]), -1)
+                lp = F.log_softmax(dist.logits, -1)
+                d_kl = (lp.exp() * (lp - lq)).masked_fill(~M[j], 0).sum(-1).mean()
+                loss = loss + kl * d_kl
+                stats['kl'].append(d_kl.item())
             opt.zero_grad()
             loss.backward()
             nn.utils.clip_grad_norm_(net.parameters(), 0.5)
