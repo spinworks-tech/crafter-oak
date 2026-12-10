@@ -9,7 +9,8 @@ Each time a worker ends, the manager picks the next one:
    ``defeat_zombie``. It is coming anyway, and it is an achievement.
 3. **Cheap sleep.** ``wake_up`` not yet unlocked, energy below max and full
    daylight: sleep now, while it takes ~11 steps and zombies are few.
-4. **Tech tree.** The first achievement in ``ORDER`` not yet unlocked,
+4. **Tech tree.** The first achievement in ``ORDER`` not yet unlocked
+   (or, with a ``prior``, in a ranking drawn from it; see below),
    resolved through its inputs: ``make_stone_pickaxe`` with no stone asks for
    ``collect_stone``, which without a pickaxe asks for
    ``make_wood_pickaxe``, which with no table within ``table_reach`` steps asks
@@ -21,12 +22,19 @@ asleep. A worker that fails waits ``cooldown * failures`` steps before it is
 offered again. With nothing left to unlock, the episode ends. The manager
 gets no reward and no shaping. Its only signal is the achievement counters
 the workers terminate on.
+
+With ``prior`` (a ``prior.UnlockPrior``) the fixed ``ORDER`` in step 4 becomes
+a ranking sampled from ``P(next | unlocked)``. It is redrawn only when the
+set of unlocked achievements changes, so the manager keeps its sampled goal
+until something unlocks, and works down the ranking while the goal is blocked
+(cooling down, or the health rule for fights). Steps 1-3 are unchanged.
 """
 from __future__ import annotations
 
 import collections
 from dataclasses import dataclass, field
 
+import numpy as np
 from crafter import constants
 
 from .workers import OBJ, Game, make_workers, plan
@@ -92,9 +100,21 @@ class Manager:
     table_reach = 25
     cooldown = 150
 
-    def __init__(self, seed: int = 0):
+    def __init__(self, seed: int = 0, prior=None):
         self.workers = make_workers(seed)
         self.budgets = {k: w.budget for k, w in self.workers.items()}
+        self.prior = prior
+        self.rng = np.random.default_rng(seed)
+        self._ranked: tuple[frozenset, list[str]] | None = None
+
+    def targets(self, g: Game) -> list[str]:
+        """Step 4's candidates, best first."""
+        if self.prior is None:
+            return ORDER
+        done = frozenset(k for k, v in g.ach.items() if v)
+        if self._ranked is None or self._ranked[0] != done:
+            self._ranked = (done, self.prior.ranking(done, self.rng))
+        return self._ranked[1]
 
     # -- choosing ------------------------------------------------------------
     def _available(self, g: Game, name: str) -> bool:
@@ -155,7 +175,7 @@ class Manager:
         if (not g.ach['wake_up'] and g.inv['energy'] < 9 and g.env._world.daylight > 0.7
                 and self._available(g, 'wake_up')):
             return 'wake_up'
-        for target in ORDER:
+        for target in self.targets(g):
             if g.ach[target]:
                 continue
             if target in ('defeat_zombie', 'defeat_skeleton') and g.inv['health'] < 5:
@@ -179,6 +199,7 @@ class Manager:
     def play(self, g: Game, max_steps: int = 10_000) -> EpisodeLog:
         """Play one episode from the current state (call ``g.reset()`` first)."""
         log = EpisodeLog()
+        self._ranked = None
         self.until: dict[str, int] = {}
         self.fails = collections.Counter()
         self.refilling = None

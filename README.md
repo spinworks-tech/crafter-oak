@@ -108,12 +108,17 @@ Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
   6 of 16 workers, raises 2 ceilings (eat_cow, defeat_zombie), lowers none,
   and adds one achievement per life
   ([learning/bc_workers](learning/bc_workers/README.md)). A remembered map
-  given as a flat input made workers worse. Methods 2-3 are open.
+  given as a flat input made workers worse. Method 2, the human unlock
+  order as the manager's goal order, costs 1.1-1.3 achievements per life
+  and does no better than uniform. It makes the opening more human, but it
+  is no use as a fixed policy ([learning/prior](learning/prior/README.md)).
+  Method 3 is open.
 - **Q3 behaviour:** profiles and eight human-vs-agent divergences for every
   group ([wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Behaviour-Profiles)).
 - **Q4 adult vs child:** not started.
 - **Next:** make learned workers work from the states the manager calls
   them in ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12)),
-  then the human manager prior ([#7](https://github.com/spinworks-tech/crafter-oak/issues/7)).
+  then a learned manager that starts from the human prior
+  ([#8](https://github.com/spinworks-tech/crafter-oak/issues/8)).
 
 Dated results are in [docs/progress.md](docs/progress.md); the plan is in the wiki.

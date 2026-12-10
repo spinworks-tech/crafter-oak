@@ -52,7 +52,7 @@ Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes
 
 **Answered when** we can say for each injection method whether it speeds learning, raises the ceiling, lowers it, or does nothing, with intervals.
 
-**Status.** Method 1 done (2026-12-09, [#6](https://github.com/spinworks-tech/crafter-oak/issues/6); rerun with memory in [#11](https://github.com/spinworks-tech/crafter-oak/issues/11)); methods 2 and 3 not started. Each of the 16 workers was trained twice with PPO for 300k steps per seed (3 seeds × 40 evaluation worlds): once initialised by behaviour cloning on the human segments ending in its achievement, once from scratch. Same mask, termination and sparse success reward in both arms. The rules for each verdict were fixed before the runs.
+**Status.** Method 1 done (2026-12-09, [#6](https://github.com/spinworks-tech/crafter-oak/issues/6); rerun with memory in [#11](https://github.com/spinworks-tech/crafter-oak/issues/11)); method 2 done as a fixed manager prior (2026-12-10, [#7](https://github.com/spinworks-tech/crafter-oak/issues/7), see below); method 3 not started. Each of the 16 workers was trained twice with PPO for 300k steps per seed (3 seeds × 40 evaluation worlds): once initialised by behaviour cloning on the human segments ending in its achievement, once from scratch. Same mask, termination and sparse success reward in both arms. The rules for each verdict were fixed before the runs.
 
 | verdict | workers |
 |---|---|
@@ -64,6 +64,15 @@ Scripted OaK unlocks all 16 achievements its workers cover in 87 of 120 episodes
 The `noop` share does not matter for workers: dropping noops, collapsing runs of them, or keeping them and masking at inference all give the same behaviour-cloned policies (1,261 / 1,242 / 1,245 successes of 1,920). Human shallowness does not lower any worker's ceiling: with the fixture supplying the pickaxes, the 18 iron segments are a weak prior, not a wrong one. Both learned arms trail the scripted workers on coal, iron, zombies, skeletons and cows; the scripted workers plan on a remembered map and the nets have no memory. Tables and curves: [learning/bc_workers](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/bc_workers/README.md).
 
 **With memory** (#11: both arms also get a 15×15 window of the remembered map), the prior's verdicts mostly hold: faster on collect_wood and eat_cow, a higher ceiling on defeat_zombie (17 vs 3 / 120). One new lowered ceiling, make_stone_pickaxe (110 vs 120), comes from one seed collapsing late in training. Memory itself helps nothing and hurts the creature workers in both arms: eat_cow 113 → 42 (BC + RL) and 102 → 28 (scratch), defeat_zombie 45 → 17 and 20 → 3. BC with memory overfits (held-out accuracy on eat_cow 0.47 → 0.37), and PPO collapses on the moving targets. This says a flat one-hot map into an MLP is the wrong encoding, not that memory is useless.
+
+**Method 2, the manager prior** (#7). `P(next achievement | unlocked set)` from the human lives (held-out −1.37 nats per unlock for adults vs −2.55 uniform) replaced the scripted manager's fixed tech-tree order; every other manager rule is unchanged. 40 episodes × 3 seeds per arm, difference to the tech-tree order in achievements per life [95% CI]:
+
+| workers | uniform | adult prior | child prior |
+|---|---|---|---|
+| scripted (tech-tree 14.7) | −1.6 [−2.5, −0.8] | −1.3 [−2.1, −0.4] | −1.8 [−2.6, −0.9] |
+| learned BC + RL (tech-tree 7.0) | −0.8 [−1.4, −0.2] | −1.1 [−1.7, −0.6] | −1.1 [−1.6, −0.5] |
+
+As a fixed policy it **lowers the ceiling** and is no better than uniform. It is slower to every achievement in the crafting chain, and humans never reached the late goals, so the prior cannot say to leave the dangerous tunnel goals for last. It does make the opening more human: total variation of the first 3 unlocks to adults falls from 0.82 to 0.42 with scripted workers (adults to themselves: 0.31), but only from 0.68 to 0.55 with learned workers. Whether it *speeds learning* needs a learned manager ([#8](https://github.com/spinworks-tech/crafter-oak/issues/8)), where it should be the initial policy or a regulariser, not a fixed order. Tables: [learning/prior](https://github.com/spinworks-tech/crafter-oak/blob/main/learning/prior/README.md).
 
 **Whole agent.** Under the scripted manager, BC-initialised workers give 6 [5, 9] achievements per life against 5 [4, 6] from scratch (Q1 table). The prior's worker-level gains on eat_cow and the tools carry through to the episode.
 

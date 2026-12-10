@@ -43,7 +43,11 @@ from .metrics import GROUP_LABELS, SLEEPING, facing
 GROUP_LABELS = {**GROUP_LABELS, 'oak': 'scripted OaK',
                 'oakbc': 'learned OaK, BC + RL', 'oakscratch': 'learned OaK, scratch',
                 'oakbcmem': 'learned OaK, BC + RL, memory',
-                'oakscratchmem': 'learned OaK, scratch, memory'}
+                'oakscratchmem': 'learned OaK, scratch, memory',
+                # #7: the manager's goal order (fixed ORDER, or sampled from a prior)
+                **{f'oak{w}{p}': f"{'scripted' if not w else 'learned'} OaK, {o} order"
+                   for w in ('', 'bc') for p, o in (('order', 'tech-tree'), ('uniform', 'uniform'),
+                                                     ('adult', 'adult-prior'), ('child', 'child-prior'))}}
 DQN_GROUPS = ('rewagent', 'noveldagent', 'aptagent')
 FINAL_EPISODES = 5          # per DQN seed: one evaluation round at the last checkpoint
 MAP = 64

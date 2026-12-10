@@ -4,19 +4,66 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
-## Where things stand (2026-12-09)
+## Where things stand (2026-12-10)
 
 | question | status | headline |
 |---|---|---|
 | Q1 benchmark | scripted and learned OaK rows filled | scripted OaK 16 achievements per life; learned OaK 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
-| Q2 human priors | method 1 done (#6, #11); methods 2-3 open (#7) | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none; +1 achievement per life under the manager |
+| Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as the manager's goal order costs 1.1-1.3 per life, no better than uniform |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | not started (#9) | group split of the data is ready |
 
-Done: #1-#6, #10, #11. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
-(learned workers under the manager), [#7](https://github.com/spinworks-tech/crafter-oak/issues/7)
-(manager prior), [#8](https://github.com/spinworks-tech/crafter-oak/issues/8)
+Done: #1-#7, #10, #11. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
+(learned workers under the manager), [#8](https://github.com/spinworks-tech/crafter-oak/issues/8)
 (learned manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4).
+
+## 2026-12-10 — Manager prior from the human unlock order, Q2 method 2 ([#7](https://github.com/spinworks-tech/crafter-oak/issues/7))
+
+**Built.**
+- [`crafteroak/prior.py`](../crafteroak/prior.py): `UnlockPrior`,
+  `P(next achievement | unlocked set)` from each human life's first unlocks,
+  backing off from exact-set counts to per-achievement hazards (β = 5 by
+  held-out likelihood). 5-fold by participant: −1.37 nats per unlock for adults
+  (−1.46 children) against −2.55 uniform. The fixed `ORDER` names the human's
+  next unlock 45% of the time.
+- `Manager(prior=...)`: step 4 of the scripted manager (the tech tree)
+  samples a goal ranking from the prior and keeps it until something
+  unlocks. Every other rule is unchanged. `eval_manager.py --prior adult|child|uniform`.
+- [`learning/prior/compare.py`](../learning/prior/compare.py): paired
+  bootstrap differences, time to first unlock, and four order measures.
+  Tests: `tests/test_prior.py`.
+
+**Numbers.** 40 episodes × 3 seeds per arm, mean achievements per life and
+the difference to the tech-tree order [95% CI]:
+
+| workers | tech-tree | uniform | adult prior | child prior |
+|---|---|---|---|---|
+| scripted, by step 200 | 11.3 | −3.0 [−3.9, −2.0] | −2.8 [−3.7, −1.9] | −3.1 [−4.0, −2.2] |
+| scripted, whole life | 14.7 | −1.6 [−2.5, −0.8] | −1.3 [−2.1, −0.4] | −1.8 [−2.6, −0.9] |
+| learned BC + RL, whole life | 7.0 | −0.8 [−1.4, −0.2] | −1.1 [−1.7, −0.6] | −1.1 [−1.6, −0.5] |
+
+Opening distance to adults (total variation of the first 3 unlocks; adults to
+themselves 0.31): scripted 0.82 tech-tree → 0.42 adult prior; learned 0.68
+→ 0.55 (uniform 0.57).
+
+**Learned.**
+- The human order is a good model of which goals people pick, and a bad
+  policy. With scripted workers the deaths are the same in every arm, but
+  `ORDER` leaves the tunnel goals (iron, skeletons) for last. The priors
+  cannot learn that, because humans never got that far, so the same arrow
+  deaths cost 2.3-2.5 more safe goals. With learned workers the prior spends
+  a short life on saplings, water and cows, and starts the crafting chain
+  half as often (74 vs 135 pickaxe attempts).
+- Mean edit distance and short-prefix likelihood favour a fixed modal order
+  over a population that varies like humans. Compare orders by their
+  distributions (TV), or the fixed agent looks more human than the humans.
+- With learned workers the order an episode shows is set more by which
+  workers succeed than by which goal was picked.
+
+**Next.** [#8](https://github.com/spinworks-tech/crafter-oak/issues/8): a
+learned manager, with this prior as its initial policy or as a KL term that
+the return can override, not as a fixed order; possibly a prior over tiers of
+the tech tree. Full tables: [learning/prior](../learning/prior/README.md).
 
 ## 2026-12-09 — Learned workers with memory, and the learned OaK rows ([#11](https://github.com/spinworks-tech/crafter-oak/issues/11))
 

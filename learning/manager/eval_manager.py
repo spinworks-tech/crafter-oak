@@ -7,6 +7,10 @@
         --learned runs/imitation/rl_mem/bc --name oakbc_mem --record runs/rec --chunks 5 \
         --out learning/manager/results_oakbc_mem.json
 
+``--prior adult|child|uniform`` (#7) replaces the manager's fixed tech-tree
+order with goals sampled from ``prior.UnlockPrior`` fitted on that group's
+lives (``uniform``: every open goal equally likely).
+
 ``--learned DIR`` replaces every worker that has a net ``DIR/<name>_s<seed>.pt``
 with a ``learned.LearnedWorker`` (scripted start/status/mask, the net's
 actions). The net trained with seed ``s`` plays on env seed ``s``.
@@ -47,6 +51,7 @@ sys.path.insert(0, str(ROOT))
 import crafter  # noqa: E402
 from crafteroak.data import ACHIEVEMENTS, _classify, episode_paths  # noqa: E402
 from crafteroak.manager import ORDER, Manager  # noqa: E402
+from crafteroak.prior import UnlockPrior  # noqa: E402
 from crafteroak.recorder import EpisodeRecorder  # noqa: E402
 from crafteroak.workers import ACTIONS, Game  # noqa: E402
 
@@ -69,7 +74,11 @@ def _learned(manager: Manager, nets: Path, seed: int, ep: int) -> None:
 
 
 def play(args) -> list[dict]:
-    seed, start, episodes, record, learned, name = args
+    seed, start, episodes, record, learned, name, prior, data = args
+    if prior == 'uniform':
+        prior = UnlockPrior.uniform()
+    elif prior is not None:
+        prior = UnlockPrior.from_data(data, prior)
     if learned is not None:
         import torch
         torch.set_num_threads(1)
@@ -81,7 +90,7 @@ def play(args) -> list[dict]:
     out = []
     for ep in range(start, start + episodes):
         g.reset()
-        manager = Manager(seed=seed * 1000 + ep)
+        manager = Manager(seed=seed * 1000 + ep, prior=prior)
         if learned is not None:
             _learned(manager, learned, seed, ep)
         log = manager.play(g, max_steps=max(BUDGETS))
@@ -142,18 +151,22 @@ def main() -> None:
     ap.add_argument('--out', type=Path, default=Path(__file__).with_name('results.json'))
     ap.add_argument('--learned', type=Path, help='folder of learned worker nets <name>_s<seed>.pt')
     ap.add_argument('--name', default='oak_scripted', help='agent folder name under --record')
+    ap.add_argument('--prior', choices=('adult', 'child', 'uniform'),
+                    help='sample tech-tree goals from this unlock-order prior instead of ORDER')
+    ap.add_argument('--no-reference', action='store_true', help='skip the dataset reference rows')
     ap.add_argument('--chunks', type=int, default=1, help='processes per seed')
     a = ap.parse_args()
 
     size = -(-a.episodes // a.chunks)
-    jobs = [(s, c, min(size, a.episodes - c), a.record, a.learned, a.name)
+    jobs = [(s, c, min(size, a.episodes - c), a.record, a.learned, a.name, a.prior, a.data)
             for s in a.seeds for c in range(0, a.episodes, size)]
     with Pool(len(jobs)) as pool:
         eps = [e for r in pool.map(play, jobs) for e in r]
-    label = 'scripted OaK' if a.learned is None else a.name
+    label = 'scripted OaK' if a.learned is None and a.prior is None else a.name
 
-    ref = reference_rows(a.data) if a.data.exists() else []
-    unions = {g: session_union(a.data, g) for g in ('adult', 'child')} if a.data.exists() else {}
+    refs = a.data.exists() and not a.no_reference
+    ref = reference_rows(a.data) if refs else []
+    unions = {g: session_union(a.data, g) for g in ('adult', 'child')} if refs else {}
     a.out.write_text(json.dumps(dict(episodes=eps, reference={k: v for k, v in ref},
                                      session_union=unions), indent=1))
 
