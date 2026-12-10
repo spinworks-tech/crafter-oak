@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 train = ["torch"]
+plot = ["matplotlib"]
 
 [tool.setuptools]
 packages = ["crafteroak"]

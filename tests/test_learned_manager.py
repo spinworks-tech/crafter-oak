@@ -1,0 +1,85 @@
+"""Run with: CUDA_VISIBLE_DEVICES= .venv/bin/python tests/test_learned_manager.py  (no pytest needed)."""
+import collections
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import crafter  # noqa: E402
+from crafteroak import learned_manager as lm  # noqa: E402
+from crafteroak.learned import world_pool  # noqa: E402
+from crafteroak.manager import ORDER  # noqa: E402
+from crafteroak.workers import Game  # noqa: E402
+
+torch.set_num_threads(1)
+
+
+def test_mask_and_obs_at_reset():
+    g = Game(crafter.Env(seed=0))
+    g.reset()
+    m = lm.LearnedManager(lm.ManagerNet(), 'flat', seed=0)
+    mask = m.mask(g)
+    ok = {k for k, v in zip(ORDER, mask) if v}
+    # nothing to place, make or mine with; energy full, so no sleep
+    assert ok == {'collect_wood', 'collect_sapling', 'collect_drink', 'eat_cow',
+                  'defeat_zombie', 'defeat_skeleton'}, ok
+    obs = lm.manager_obs(g, mask, collections.Counter(), None, False)
+    assert obs.shape == (lm.OBS_DIM,) and obs.dtype == np.float32
+    assert np.all((obs >= 0) & (obs <= 1)), obs
+
+
+def test_rollout_rewards_add_up_to_the_score():
+    pool = world_pool(0, 1)
+    state = lm.ManagerNet().state_dict()
+    for arm in ('flat', 'rules'):
+        eps = lm.rollout((state, arm, pool, 0, 1, 0.999))
+        assert len(eps) == 1
+        e = eps[0]
+        n = len(e['action'])
+        assert n > 0 and e['obs'].shape == (n, lm.OBS_DIM)
+        assert all(e['mask'][i, a] for i, a in enumerate(e['action']))
+        # every achievement after the first learned choice is some choice's reward
+        assert e['reward'].sum() <= e['score'] and e['reward'].min() >= 0
+        assert np.all((e['discount'] > 0) & (e['discount'] <= 1))
+        assert sum(e['picks'].values()) == n
+
+
+def test_flat_never_preempts():
+    g = Game(crafter.Env(seed=0))
+    g.reset()
+    g.env._player.inventory['food'] = 1   # urgent: the scripted rule would preempt
+    g.refresh()
+    flat = lm.LearnedManager(lm.ManagerNet(), 'flat')
+    rules = lm.LearnedManager(lm.ManagerNet(), 'rules')
+    rules.refilling, rules.until = None, {}
+    assert not flat._preempt(g, 'collect_wood')
+    assert rules._preempt(g, 'collect_wood')
+    assert rules.choose(g) == 'eat_cow'
+
+
+def test_zero_step_exits_are_masked_until_time_moves():
+    g = Game(crafter.Env(seed=0))
+    g.reset()
+    m = lm.LearnedManager(lm.ManagerNet(), 'flat', seed=0)
+    first = m.goal(g)
+    assert first in ORDER
+    # same env step again: the option exited at once, so it is masked
+    assert not m.mask(g)[ORDER.index(first)]
+    g.step(0)
+    assert m.mask(g)[ORDER.index(first)] or m.workers[first].start(g) is not None
+
+
+def test_gae_smdp_discount():
+    ep = dict(action=np.zeros(2, np.int64), reward=np.array([1, 2], np.float32),
+              discount=np.array([0.5, 0.25], np.float32), value=np.zeros(2, np.float32))
+    adv, ret = lm.gae(ep, lam=1.0)
+    assert np.allclose(ret, [1 + 0.5 * 2, 2]), ret
+
+
+if __name__ == '__main__':
+    for name, fn in list(globals().items()):
+        if name.startswith('test_'):
+            fn()
+            print('ok', name)

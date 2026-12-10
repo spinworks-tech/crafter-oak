@@ -162,6 +162,10 @@ class Manager:
         return None
 
     def choose(self, g: Game) -> str | None:
+        return self.rules(g) or self.goal(g)
+
+    def rules(self, g: Game) -> str | None:
+        """Steps 1-3: survival, threat, cheap sleep."""
         name = self._interrupt(g)
         if name:
             return name
@@ -175,6 +179,10 @@ class Manager:
         if (not g.ach['wake_up'] and g.inv['energy'] < 9 and g.env._world.daylight > 0.7
                 and self._available(g, 'wake_up')):
             return 'wake_up'
+        return None
+
+    def goal(self, g: Game) -> str | None:
+        """Step 4: the tech tree."""
         for target in self.targets(g):
             if g.ach[target]:
                 continue

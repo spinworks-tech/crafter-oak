@@ -43,6 +43,34 @@ def test_tech_chain():
         assert g.ach[name] == before[name] + 1, name
 
 
+def test_go_and_fast_path_finds_the_same_path():
+    """``go_and(cells=...)`` must plan exactly the path of the general goal,
+    at every step of a whole manager episode."""
+    from crafteroak import workers
+    from crafteroak.manager import Manager
+    orig, calls = workers.Worker.go_and, [0]
+
+    def checked(self, g, is_target, action, cells=None):
+        if cells is not None:
+            cells = list(cells)
+            stand = {n for t in cells if is_target(t) for n in workers._neighbours(t)}
+            fast = workers.plan(g, stand.__contains__) if stand else None
+            slow = workers.plan(g, lambda c: any(workers._inside(n, g.mem.shape) and is_target(n)
+                                                 for n in workers._neighbours(c)))
+            assert fast == slow, (self.name, fast, slow)
+            calls[0] += 1
+        return orig(self, g, is_target, action, cells)
+
+    workers.Worker.go_and = checked
+    try:
+        g = Game(crafter.Env(seed=0))
+        g.reset()
+        Manager(seed=0).play(g, max_steps=400)
+    finally:
+        workers.Worker.go_and = orig
+    assert calls[0] > 100, calls
+
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

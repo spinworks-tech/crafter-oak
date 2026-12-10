@@ -286,14 +286,23 @@ class Worker:
             return None
         return MOVES[free[self.rng.integers(len(free))]]
 
-    def go_and(self, g: Game, is_target: Callable[[tuple[int, int]], bool], action: int
-               ) -> int | None:
-        """Stand next to the nearest target cell, face it, ``action``."""
+    def go_and(self, g: Game, is_target: Callable[[tuple[int, int]], bool], action: int,
+               cells=None) -> int | None:
+        """Stand next to the nearest target cell, face it, ``action``.
+
+        ``cells``: every cell that can be a target (``is_target`` still
+        filters them). Same result, but the planner tests set membership
+        instead of four neighbours per cell, and skips the search when no
+        target is known (a full-map Dijkstra per step otherwise)."""
         for n in _neighbours((int(g.pos[0]), int(g.pos[1]))):
             if _inside(n, g.mem.shape) and is_target(n):
                 return face_and(g, n, action)
-        path = plan(g, lambda c: any(_inside(n, g.mem.shape) and is_target(n)
-                                     for n in _neighbours(c)))
+        if cells is None:
+            path = plan(g, lambda c: any(_inside(n, g.mem.shape) and is_target(n)
+                                         for n in _neighbours(c)))
+        else:
+            stand = {n for t in cells if is_target(t) for n in _neighbours(t)}
+            path = plan(g, stand.__contains__) if stand else None
         if path:
             return step_along(g, path)
         return self.explore(g)
@@ -318,7 +327,8 @@ class Collect(Worker):
 
     def policy(self, g):
         m = MAT[self.material]
-        return self.go_and(g, lambda c: g.mem[c] == m and not g.blocked(c), A['do'])
+        return self.go_and(g, lambda c: g.mem[c] == m and not g.blocked(c), A['do'],
+                           cells=map(tuple, np.argwhere(g.mem == m).tolist()))
 
 
 class Hunt(Worker):
@@ -330,7 +340,7 @@ class Hunt(Worker):
 
     def policy(self, g):
         kind = OBJ[self.creature]
-        return self.go_and(g, lambda c: g.objects.get(c) == kind, A['do'])
+        return self.go_and(g, lambda c: g.objects.get(c) == kind, A['do'], cells=list(g.objects))
 
     def explore(self, g):
         # Creatures move: re-pick the frontier often so we keep scanning.
@@ -448,7 +458,8 @@ class WakeUp(Worker):
         zombies = [xy for xy, k in near.items() if k == OBJ['zombie']]
         if zombies:
             self._spot = None
-            return self.go_and(g, lambda c: g.objects.get(c) == OBJ['zombie'], A['do'])
+            return self.go_and(g, lambda c: g.objects.get(c) == OBJ['zombie'], A['do'],
+                               cells=list(g.objects))
         skel = [xy for xy, k in near.items() if k == OBJ['skeleton']]
         if skel:
             self._spot = None

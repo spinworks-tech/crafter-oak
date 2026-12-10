@@ -96,14 +96,18 @@ Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
 | agent | achievements |
 |---|---|
 | scripted OaK (hand-written workers, tech-tree manager, no reward) | 16 [15, 16] |
+| learned manager over scripted workers, 1M PPO steps on achievement reward | 15 [14, 15] (flat) / 15 [14, 16] (with survival rules) |
 | DQN extrinsic, 1M steps (from the dataset) | 7 [6, 8] |
 | learned OaK, behaviour-cloned + PPO workers | 6 [5, 9] |
 | adults, per episode / whole session | 5 [4, 7] / 12 [11, 14] |
 | learned OaK, PPO-from-scratch workers | 5 [4, 6] |
 
-- **Q1 benchmark:** done for scripted and learned OaK. The options structure
-  with scripted workers beats everything; with learned workers it is at the
-  DQN and human-per-episode level.
+- **Q1 benchmark:** done for scripted OaK, learned workers and a learned
+  manager. The options structure with scripted workers beats everything. A
+  manager learned from achievement reward in the DQN's 1M steps gets within
+  0.5-1.3 achievements of the hand-ordered one
+  ([learning/learned_manager](learning/learned_manager/README.md)). With
+  learned workers the agent is at the DQN and human-per-episode level.
 - **Q2 human priors:** method 1 done. Cloning workers from human play speeds
   6 of 16 workers, raises 2 ceilings (eat_cow, defeat_zombie), lowers none,
   and adds one achievement per life
@@ -118,7 +122,6 @@ Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
 - **Q4 adult vs child:** not started.
 - **Next:** make learned workers work from the states the manager calls
   them in ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12)),
-  then a learned manager that starts from the human prior
-  ([#8](https://github.com/spinworks-tech/crafter-oak/issues/8)).
+  and the human unlock prior as the learned manager's starting policy.
 
 Dated results are in [docs/progress.md](docs/progress.md); the plan is in the wiki.

@@ -8,14 +8,62 @@ failure analysis live with the run in `learning/`; this page is the summary.
 
 | question | status | headline |
 |---|---|---|
-| Q1 benchmark | scripted and learned OaK rows filled | scripted OaK 16 achievements per life; learned OaK 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
+| Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
 | Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as the manager's goal order costs 1.1-1.3 per life, no better than uniform |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | not started (#9) | group split of the data is ready |
 
-Done: #1-#7, #10, #11. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
-(learned workers under the manager), [#8](https://github.com/spinworks-tech/crafter-oak/issues/8)
-(learned manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4).
+Done: #1-#8, #10, #11. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
+(learned workers under the manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4).
+
+## 2026-12-10 — Learned manager on achievement reward only ([#8](https://github.com/spinworks-tech/crafter-oak/issues/8))
+
+**Built.**
+- [`crafteroak/learned_manager.py`](../crafteroak/learned_manager.py):
+  `LearnedManager`, a `Manager` whose choice of option comes from a masked
+  actor-critic MLP over 94 features, and semi-MDP PPO (discount
+  `0.999 ** option length`). Reward is the number of new achievements, with
+  no shaping and no death penalty. Two arms: **flat** (the net picks every
+  option, no preemption) and **rules** (scripted survival and threat rules
+  kept, the net replaces the tech-tree order).
+- [`learning/learned_manager/`](../learning/learned_manager/README.md):
+  `train.py` (1M env steps per seed, ~25 min on two cores), `analyse.py`,
+  `plot.py`; `eval_manager.py --manager DIR --arm` prints the
+  option-choice histogram.
+- Workers 2× faster (`go_and` plans to a precomputed set of cells and skips
+  the search when nothing is known), with identical paths checked at every
+  step in `tests/test_workers.py`. Tests: `tests/test_learned_manager.py`.
+
+**Numbers.** Scripted workers, 1M PPO steps, 40 episodes × 3 seeds on the
+evaluation worlds:
+
+| manager | achievements / life | mean | Δ vs scripted [95% CI] | died | info gain |
+|---|---|---|---|---|---|
+| scripted tech tree | 16 [15, 16] | 15.0 | | 36/120 | 0.15 |
+| learned, rules | 15 [14, 16] | 14.6 | −0.5 [−1.0, 0.1] | 67/120 | 0.24 |
+| learned, flat | 15 [14, 15] | 13.7 | −1.3 [−1.9, −0.7] | 110/120 | 0.34 |
+| DQN extrinsic, final (1M steps) | 7 [6, 8] | 6.7 | | | 0.18 |
+
+**Learned.**
+- Given the options, achievement reward alone gets a manager to within 0.5-1.3
+  achievements of the hand-ordered tech tree in the DQN's budget. Both arms
+  open with sapling → plant, the cheapest pair, and match scripted by step
+  200 (11.5 vs 11.4). That opening is less human, not more (TV to adults
+  0.92-0.95 vs 0.83).
+- Flat drops `defeat_zombie` within 100k steps in every seed (early hunts
+  with no preemption kill), and never comes back for it as the last unlock:
+  missing in 102/120 episodes.
+- With no death penalty, flat dies soon after its last reachable unlock
+  (66 of 110 deaths with 15 unlocked, 59 from vitals at 0). The return is
+  right that nothing is lost; a human-like agent needs a reason to stay
+  alive that a per-episode count does not give.
+- Varying the option order raises information gain from 0.15 to 0.24-0.34
+  (humans 0.41).
+
+**Next.** The human unlock prior (#7) as the initial policy or a KL term
+on the flat arm, now that its curve is the baseline (10 by 200k, 13.5 by
+1M). Learned workers under a learned manager after
+[#12](https://github.com/spinworks-tech/crafter-oak/issues/12).
 
 ## 2026-12-10 — Manager prior from the human unlock order, Q2 method 2 ([#7](https://github.com/spinworks-tech/crafter-oak/issues/7))
 

@@ -11,6 +11,10 @@
 order with goals sampled from ``prior.UnlockPrior`` fitted on that group's
 lives (``uniform``: every open goal equally likely).
 
+``--manager DIR --arm flat|rules`` (#8) plays the learned manager
+``DIR/<arm>_s<seed>.pt`` (``crafteroak/learned_manager.py``), sampling its
+choices; the net trained with seed ``s`` plays on env seed ``s``.
+
 ``--learned DIR`` replaces every worker that has a net ``DIR/<name>_s<seed>.pt``
 with a ``learned.LearnedWorker`` (scripted start/status/mask, the net's
 actions). The net trained with seed ``s`` plays on env seed ``s``.
@@ -74,14 +78,19 @@ def _learned(manager: Manager, nets: Path, seed: int, ep: int) -> None:
 
 
 def play(args) -> list[dict]:
-    seed, start, episodes, record, learned, name, prior, data = args
+    seed, start, episodes, record, learned, name, prior, data, mgr = args
     if prior == 'uniform':
         prior = UnlockPrior.uniform()
     elif prior is not None:
         prior = UnlockPrior.from_data(data, prior)
-    if learned is not None:
+    if learned is not None or mgr is not None:
         import torch
         torch.set_num_threads(1)
+    if mgr is not None:
+        from crafteroak.learned_manager import LearnedManager, ManagerNet
+        mdir, arm = mgr
+        net = ManagerNet()
+        net.load_state_dict(torch.load(mdir / f'{arm}_s{seed}.pt'))
     env = crafter.Env(seed=seed)
     env._episode = start   # reset() makes world hash((seed, episode + 1)): chunks see the same worlds
     if record is not None:
@@ -90,14 +99,17 @@ def play(args) -> list[dict]:
     out = []
     for ep in range(start, start + episodes):
         g.reset()
-        manager = Manager(seed=seed * 1000 + ep, prior=prior)
+        if mgr is not None:
+            manager = LearnedManager(net, arm, seed=seed * 1000 + ep)
+        else:
+            manager = Manager(seed=seed * 1000 + ep, prior=prior)
         if learned is not None:
             _learned(manager, learned, seed, ep)
         log = manager.play(g, max_steps=max(BUDGETS))
         exits = collections.Counter(f'{n}:{r}' for n, r, _ in log.options)
         out.append(dict(seed=seed, episode=ep, length=log.length, died=log.died, cause=log.cause,
                         unlocks=log.unlocks, actions={ACTIONS[a]: c for a, c in log.actions.items()},
-                        exits=dict(exits)))
+                        exits=dict(exits), picks=dict(getattr(manager, 'picks', {}))))
     if record is not None:
         env.close()
     return out
@@ -153,16 +165,19 @@ def main() -> None:
     ap.add_argument('--name', default='oak_scripted', help='agent folder name under --record')
     ap.add_argument('--prior', choices=('adult', 'child', 'uniform'),
                     help='sample tech-tree goals from this unlock-order prior instead of ORDER')
+    ap.add_argument('--manager', type=Path, help='folder of learned manager nets <arm>_s<seed>.pt')
+    ap.add_argument('--arm', choices=('flat', 'rules'), default='flat')
     ap.add_argument('--no-reference', action='store_true', help='skip the dataset reference rows')
     ap.add_argument('--chunks', type=int, default=1, help='processes per seed')
     a = ap.parse_args()
 
     size = -(-a.episodes // a.chunks)
-    jobs = [(s, c, min(size, a.episodes - c), a.record, a.learned, a.name, a.prior, a.data)
+    jobs = [(s, c, min(size, a.episodes - c), a.record, a.learned, a.name, a.prior, a.data,
+             None if a.manager is None else (a.manager, a.arm))
             for s in a.seeds for c in range(0, a.episodes, size)]
     with Pool(len(jobs)) as pool:
         eps = [e for r in pool.map(play, jobs) for e in r]
-    label = 'scripted OaK' if a.learned is None and a.prior is None else a.name
+    label = 'scripted OaK' if a.learned is None and a.prior is None and a.manager is None else a.name
 
     refs = a.data.exists() and not a.no_reference
     ref = reference_rows(a.data) if refs else []
@@ -204,6 +219,13 @@ def main() -> None:
     for e in eps:
         ex.update(e['exits'])
     print('option exits: ' + ', '.join(f'{k} {v}' for k, v in ex.most_common(25)))
+    picks = collections.Counter()
+    for e in eps:
+        picks.update(e.get('picks', {}))
+    if picks:
+        tot = sum(picks.values())
+        print(f'\nlearned choices ({tot}, {tot / n:.1f} per episode): '
+              + ', '.join(f'{k} {100 * v / tot:.1f}%' for k, v in picks.most_common()))
 
 
 if __name__ == '__main__':
