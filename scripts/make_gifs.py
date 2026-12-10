@@ -4,7 +4,7 @@ Two sources: recorded episodes (runs/rec, the human dataset), upscaled from
 64x64, and live worker runs on the evaluation worlds, rendered at full size.
 Every clip is one example; captions carry the aggregate numbers.
 
-    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior]
+    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior manager]
 """
 from __future__ import annotations
 
@@ -199,6 +199,49 @@ def prior_tunnel(seed: int = 1, ep: int = 29, tail: int = 160) -> None:
     save(frames, 'prior_tunnel_death.gif', ms=80, hold=30)
 
 
+def _rec_len(arm: str, seed: int, length: int) -> Path:
+    """The recorded episode of ``arm`` with this length. Evaluations run with
+    ``--chunks 2`` write two episodes at a time, so file order is not episode
+    order; the results json gives the length."""
+    paths = list(Path(f'runs/rec/{arm}/seed{seed}').glob(f'*-len{length}.npz'))
+    assert len(paths) == 1, (arm, seed, length, paths)
+    return paths[0]
+
+
+def manager_climb(seed: int = 1, length: int = 456) -> None:
+    """#8: the flat learned manager (1M PPO steps, achievement reward only) up to
+    its last unlock, and the steps after it, when no reward is left."""
+    img, _, ach = episode(_rec_len('oakflat', seed, length))
+    notes = first_notes(ach)
+    last = max(int(np.argmax(ach[:, i] > 0)) for i in range(ach.shape[1]) if ach[-1, i] > 0)
+    frames = [panel(img[t], f'learned manager  step {t}  {_count(ach[t])}/22', notes[t])
+              for t in range(0, last + 1, 3)]
+    save(frames, 'learned_manager_climb.gif', ms=80, hold=20)
+    frames = []
+    for t in range(last, len(img), 2):
+        title, note = f'learned manager  step {t}  {_count(ach[t])}/22', f'{t - last} steps since the last unlock'
+        if t >= len(img) - 2:
+            title, note = f'exhausted, step {len(img) - 1}', 'no sleep since its last unlock'
+        frames.append(panel(img[t], title, note))
+    save(frames, 'learned_manager_after_done.gif', ms=80, hold=30)
+
+
+def clone_opening(seed: int = 1, ep: int = 11, flat_length: int = 526) -> None:
+    """#15: same world, the manager cloned on adult choices (no RL) vs the
+    flat manager learned from scratch."""
+    a = episode(_rec('oakmgrbconly', seed, ep))
+    b = episode(_rec_len('oakflat', seed, flat_length))
+    na, nb = first_notes(a[2], short=True), first_notes(b[2], short=True)
+
+    def third(ach):
+        return sorted(int(np.argmax(ach[:, i] > 0)) for i in range(ach.shape[1]) if ach[-1, i] > 0)[2]
+    T = min(max(third(a[2]), third(b[2])) + 15, len(a[0]), len(b[0]))
+    frames = [side(panel(a[0][t], f'cloned on adults  step {t}', na[t]),
+                   panel(b[0][t], f'learned, scratch  step {t}', nb[t]))
+              for t in range(T)]
+    save(frames, 'clone_opening.gif', ms=150, hold=20)
+
+
 # -- live worker runs ----------------------------------------------------------
 
 def _render(env) -> np.ndarray:
@@ -255,7 +298,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(1)
     rl, rlm = Path('runs/imitation/rl'), Path('runs/imitation/rl_mem')
-    which = set(sys.argv[1:]) or {'full', 'opening', 'recipes', 'cow', 'memory', 'prior'}
+    which = set(sys.argv[1:]) or {'full', 'opening', 'recipes', 'cow', 'memory', 'prior', 'manager'}
     if 'full' in which:
         scripted_full()
     if 'opening' in which:
@@ -263,6 +306,9 @@ def main() -> None:
     if 'prior' in which:
         prior_opening()
         prior_tunnel()
+    if 'manager' in which:
+        manager_climb()
+        clone_opening()
     if 'recipes' in which:
         failed_recipes()
     if 'cow' in which:
