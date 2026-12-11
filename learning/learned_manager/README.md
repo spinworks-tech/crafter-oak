@@ -394,6 +394,7 @@ was fixed for that, so it is an observation only.
 - **The starting prior's group doesn't matter for RL.** Starting from either
   clone, PPO gets to 15 per life on the same schedule.
 
-Next for Q4: per-group workers (cloned on adult-only vs child-only segments)
-under one manager, which is where this result says the difference should
-show. Then experiment 2, the manager's objective.
+Per-group workers, the second half of experiment 1, are in
+[learning/bc_workers](../bc_workers/README.md#per-group-workers-9-q4-experiment-1-2026-12-11):
+they carry the children's idling over (42.6% vs 37.2% of steps; humans
+43.8% vs 38.4%), but not their lower depth.

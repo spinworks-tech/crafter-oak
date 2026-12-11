@@ -133,10 +133,15 @@ def train_bc(net: Policy, wd: dict[str, np.ndarray], epochs: int = 30, lr: float
 class LearnedWorker:
     """A scripted worker's option (start, status, mask) with a net choosing actions."""
 
-    def __init__(self, base: Worker, net: Policy, seed: int = 0, greedy: bool = False):
+    def __init__(self, base: Worker, net: Policy, seed: int = 0, greedy: bool = False,
+                 idle: bool = False):
+        """``idle`` (#9) opens ``noop`` at inference, for nets cloned with the
+        humans' idles kept; by default it stays masked, as in every worker."""
         self.base, self.net, self.greedy = base, net, greedy
-        self.name, self.mask = base.name, base.mask
-        self._mask = torch.from_numpy(base.mask)
+        self.name, self.mask = base.name, base.mask.copy()
+        if idle:
+            self.mask[ACTIONS.index('noop')] = True
+        self._mask = torch.from_numpy(self.mask)
         self.gen = torch.Generator().manual_seed(seed)
         self.counts: collections.Counter = collections.Counter()
 
@@ -292,7 +297,7 @@ def ppo(net: Policy, make_env: Callable[[int], WorkerEnv], total_steps: int, see
 
 
 def evaluate(net: Policy | None, name: str, pool: list[bytes], seed: int = 0,
-             greedy: bool = False) -> dict:
+             greedy: bool = False, idle: bool = False) -> dict:
     """Run worker ``name`` once per pool world (no reseed: every arm sees the
     same worlds and creature RNG). ``net=None`` runs the scripted worker."""
     from .workers import run
@@ -303,7 +308,7 @@ def evaluate(net: Policy | None, name: str, pool: list[bytes], seed: int = 0,
         we.g.attach(env)
         fixture(we.g, name)
         base = make_workers(seed * 1000 + i)[name]
-        w = base if net is None else LearnedWorker(base, net, seed=seed * 1000 + i, greedy=greedy)
+        w = base if net is None else LearnedWorker(base, net, seed=seed * 1000 + i, greedy=greedy, idle=idle)
         status, steps = run(we.g, w, hook=we.hook)
         out.append(dict(status=status, steps=steps))
         if net is not None:

@@ -260,6 +260,27 @@ def clone_groups(seed: int = 2, ep: int = 1) -> None:
     save(frames, 'clone_child_vs_adult.gif', ms=70, hold=30)
 
 
+def both_groups(seed: int = 2, ep: int = 30) -> None:
+    """#9: same world, manager and workers both cloned on children vs on adults
+    (no RL, idles kept). The caption counts the share of steps spent idle."""
+    from crafteroak.data import load_episode
+    runs = [('cloned on children', 'oakbothchild'), ('cloned on adults', 'oakbothadult')]
+    eps = [(label, episode(_rec(arm, seed, ep)), load_episode(_rec(arm, seed, ep)).action_names)
+           for label, arm in runs]
+    T = max(len(e[0]) for _, e, _ in eps)
+    frames = []
+    for t in [*range(0, T - 1, 2), T - 1]:
+        pa = []
+        for label, (img, _, ach), names in eps:
+            k = min(t, len(img) - 1)
+            idle = sum(n == 'noop' for n in names[:k + 1]) / (k + 1)
+            note = (f'died; idle {100 * idle:.0f}% of its life' if k == len(img) - 1
+                    else f'idle {100 * idle:.0f}% of steps so far')
+            pa.append(panel(img[k], f'{label}  step {k}  {_count(ach[k])}/22', note))
+        frames.append(side(*pa))
+    save(frames, 'both_child_vs_adult_idle.gif', ms=70, hold=30)
+
+
 # -- live worker runs ----------------------------------------------------------
 
 def _render(env) -> np.ndarray:
@@ -329,6 +350,7 @@ def main() -> None:
         clone_opening()
     if 'groups' in which:
         clone_groups()
+        both_groups()
     if 'recipes' in which:
         failed_recipes()
     if 'cow' in which:

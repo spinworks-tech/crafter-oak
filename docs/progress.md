@@ -11,10 +11,48 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
 | Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7) and as the learned manager's start (#15); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as a fixed goal order costs 1.1-1.3 per life; a manager cloned on human choices gets a learned manager to 10 achievements 40% sooner, same final score, and keeping it close (KL) costs 1.6 |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
-| Q4 adult vs child | experiment 1 with the manager prior (#9) | a manager cloned on children plays like the adult clone; children choose like adults given the state and differ in execution, so the difference belongs in the workers |
+| Q4 adult vs child | experiment 1 done (#9): manager and workers cloned per group | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives |
 
 Done: #1-#8, #10, #11, #15. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
 (learned workers under the manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4).
+
+## 2026-12-11 — Per-group workers, Q4 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9), experiment 1 continued)
+
+**Built.**
+- `run.py bc --group adult|child`: worker cloning on one group, with adults
+  subsampled to the children's segment count per worker and seed.
+- `LearnedWorker(idle=True)` and `eval_manager.py --idle`: workers cloned with
+  the humans' idles may press `noop`.
+- [`learning/bc_workers/groups.py`](../learning/bc_workers/groups.py) (fixture
+  step ratios with CIs, next to the humans' ratios). `learned_manager/groups.py
+  --pair` compares any two recorded agents against the human gap.
+
+**Numbers.** 9 workers (the ones children reach), BC only, 3 seeds. The human
+steps per option, children ÷ adults, are mostly idle (wood 1.25 in total,
+1.10 active).
+
+| | humans: children − adults | keep: child − adult workers | drop | manager + workers cloned (exploratory) |
+|---|---|---|---|---|
+| wood worker steps, child ÷ adult | 1.25 (active 1.10) | **1.54 [1.18, 1.96]** | 1.00 [0.82, 1.31] | |
+| achievements per life | −1.6 [−2.6, −0.6] | −0.3 [−0.8, 0.1] | −0.1 [−0.7, 0.5] | −0.2 [−0.5, 0.2] |
+| idle share (pts) | +5.3 [−1.4, 11.7] | +3.1 [1.1, 5.1] | 0 | **+5.4 [3.1, 7.6]** |
+| life length | −23 [−41, −7] | −8 [−36, 23] | −2 [−38, 32] | +6 [−17, 28] |
+
+The agent with both levels cloned idles 37.2% (adult data) and 42.6%
+(child data); humans idle 38.4% and 43.8%.
+
+**Learned.**
+- Idling is the child signature that cloning carries over, at the human level.
+- It does not make the agent shallower. Rises per 100 steps and life length
+  are unchanged, and lives end on what kills them. Neither cloned level
+  reproduces the children's lower depth or shorter lives from matched data.
+- BC-only workers cap the agent at 3-5 achievements, with 0% on the depth
+  markers, so depth can't show. #12 (workers that hold up under the
+  manager) is the prerequisite for a sharper test.
+- Experiment 1 of #9 is done; experiments 2 (manager objective) and 3 (goal
+  utterances) are open.
+
+Full tables: [learning/bc_workers](../learning/bc_workers/README.md#per-group-workers-9-q4-experiment-1-2026-12-11).
 
 ## 2026-12-11 — Adult-like vs child-like managers, Q4 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9), experiment 1)
 

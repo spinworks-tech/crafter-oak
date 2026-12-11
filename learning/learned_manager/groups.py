@@ -1,6 +1,9 @@
 """Q4 experiment 1A (#9): manager cloned on children vs cloned on adults, no RL.
 
     .venv/bin/python learning/learned_manager/groups.py
+    .venv/bin/python learning/learned_manager/groups.py --pair \
+        'adult workers=oakwadultkeep:learning/bc_workers/results/mgr_adult_keep.json' \
+        'child workers=oakwchildkeep:learning/bc_workers/results/mgr_child_keep.json'
 
 Every measure is computed per life from the shared log format
 (``load_episode``), the same way for the dataset's humans and for our
@@ -31,8 +34,10 @@ Then two checks on where the group difference lives:
 """
 from __future__ import annotations
 
+import argparse
 import collections
 import json
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -53,8 +58,8 @@ from crafteroak.profiles import profile  # noqa: E402
 
 DATA = ROOT / 'data' / 'humans_in_crafter_data'
 REC = ROOT / 'runs' / 'rec'
-AGENTS = {'adult clone': ('oakmgrbconly', 'results_bconly.json'),
-          'child clone': ('oakmgrbconlychild', 'results_bconlychild.json')}
+AGENTS = (('adult clone', 'oakmgrbconly', 'learning/learned_manager/results_bconly.json'),
+          ('child clone', 'oakmgrbconlychild', 'learning/learned_manager/results_bconlychild.json'))
 DEPTH = ('make_wood_pickaxe', 'collect_stone', 'place_furnace', 'make_stone_pickaxe')
 EARLY = 200
 B = 2_000
@@ -89,12 +94,16 @@ def load_humans(group: str, ex) -> tuple[list[str], list[dict]]:
 
 
 def load_agent(name: str, results: str, ex) -> list[dict]:
-    eps = sorted(json.loads((HERE / results).read_text())['episodes'], key=lambda e: (e['seed'], e['episode']))
-    paths = [p for s in range(3) for p in sorted((REC / name / f'seed{s}').glob('*.npz'))]
-    assert len(paths) == len(eps), (name, len(paths), len(eps))
+    """Recordings of ``name`` with their results-json episodes, in (seed, episode)
+    order. With one process per seed the files sort in episode order, which is
+    checked against the lengths; otherwise (``--chunks``) the run cannot be
+    paired by world, and this refuses."""
+    eps = sorted(json.loads((ROOT / results).read_text())['episodes'], key=lambda e: (e['seed'], e['episode']))
+    paths = [p for s in sorted({e['seed'] for e in eps}) for p in sorted((REC / name / f'seed{s}').glob('*.npz'))]
+    lengths = [int(re.search(r'-len(\d+)', p.name).group(1)) for p in paths]
+    assert lengths == [e['length'] for e in eps], f'{name}: files are not in episode order (run with --chunks 1)'
     res = list(ex.map(measures, paths, chunksize=4))
-    for e, r in zip(eps, res):   # recordings are in episode order within each seed
-        assert e['length'] == r['m']['length'], (name, e['seed'], e['episode'])
+    for e, r in zip(eps, res):
         r['seed'] = e['seed']
     return res
 
@@ -126,15 +135,22 @@ def agent_gap(key, ra, rc, rng) -> np.ndarray:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--pair', nargs=2, metavar='LABEL=REC:RESULTS',
+                    help='the adult-side and child-side agents (default: the two manager clones); '
+                         'REC is the folder under runs/rec, RESULTS the results json relative to the repo')
+    ap.add_argument('--checks', action='store_true', help='also run cross-scoring and execution (default pair only)')
+    a = ap.parse_args()
+    agents = AGENTS if a.pair is None else [(lab, *rest.split(':')) for lab, rest in (x.split('=', 1) for x in a.pair)]
+    (la, _, _), (lc, _, _) = agents
     rng = np.random.default_rng(0)
     with ProcessPoolExecutor(12) as ex:
         pa, ha = load_humans('adult', ex)
         pc, hc = load_humans('child', ex)
-        ag = {k: load_agent(n, r, ex) for k, (n, r) in AGENTS.items()}
-    ra, rc = ag['adult clone'], ag['child clone']
+        ra, rc = (load_agent(n, r, ex) for _, n, r in agents)
     keys = list(ha[0]['m'])
-    print('| measure (mean per life) | adults | children | children − adults [95% CI] | '
-          'adult clone | child clone | child − adult clone [95% CI] | child-like? |')
+    print(f'| measure (mean per life) | adults | children | children − adults [95% CI] | '
+          f'{la} | {lc} | child − adult side [95% CI] | child-like? |')
     print('|---|---|---|---|---|---|---|---|')
     for k in keys:
         pct = k not in ('achievements', 'length', 'rises_per_100')
@@ -157,13 +173,14 @@ def main() -> None:
               f'{ci(scale * hg)} | {f(m(ra))} | {f(m(rc))} | {fs(gd)} {ci(scale * gg)} | {verdict} |')
 
     orders = {'adults': [r['order'] for r in ha], 'children': [r['order'] for r in hc],
-              'adult clone': [r['order'] for r in ra], 'child clone': [r['order'] for r in rc]}
+              la: [r['order'] for r in ra], lc: [r['order'] for r in rc]}
     print('\nOpening distance (TV between first-3-unlock distributions):\n')
     print('| | to adults | to children |\n|---|---|---|')
     for k, o in orders.items():
         print(f"| {k} | {tv(o, orders['adults']):.2f} | {tv(o, orders['children']):.2f} |")
-    cross_scoring()
-    execution(pa, ha, pc, hc, rng)
+    if a.pair is None or a.checks:
+        cross_scoring()
+        execution(pa, ha, pc, hc, rng)
 
 
 def cross_scoring() -> None:

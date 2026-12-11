@@ -29,6 +29,24 @@ def test_mask_holds_even_if_net_prefers_masked():
         we.g.step(a)
 
 
+def test_idle_opens_noop_only():
+    """#9: idle=True lets a net cloned with idles press noop, and nothing else
+    masked; the base worker's mask is left alone."""
+    net = L.Policy()
+    with torch.no_grad():
+        net.actor[-1].bias.zero_()
+        net.actor[-1].bias[A['noop']] = 50
+        net.actor[-1].bias[A['sleep']] = 40
+    we = L.WorkerEnv('collect_wood', POOL)
+    we.reset(0)
+    base = make_workers()['collect_wood']
+    w = L.LearnedWorker(base, net, idle=True)
+    acts = {ACTIONS[w.act(we.g)] for _ in range(20)}
+    assert acts == {'noop'}, acts
+    assert not base.mask[A['noop']]
+    assert not L.LearnedWorker(base, net).mask[A['noop']]
+
+
 def test_env_reward_only_on_success():
     we = L.WorkerEnv('place_table', POOL, reseed=False)
     we.reset(0)

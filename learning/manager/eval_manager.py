@@ -63,7 +63,7 @@ BUDGETS = (5_000, 10_000)
 _RE = re.compile(r'ach(\d+)-len(\d+)')
 
 
-def _learned(manager: Manager, nets: Path, seed: int, ep: int) -> None:
+def _learned(manager: Manager, nets: Path, seed: int, ep: int, idle: bool = False) -> None:
     import torch
     from crafteroak.learned import LearnedWorker, Policy
     from crafteroak.imitation import obs_dim
@@ -74,11 +74,11 @@ def _learned(manager: Manager, nets: Path, seed: int, ep: int) -> None:
         state = torch.load(path)
         net = Policy(memory=state['actor.0.weight'].shape[1] == obs_dim(True))
         net.load_state_dict(state)
-        manager.workers[name] = LearnedWorker(base, net, seed=seed * 1000 + ep)
+        manager.workers[name] = LearnedWorker(base, net, seed=seed * 1000 + ep, idle=idle)
 
 
 def play(args) -> list[dict]:
-    seed, start, episodes, record, learned, name, prior, data, mgr = args
+    seed, start, episodes, record, learned, name, prior, data, mgr, idle = args
     if prior == 'uniform':
         prior = UnlockPrior.uniform()
     elif prior is not None:
@@ -104,7 +104,7 @@ def play(args) -> list[dict]:
         else:
             manager = Manager(seed=seed * 1000 + ep, prior=prior)
         if learned is not None:
-            _learned(manager, learned, seed, ep)
+            _learned(manager, learned, seed, ep, idle)
         log = manager.play(g, max_steps=max(BUDGETS))
         exits = collections.Counter(f'{n}:{r}' for n, r, _ in log.options)
         out.append(dict(seed=seed, episode=ep, length=log.length, died=log.died, cause=log.cause,
@@ -167,13 +167,15 @@ def main() -> None:
                     help='sample tech-tree goals from this unlock-order prior instead of ORDER')
     ap.add_argument('--manager', type=Path, help='folder of learned manager nets <arm>_s<seed>.pt')
     ap.add_argument('--arm', choices=('flat', 'rules'), default='flat')
+    ap.add_argument('--idle', action='store_true',
+                    help='learned workers may press noop (#9: nets cloned with the idles kept)')
     ap.add_argument('--no-reference', action='store_true', help='skip the dataset reference rows')
     ap.add_argument('--chunks', type=int, default=1, help='processes per seed')
     a = ap.parse_args()
 
     size = -(-a.episodes // a.chunks)
     jobs = [(s, c, min(size, a.episodes - c), a.record, a.learned, a.name, a.prior, a.data,
-             None if a.manager is None else (a.manager, a.arm))
+             None if a.manager is None else (a.manager, a.arm), a.idle)
             for s in a.seeds for c in range(0, a.episodes, size)]
     with Pool(len(jobs)) as pool:
         eps = [e for r in pool.map(play, jobs) for e in r]

@@ -125,12 +125,13 @@ Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
   Method 3 is open.
 - **Q3 behaviour:** profiles and eight human-vs-agent divergences for every
   group ([wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Behaviour-Profiles)).
-- **Q4 adult vs child:** a manager cloned on children plays like the one
-  cloned on adults: no shallower, adult opening. Given the same state,
-  children choose the options adults would; they differ in execution
-  (slower collection, shorter lives), which in an options agent belongs to
-  the workers ([learning/learned_manager](learning/learned_manager/README.md#adult-like-vs-child-like-managers-9-q4-experiment-1-2026-12-11)).
-- **Next:** per-group workers for Q4 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9)),
+- **Q4 adult vs child:** given the same state, children choose the options
+  adults would. They differ in execution, mostly by idling more. Cloning the
+  manager and the workers per group carries the idling over (agents idle 37%
+  vs 43% of steps; humans 38% vs 44%), but not the children's lower depth or
+  shorter lives ([manager](learning/learned_manager/README.md#adult-like-vs-child-like-managers-9-q4-experiment-1-2026-12-11),
+  [workers](learning/bc_workers/README.md#per-group-workers-9-q4-experiment-1-2026-12-11)).
+- **Next:** the manager's objective for Q4 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9)),
   learned workers that work from the states the manager calls them in
   ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12)), and Q2 method 3.
 

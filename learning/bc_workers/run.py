@@ -5,6 +5,8 @@
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --mode drop
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc --memory --modes drop   # #11
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --memory --mode drop
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc --group child --modes keep drop \
+        --workers collect_wood ...   # #9: per group, adults matched to the children's segment count
     .venv/bin/python learning/bc_workers/run.py report
 
 Needs ``runs/imitation/segments.npz`` (``imitation.build_dataset``). Nets and
@@ -84,29 +86,48 @@ def cmd_worlds(a) -> None:
 
 # -- BC -----------------------------------------------------------------------
 
+def _gsfx(group: str | None) -> str:
+    """Suffix for per-group nets and results (#9)."""
+    return '' if group is None else f'_{group}'
+
+
 def _sfx(memory: bool) -> str:
     """Suffix for nets and result files of the memory variant (#11)."""
     return '_mem' if memory else ''
 
 
+def _segments(wd: dict) -> np.ndarray:
+    return np.char.add(np.char.add(wd['episode'].astype(str), '|'), wd['segment'].astype(str))
+
+
 def bc_job(args) -> dict:
-    name, mode, seed, memory = args
+    name, mode, seed, memory, group = args
     torch = _torch()
     from crafteroak import imitation as I
     from crafteroak.learned import Policy, evaluate, train_bc
     from crafteroak.workers import make_workers
     data = I.load_dataset(RUNS / 'segments.npz')
-    wd = I.worker_data(data, name, make_workers()[name].mask, mode)
+    mask = make_workers()[name].mask
+    groups = ('adult', 'child') if group is None else (group,)
+    wd = I.worker_data(data, name, mask, mode, groups)
+    if group == 'adult':
+        # #9: as many adult segments as children have for this worker, a fresh draw per seed
+        n_child = len(np.unique(_segments(I.worker_data(data, name, mask, mode, ('child',)))))
+        seg = _segments(wd)
+        keep = np.random.default_rng(seed).choice(np.unique(seg), n_child, replace=False)
+        sel = np.isin(seg, keep)
+        wd = {k: (v[sel] if k != 'train_mask' else v) for k, v in wd.items()}
     labels = dict(collections.Counter(I.ACTIONS[k] for k in wd['action']))
     torch.manual_seed(seed)
     net = Policy(memory=memory)
     fit = train_bc(net, wd, seed=seed) if len(wd['action']) else dict(train=0, val=0)
-    path = RUNS / f'bc{_sfx(memory)}' / mode / f'{name}_s{seed}.pt'
+    path = RUNS / f'bc{_sfx(memory)}{_gsfx(group)}' / mode / f'{name}_s{seed}.pt'
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(net.state_dict(), path)
-    ev = evaluate(net, name, eval_pool(seed), seed)
-    return dict(worker=name, mode=mode, seed=seed, fit=fit, labels=labels,
-                actions=ev['actions'], **summarise(ev))
+    idle = group is not None and mode != 'drop'   # #9: per-group nets with idles kept may idle
+    ev = evaluate(net, name, eval_pool(seed), seed, idle=idle)
+    return dict(worker=name, mode=mode, seed=seed, group=group, idle=idle, fit=fit, labels=labels,
+                segments=len(np.unique(_segments(wd))), actions=ev['actions'], **summarise(ev))
 
 
 def scripted_job(args) -> dict:
@@ -118,14 +139,14 @@ def scripted_job(args) -> dict:
 def cmd_bc(a) -> None:
     HERE.mkdir(exist_ok=True)
     names = a.workers or worker_names()
-    jobs = [(n, m, s, a.memory) for n in names for m in a.modes for s in SEEDS]
+    jobs = [(n, m, s, a.memory, a.group) for n in names for m in a.modes for s in SEEDS]
     # big datasets first so the pool stays busy
     with Pool(a.jobs) as p:
         res = list(p.imap_unordered(bc_job, sorted(jobs, key=lambda j: j[0] != 'collect_wood'), chunksize=1))
-        if not (HERE / 'scripted.json').exists():
+        if not (HERE / 'scripted.json').exists() and a.group is None:
             scripted = p.map(scripted_job, [(n, s) for n in names for s in SEEDS], chunksize=1)
             (HERE / 'scripted.json').write_text(json.dumps(scripted, indent=1))
-    (HERE / f'bc{_sfx(a.memory)}.json').write_text(json.dumps(res, indent=1))
+    (HERE / f'bc{_sfx(a.memory)}{_gsfx(a.group)}.json').write_text(json.dumps(res, indent=1))
 
 
 # -- RL -----------------------------------------------------------------------
@@ -364,6 +385,8 @@ def main() -> None:
     ap.add_argument('--steps', type=int, default=300_000)
     ap.add_argument('--memory', action='store_true', help='remembered-map input (#11)')
     ap.add_argument('--modes', nargs='+', default=list(MODES), choices=MODES, help='noop treatments for bc')
+    ap.add_argument('--group', choices=('adult', 'child'),
+                    help='bc on one group only (#9); adult data is subsampled to the children\'s segment count')
     a = ap.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', '')
     {'worlds': cmd_worlds, 'bc': cmd_bc, 'rl': cmd_rl, 'report': cmd_report}[a.stage](a)

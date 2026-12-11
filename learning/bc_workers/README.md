@@ -196,3 +196,107 @@ So this says the encoding fails, not that memory is useless: a flat
 one-hot map into an MLP is the wrong inductive bias. A convolutional
 encoder over the map, or a coarser summary (direction and distance to the
 nearest remembered material of each kind), is the next thing to try.
+
+# Per-group workers (#9, Q4 experiment 1, 2026-12-11)
+
+The manager half of #9 found that children choose options like adults and
+differ in execution ([learned_manager](../learned_manager/README.md#adult-like-vs-child-like-managers-9-q4-experiment-1-2026-12-11)).
+Here the workers are cloned per group. Rules were [fixed on the issue](https://github.com/spinworks-tech/crafter-oak/issues/9)
+before the runs.
+
+**What execution difference there is to copy.** Mean human steps per
+achievement rise, children ÷ adults: wood 1.25 in total but 1.10 counting
+active (non-`noop`) steps only, stone 1.49 / 1.26, table 1.26 / 1.07. Most
+of the children's slowness is idling.
+
+**Setup.**
+- Behaviour cloning only, with no RL (#15: RL erases the human signature). 3 seeds.
+- Cloned: the 9 workers with ≥ 96 child segments (wood, drink, stone, sapling,
+  table, zombie, wood sword, wood pickaxe, cow). The other 7 stay scripted in
+  every arm.
+- Adults are subsampled per worker and seed to the children's segment count.
+- Two noop treatments: **keep**, trained on every `noop` and allowed to press
+  it (`LearnedWorker(idle=True)`), and **drop**, trained without `noop` and
+  masked as in #6.
+
+```
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc --group child --modes keep drop \
+    --workers collect_wood collect_sapling collect_drink collect_stone place_table \
+              make_wood_pickaxe make_wood_sword eat_cow defeat_zombie     # and --group adult
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/groups.py      # level 1 -> groups.md
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/manager/eval_manager.py --learned runs/imitation/bc_child/keep \
+    --idle --name oakwchildkeep --record runs/rec --no-reference --out learning/bc_workers/results/mgr_child_keep.json
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/learned_manager/groups.py --pair \
+    'adult workers=oakwadultkeep:learning/bc_workers/results/mgr_adult_keep.json' \
+    'child workers=oakwchildkeep:learning/bc_workers/results/mgr_child_keep.json'   # -> groups_agent.md
+```
+
+## Level 1: each worker on its fixtures
+
+120 fixture worlds per worker and group. Median steps per success, child ÷
+adult, with a bootstrap CI ([groups.md](groups.md)). Human ratios are
+of mean steps, in total / active only:
+
+| worker | keep: child ÷ adult [95% CI] | drop: child ÷ adult [95% CI] | humans: total / active |
+|---|---|---|---|
+| collect_wood | **1.54 [1.18, 1.96]** | 1.00 [0.82, 1.31] | 1.25 / 1.10 |
+| collect_drink | 0.92 [0.66, 1.54] | 1.13 [0.76, 1.70] | 0.99 / 1.01 |
+| collect_stone | 1.05 [0.78, 1.50] | 1.09 [0.81, 1.60] | 1.49 / 1.26 |
+| collect_sapling | 1.14 [0.85, 1.47] | 1.17 [0.87, 1.67] | 1.27 / 1.21 |
+| place_table | 1.11 [0.70, 1.75] | 1.00 [0.75, 1.67] | 1.26 / 1.07 |
+| eat_cow | 1.43 [0.87, 2.17] | 0.56 [0.36, 0.98] | 1.21 / 1.12 |
+| others (zombie, sword, pickaxe) | 0.90-1.08, CIs across 1 | 0.69-1.86, CIs across 1 | |
+
+The humans differ significantly on wood and stone (`groups.md` in
+learned_manager). With the idles kept, the child wood worker is child-like
+(1.54×); stone is not (1.05×). Dropping the idles removes the slowdown
+everywhere. Success rates do not differ in either treatment, except place_table
+under keep (adult 105, child 116 of 120, Fisher p 0.015) and wood pickaxe
+under drop (60 vs 77, p 0.037).
+
+## Level 2: the scripted manager over each worker set
+
+40 lives × env seeds 0-2, paired by world (`groups_agent.md`). The exploratory
+last block puts the child or adult manager clone (#9 first half) over the keep
+workers, so both levels are cloned (`groups_both.md`; not in the rules).
+
+| measure, mean per life | humans: children − adults | keep: child − adult workers | drop | both levels cloned (exploratory) |
+|---|---|---|---|---|
+| achievements | **−1.6 [−2.6, −0.6]** (5.7 → 4.1) | −0.3 [−0.8, 0.1] (4.4 → 4.1) | −0.1 [−0.7, 0.5] (5.5 → 5.4) | −0.2 [−0.5, 0.2] (3.3 → 3.1) |
+| life length | **−23 [−41, −7]** | −8 [−36, 23] | −2 [−38, 32] | +6 [−17, 28] |
+| idle share | +5.3 pts [−1.4, 11.7] (38.4 → 43.8%) | **+3.1 [1.1, 5.1]** (34.4 → 37.5%) | 0 | **+5.4 [3.1, 7.6]** (37.2 → 42.6%) |
+| repeat share | −4.3 [−9.1, 0.0] | **−5.6 [−12.3, −2.0]** | −2.9 [−6.3, 1.5] | +0.5 [−3.4, 5.9] |
+| map seen, first 200 steps | **−1.1 [−1.8, −0.5]** | −0.1 [−0.4, 0.3] | 0.0 [−0.5, 0.5] | −0.4 [−0.9, 0.2] |
+| reach make_stone_pickaxe | **−8.4 [−16.3, −2.0]** | 0 (0% both) | 0.0 | 0 (0% both) |
+
+Verdict against the rules: **keep is not child-like** on any measure where
+children differ (achievements, life length, map seen, depth). The predicted
+gaps in achievements and life length did not appear. Its significant gaps
+(more idle, fewer repeats) have the children's sign, but the human gaps on
+those two have CIs that touch 0, so the rule cannot count them. **Drop
+shows no gap**, as predicted.
+
+![same world, both levels cloned on children vs adults](../../docs/media/both_child_vs_adult_idle.gif)
+
+## What was learned
+
+- **Idling is the child signature that cloning carries over.** With both
+  levels cloned and the idles kept, the agents idle 37.2% (adult data) and
+  42.6% (child data) of their steps. Humans idle 38.4% and 43.8%. The wood
+  worker cloned on children is 1.54× slower, all of it from idling.
+- **Idling more does not make the agent shallower.** Under keep, the
+  child-worker agent idles 3 points more, but its achievement rises per 100
+  steps are no lower (+0.4 [−0.3, 1.2]), and its lives are as long as the adult
+  arm's. They end on the same things (arrows, zombies, hunger), not on a clock.
+  Children live 23 steps shorter than adults, and no cloned level reproduces
+  that.
+- **Cloned workers set a low ceiling.** BC-only workers fail recipes and
+  rarely reach stone (8% of lives under keep), so depth markers sit at 0% in
+  both arms and cannot show the children's gap. This is the #11 finding
+  (learned workers fall apart under the manager) again, and #12 is its fix.
+- **Q4 experiment 1, overall:** neither the manager nor the workers cloned on
+  children reproduce the children's lower depth or shorter lives from
+  matched data. What carries over is the time spent idle. Our hypothesis for
+  the rest, not tested: cloning averages over participants, and the child
+  gap lives in which children play deep at all (participant-level skill and
+  survival), not in the average step.
