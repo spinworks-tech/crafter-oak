@@ -398,3 +398,136 @@ Per-group workers, the second half of experiment 1, are in
 [learning/bc_workers](../bc_workers/README.md#per-group-workers-9-q4-experiment-1-2026-12-11):
 they carry the children's idling over (42.6% vs 37.2% of steps; humans
 43.8% vs 38.4%), but not their lower depth.
+
+# The manager's objective (#9, Q4 experiment 2, 2026-12-11)
+
+Does rewarding the manager with one of the paper's exploration scores,
+instead of achievements, make it play like a person? The rules were posted on
+[#9](https://github.com/spinworks-tech/crafter-oak/issues/9) before the runs.
+
+**Setup.** The flat arm of #8 (scripted workers, PPO, 1M steps × seeds 0-2,
+same hyperparameters); only the reward changes. The reward for a choice is C ×
+the rise in the life's score on the paper's transition table, so a life's
+return is its score:
+
+- **entropy**: of the life's state marginal (C = 2.4);
+- **information gain**: Σ log(1 + N(s, a)), the count bonus whose average
+  per transition is the paper's information gain (C = 0.52). A
+  per-transition reward can't divide by the life's length;
+- **empowerment**: Σ over states of 1-step capacity (C = 0.86);
+- **achievements**: the #8 flat arm, reused.
+
+The state, action set and table are those of `crafteroak.metrics`, built live
+by [`crafteroak/intrinsic.py`](../../crafteroak/intrinsic.py). A test checks
+that they equal the table built from the recorded log, and that each return
+equals its metric. C puts an untrained manager's median life return at 3, its
+median achievement count. A run took 31 min (entropy), 35 (information gain)
+or 50 (empowerment, which solves the life's table exactly at every choice),
+against 23 for #8.
+
+```
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/learned_manager/train.py --arm flat --seed 0 \
+    --objective entropy --scale 2.4 --out runs/manager_entropy
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/manager/eval_manager.py --manager runs/manager_entropy \
+    --arm flat --name oakentropy --record runs/rec --no-reference --out learning/learned_manager/results_obj_entropy.json
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/learned_manager/objectives.py > learning/learned_manager/objectives.md
+```
+
+(`info_gain` with `--scale 0.52` and `--name oakinfogain`; `empowerment` with
+`--scale 0.86` and `--name oakempowerment`.) Full output:
+[objectives.md](objectives.md).
+
+## Verdicts
+
+**1. Manipulation check: passed by all three.** Each arm raises its own score
+per life well above the achievement arm's: entropy +1.07 nats [0.91, 1.23],
+count bonus +50 [39, 62], empowerment +39 bits [28, 50].
+
+**2. Unlock order: no arm is human-like; all are closer than achievements.**
+The yardsticks: TV 0.32 between halves of the adults, 0.34 from children to
+adults.
+
+| reward | opening TV to adults [95% CI] | to children | minus achievement arm | most common opening |
+|---|---|---|---|---|
+| achievements (#8) | 0.95 [0.93, 0.98] | 0.94 | | sapling → plant → wood (60%) |
+| **entropy** | **0.56** [0.55, 0.61] | 0.65 | −0.38 [−0.42, −0.34] | **wood → table → sword (49%)**, wood → table → pickaxe (34%) |
+| information gain | 0.78 [0.73, 0.83] | 0.82 | −0.17 [−0.23, −0.12] | drink → wood → wake up (12%) |
+| empowerment | 0.60 [0.54, 0.68] | 0.62 | −0.35 [−0.42, −0.27] | wood → drink → table (17%) |
+| adults | 0.32 (split half) | 0.34 | | wood → table → sword (21%), wood → table → pickaxe (13%) |
+
+Rewarded by entropy, with no human data, the manager's two most common
+openings are the adults' two most common, in the same order. It plays them
+in 83% of lives, where adults play them in 34%, and that concentration is
+what keeps its TV at 0.56.
+
+**3. Curve shapes: reproduced by every arm, so they are not diagnostic.**
+Share of a 12-life gain reached by life 6:
+
+| | participants | entropy | empowerment | entropy > empowerment |
+|---|---|---|---|---|
+| adults | 22 | 0.72 | 0.46 | 22/22 |
+| children | 10 | 0.73 | 0.47 | 10/10 |
+| achievements (#8), control | 9 | 0.68 | 0.47 | 9/9 |
+| entropy | 9 | 0.77 | 0.50 | 9/9 |
+| information gain | 9 | 0.70 | 0.52 | 8/9 |
+| empowerment | 9 | 0.71 | 0.53 | 9/9 |
+
+The control passes too, with a fixed policy that learns nothing between
+lives. So "entropy plateaus while empowerment grows steadily" follows from
+the two scores: entropy is a log of a distribution that settles, and
+empowerment is a sum over states that keeps adding new ones. It says nothing
+about how humans explore.
+
+## Descriptive
+
+| reward | achievements / life | median length | entropy | info gain | empowerment | repeat share | stone pickaxe reached |
+|---|---|---|---|---|---|---|---|
+| achievements (#8) | 15 [14, 15] | 387 | 5.34 | 0.34 | 699 | 64% | 89% |
+| entropy | 7 [6, 8] | 352 | **6.68** | **0.49** | 1273 | 90% | 14% |
+| information gain | 7 [6, 8] | 794 | 5.89 | 0.20 | 1145 | 87% | 0% |
+| empowerment | 9 [7, 11] | 702 | 6.39 | 0.32 | **1741** | 82% | 46% |
+| adults | 5 [4, 7] | 224 (mean) | 4.96 | 0.41 | 269 | 66% | 10% |
+
+The exploration scores follow the Q1 table: per seed, 25 lives as one
+participant, median over seeds. Lengths and repeat shares are per life; the
+adult length is the mean.
+
+![training curves](curves_objectives.png)
+
+- **No objective reaches a smoothed 10 achievements in training.** All three
+  settle at 7-9, between adults (5.7) and the #8 arm (14).
+- **Each objective finds its own loop.**
+  - Entropy: 43 wood and 16 tables per life. Every new wood count is a new
+    state, because the state holds the inventory.
+  - Information gain: 69 drinks and 11 wake-ups per life, the longest lives
+    (median 794 steps). The count bonus keeps paying for repeats, at a
+    falling rate.
+  - Empowerment: drink, wood and sleep, with the most stone pickaxes (46%).
+- **Maximising the count bonus lowers the paper's information gain** (0.20 vs
+  0.34 for achievements). The paper's score is the bonus averaged over
+  transitions. An agent that lives long, repeating itself, makes the sum
+  large and the average small.
+- **The entropy arm scores above adults on entropy and information gain**
+  (6.68 vs 4.96, 0.49 vs 0.41). It is the first agent here to beat humans on
+  information gain. But it repeats more than anyone (90% of achievement
+  rises are repeats; humans 62-66%).
+
+![entropy opening](../../docs/media/objective_entropy_opening.gif)
+
+## What was learned (#9, experiment 2)
+
+- **An entropy reward gives the manager the human opening.** Wood, then a
+  table, then a sword or a pickaxe, learned from no human data. Its
+  opening is closer to adults' than that of any manager trained with RL
+  here (TV 0.56), including the one held to the human clone by a KL term
+  (0.63). It is not human-like: it plays the human opening far more
+  consistently than any person does.
+- **None of the three objectives makes an agent child-like or adult-like.**
+  Every arm is about as far from children as from adults. The human groups'
+  openings are only 0.34 apart, so these agents don't come close enough to
+  tell the two apart.
+- **The paper's curve shapes are a property of the scores, not of the
+  explorer.** A frozen achievement-trained policy reproduces them.
+- **Rewarding exploration costs depth.** Every objective halves achievements
+  (15 → 7-9), and loops on whatever inflates its count: inventory states,
+  drinks, sleep.

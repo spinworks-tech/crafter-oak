@@ -11,10 +11,53 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
 | Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7) and as the learned manager's start (#15); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as a fixed goal order costs 1.1-1.3 per life; a manager cloned on human choices gets a learned manager to 10 achievements 40% sooner, same final score, and keeping it close (KL) costs 1.6 |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
-| Q4 adult vs child | experiment 1 done (#9): manager and workers cloned per group | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives |
+| Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
 Done: #1-#8, #10, #11, #15. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
-(learned workers under the manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4).
+(learned workers under the manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-11 — The manager's objective, Q4 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9), experiment 2)
+
+**Built.**
+- [`crafteroak/intrinsic.py`](../crafteroak/intrinsic.py): the paper's three
+  exploration scores as a reward, on the life's own transition table, built
+  live. A test checks it equals `metrics.transition_table` of the recorded
+  log, and each return equals its metric.
+- `train.py --objective entropy|info_gain|empowerment --scale C`;
+  [`objectives.py`](../learning/learned_manager/objectives.py) for the
+  verdict tables.
+
+**Numbers.** The flat learned manager over scripted workers, 1M PPO steps × 3
+seeds, with the #8 setup apart from the reward; evaluation 40 lives × 3.
+
+| reward | achievements / life | opening TV to adults | most common opening | entropy | info gain | empowerment |
+|---|---|---|---|---|---|---|
+| achievements (#8) | 15 [14, 15] | 0.95 | sapling → plant → wood (60%) | 5.34 | 0.34 | 699 |
+| entropy | 7 [6, 8] | **0.56** | **wood → table → sword (49%)** | 6.68 | 0.49 | 1273 |
+| information gain | 7 [6, 8] | 0.78 | drink → wood → wake up (12%) | 5.89 | 0.20 | 1145 |
+| empowerment | 9 [7, 11] | 0.60 | wood → drink → table (17%) | 6.39 | 0.32 | 1741 |
+| adults | 5 [4, 7] | 0.32 (split half) | wood → table → sword (21%) | 4.96 | 0.41 | 269 |
+
+Verdicts against the rules posted before the runs:
+- Each objective raised its own score (manipulation check passed).
+- None is human-like on order (≤ 0.34), but all are closer than achievements.
+- The curve shapes (entropy share by life 6 of 12 above empowerment's) hold
+  for every arm, the achievement control included (9/9).
+
+**Learned.**
+- An entropy reward gives the manager the adults' two most common openings,
+  in their order, from no human data. It plays them in 83% of lives, where
+  adults play them in 34%.
+- Each objective halves achievements and loops on what inflates it: wood
+  counts (entropy), drinks and sleep (information gain), or both (empowerment).
+- Maximising the count bonus lowers the paper's information gain (0.20),
+  because the paper's score averages the bonus over transitions.
+- The paper's "entropy plateaus, empowerment grows steadily" is reproduced by
+  a frozen achievement-trained policy, so it describes the scores, not the
+  explorer.
+- No objective puts an agent nearer children than adults, or the reverse.
+
+Full tables: [learning/learned_manager](../learning/learned_manager/README.md#the-managers-objective-9-q4-experiment-2-2026-12-11).
 
 ## 2026-12-11 — Per-group workers, Q4 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9), experiment 1 continued)
 

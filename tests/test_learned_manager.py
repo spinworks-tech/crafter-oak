@@ -46,6 +46,19 @@ def test_rollout_rewards_add_up_to_the_score():
         assert sum(e['picks'].values()) == n
 
 
+def test_intrinsic_rewards_add_up_to_the_life_score():
+    """#9: with an exploration objective, a flat life's rewards sum to
+    ``scale`` times that score of its table (the first choice is at step 0)."""
+    pool = world_pool(0, 1)
+    state = lm.ManagerNet().state_dict()
+    for kind in ('entropy', 'info_gain', 'empowerment'):
+        e = lm.rollout((state, 'flat', pool, 0, 1, 0.999, kind, 2.0))[0]
+        # any transition raises the count bonus; entropy is 0 if a short
+        # untrained life only ever acts from one state (spawns vary by process)
+        assert e['gain'] > 0 or kind != 'info_gain', kind
+        assert abs(e['reward'].sum() - 2.0 * e['gain']) < 1e-3 * max(1.0, e['gain']), kind
+
+
 def test_flat_never_preempts():
     g = Game(crafter.Env(seed=0))
     g.reset()

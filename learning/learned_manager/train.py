@@ -6,6 +6,11 @@
 ``--init NET --kl B`` (#15) starts from a saved manager net (the
 human behaviour-cloned manager, ``bc.py``) and adds ``B * KL(pi || NET)``.
 
+``--objective entropy|info_gain|empowerment --scale C`` (#9, Q4 experiment 2)
+replaces the achievement reward with C times the rise in that exploration
+score of the life's transition table (``crafteroak/intrinsic.py``). The log's
+``score`` stays achievements; ``gain`` is the mean life's score.
+
 Writes ``OUT/<arm>_s<seed>.pt`` (also ``..._<k>k.pt`` every ``--save-every``
 steps) and ``OUT/<arm>_s<seed>.jsonl``, one line per update: env steps,
 training-episode scores, lengths, deaths, choice histogram, losses.
@@ -41,8 +46,8 @@ def _init(path: str) -> None:
 
 
 def _rollout(args):
-    state, arm, seed, steps, gamma = args
-    return lm.rollout((state, arm, POOL, seed, steps, gamma))
+    state, arm, seed, steps, gamma, objective, scale = args
+    return lm.rollout((state, arm, POOL, seed, steps, gamma, objective, scale))
 
 
 def main() -> None:
@@ -58,6 +63,9 @@ def main() -> None:
     ap.add_argument('--save-every', type=int, default=250_000)
     ap.add_argument('--init', type=Path, help='start the actor from this net (#15: the human BC net)')
     ap.add_argument('--kl', type=float, default=0.0, help='weight of KL(pi || init net)')
+    ap.add_argument('--objective', choices=('achievements', 'entropy', 'info_gain', 'empowerment'),
+                    default='achievements')
+    ap.add_argument('--scale', type=float, default=1.0, help='reward multiplier (intrinsic objectives)')
     ap.add_argument('--worlds', default=str(ROOT / 'runs' / 'imitation' / 'worlds_train.pkl'))
     ap.add_argument('--out', type=Path, default=ROOT / 'runs' / 'manager')
     a = ap.parse_args()
@@ -79,7 +87,8 @@ def main() -> None:
     with Pool(a.actors, initializer=_init, initargs=(a.worlds,)) as pool:
         while step < a.steps:
             state = {k: v.clone() for k, v in net.state_dict().items()}
-            jobs = [(state, a.arm, int(rng.integers(2 ** 31 - 1)), a.per_update // a.actors, a.gamma)
+            jobs = [(state, a.arm, int(rng.integers(2 ** 31 - 1)), a.per_update // a.actors, a.gamma,
+                     a.objective, a.scale)
                     for _ in range(a.actors)]
             eps = [e for r in pool.map(_rollout, jobs) for e in r]
             step += sum(e['length'] for e in eps)
@@ -90,13 +99,14 @@ def main() -> None:
                 picks.update(e['picks'])
             rec = dict(step=step, update=update, episodes=len(eps), secs=round(time.time() - t0),
                        score=float(np.mean([e['score'] for e in eps])),
+                       gain=float(np.mean([e['gain'] for e in eps])),
                        length=float(np.mean([e['length'] for e in eps])),
                        died=float(np.mean([e['died'] for e in eps])),
                        causes=dict(collections.Counter(e['cause'] for e in eps if e['died'])),
                        picks=dict(picks), **st)
             logf.write(json.dumps(rec) + '\n')
             logf.flush()
-            print(f"{tag} step {step} upd {update} score {rec['score']:.2f} len {rec['length']:.0f} "
+            print(f"{tag} step {step} upd {update} score {rec['score']:.2f} gain {rec['gain']:.2f} len {rec['length']:.0f} "
                   f"died {rec['died']:.2f} ent {st.get('entropy', 0):.2f} {rec['secs']}s", flush=True)
             if step >= next_save:
                 torch.save(net.state_dict(), a.out / f'{tag}_{next_save // 1000}k.pt')

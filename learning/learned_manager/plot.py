@@ -3,8 +3,9 @@
     .venv/bin/python learning/learned_manager/plot.py [--runs learning/learned_manager/logs]
 
 Writes ``curves.png`` (#8: flat, rules), ``curves_prior.png`` (#15: flat
-from scratch and from the human-cloned manager) and ``curves_groups.png``
-(#9: from the adult- vs the child-cloned manager) in this folder, and prints
+from scratch and from the human-cloned manager), ``curves_groups.png``
+(#9: from the adult- vs the child-cloned manager) and ``curves_objectives.png``
+(#9: rewarded by an exploration score instead of achievements) in this folder, and prints
 per seed the env steps until the smoothed score first reaches 10 and 13. Thin lines: each seed,
 smoothed over 10 updates. Thick: the mean of the seeds. Dashed: reference
 means from the Q1 table (episode means, one life).
@@ -26,9 +27,13 @@ ARMS = {'flat': ('#257de0', 'flat, from scratch'),
         'rules': ('#f47230', 'rules (scripted survival)'),
         'bc': ('#00b894', 'flat, from the human-cloned manager'),
         'bckl': ('#6a4ce2', 'same + KL to it (0.1)'),
-        'bcchild': ('#d63384', 'flat, from the child-cloned manager')}
+        'bcchild': ('#d63384', 'flat, from the child-cloned manager'),
+        'entropy': ('#e0a800', 'reward: state entropy'),
+        'info_gain': ('#8c564b', 'reward: information gain'),
+        'empowerment': ('#00a3a3', 'reward: empowerment')}
 FIGURES = {'curves.png': ('flat', 'rules'), 'curves_prior.png': ('flat', 'bc', 'bckl'),
-           'curves_groups.png': ('flat', 'bc', 'bcchild')}
+           'curves_groups.png': ('flat', 'bc', 'bcchild'),
+           'curves_objectives.png': ('flat', 'entropy', 'info_gain', 'empowerment')}
 REFS = [(15.0, 'scripted OaK'), (6.7, 'DQN extrinsic, final'), (5.7, 'adults, per episode')]
 
 
@@ -74,12 +79,14 @@ def draw(runs: Path, arms, out: Path) -> None:
         if curves:
             m = np.nanmean(curves, 0)
             ax.plot(grid, m, color=color, lw=2)
-            ends.append([m[~np.isnan(m)][-1], label])
+            ends.append([m[~np.isnan(m)][-1], label, color])
     ends.sort()
     for k in range(1, len(ends)):   # keep end labels at least 0.7 apart
         ends[k][0] = max(ends[k][0], ends[k - 1][0] + 0.7)
-    for y, label in ends:
-        ax.annotate(label, (1_000_000, y), xytext=(6, 0), textcoords='offset points',
+    for y, label, color in ends:
+        ax.annotate('━', (1_000_000, y), xytext=(4, 0), textcoords='offset points',
+                    ha='left', va='center', fontsize=9, color=color, annotation_clip=False)
+        ax.annotate(label, (1_000_000, y), xytext=(17, 0), textcoords='offset points',
                     ha='left', va='center', fontsize=8, color='#191919', annotation_clip=False)
     for y, label in REFS:
         ax.axhline(y, color='#999999', lw=1, ls='--', zorder=0)

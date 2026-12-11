@@ -105,6 +105,7 @@ class Choice:
     value: float
     t: int          # env step at the choice
     score: int      # achievements unlocked at the choice
+    gain: float = 0.0   # the life's intrinsic score at the choice (``intrinsic.TrackedGame``)
 
 
 class LearnedManager(Manager):
@@ -157,7 +158,8 @@ class LearnedManager(Manager):
         assert mask[a]
         if self.choices is not None:
             self.choices.append(Choice(obs, mask, a, float(F.log_softmax(lg, -1)[a]),
-                                       float(self.net.value(x)[0]), g.t, unlocked(g)))
+                                       float(self.net.value(x)[0]), g.t, unlocked(g),
+                                       float(getattr(g, 'gained', 0.0))))
         name = ORDER[a]
         self.picks[name] += 1
         self._last, self._last_t, self._score_last = name, g.t, unlocked(g)
@@ -276,13 +278,22 @@ def train_bc(net: ManagerNet, d: dict[str, np.ndarray], val_parts, epochs: int =
 
 def rollout(args) -> list[dict]:
     """Play episodes from the world pool with ``state`` until ``steps`` env
-    steps are used. One process; returns per-episode choices and outcome."""
-    state, arm, pool, seed, steps, gamma = args
+    steps are used. One process; returns per-episode choices and outcome.
+
+    ``objective`` (#9): ``achievements`` (the default, #8) rewards first
+    unlocks; one of ``intrinsic.KINDS`` rewards the rise in that score of the
+    life's transition table instead, times ``scale``."""
+    state, arm, pool, seed, steps, gamma, *rest = args
+    objective, scale = rest if rest else ('achievements', 1.0)
     torch.set_num_threads(1)
     net = ManagerNet()
     net.load_state_dict(state)
     rng = np.random.default_rng(seed)
-    g = Game(None)
+    if objective == 'achievements':
+        g = Game(None)
+    else:
+        from .intrinsic import TrackedGame
+        g = TrackedGame(None, objective)
     out, used = [], 0
     while used < steps:
         env = pickle.loads(pool[int(rng.integers(len(pool)))])
@@ -294,15 +305,17 @@ def rollout(args) -> list[dict]:
         cs = m.choices
         ts = [c.t for c in cs] + [g.t]
         sc = [c.score for c in cs] + [unlocked(g)]
+        gn = [c.gain for c in cs] + [float(getattr(g, 'gained', 0.0))]
+        reward = np.diff(sc) if objective == 'achievements' else scale * np.diff(gn)
         out.append(dict(
             obs=np.stack([c.obs for c in cs]) if cs else np.zeros((0, OBS_DIM), np.float32),
             mask=np.stack([c.mask for c in cs]) if cs else np.zeros((0, N_OPT), bool),
             action=np.array([c.action for c in cs], np.int64),
             logp=np.array([c.logp for c in cs], np.float32),
             value=np.array([c.value for c in cs], np.float32),
-            reward=np.diff(sc).astype(np.float32),
+            reward=reward.astype(np.float32),
             discount=(gamma ** np.diff(ts)).astype(np.float32),
-            length=log.length, score=log.score(), died=log.died, cause=log.cause,
+            length=log.length, score=log.score(), gain=gn[-1], died=log.died, cause=log.cause,
             picks=dict(m.picks)))
     return out
 

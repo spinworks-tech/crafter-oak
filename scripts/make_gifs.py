@@ -281,6 +281,22 @@ def both_groups(seed: int = 2, ep: int = 30) -> None:
     save(frames, 'both_child_vs_adult_idle.gif', ms=70, hold=30)
 
 
+def objective_opening(steps: int = 90) -> None:
+    """#9 experiment 2: the first 90 steps of a manager rewarded by state entropy
+    and of one rewarded by achievements (different worlds: the achievement arm
+    was recorded two processes per seed). Each is a median-time life with its
+    arm's most common opening: wood > table > sword (adults' most common too)
+    vs sapling > plant > wood."""
+    runs = [('reward: state entropy', episode(_rec('oakentropy', 1, 4))),
+            ('reward: achievements', episode(_rec('oakflat', 1, 2)))]
+    notes = [first_notes(e[2], short=True) for _, e in runs]
+    frames = []
+    for t in range(steps):
+        frames.append(side(*(panel(img[min(t, len(img) - 1)], f'{label}  step {t}', n[min(t, len(n) - 1)])
+                             for (label, (img, _, _)), n in zip(runs, notes))))
+    save(frames, 'objective_entropy_opening.gif', ms=90, hold=30)
+
+
 # -- live worker runs ----------------------------------------------------------
 
 def _render(env) -> np.ndarray:
@@ -351,6 +367,8 @@ def main() -> None:
     if 'groups' in which:
         clone_groups()
         both_groups()
+    if 'objectives' in which:
+        objective_opening()
     if 'recipes' in which:
         failed_recipes()
     if 'cow' in which:
