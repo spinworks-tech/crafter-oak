@@ -27,7 +27,9 @@ ARMS = {'scripted': ROOT / 'learning' / 'manager' / 'results.json',
         'flat': HERE / 'results_flat.json', 'rules': HERE / 'results_rules.json',
         # #15: the human-cloned manager alone, and as PPO's start (with and without KL)
         'bc only': HERE / 'results_bconly.json', 'bc': HERE / 'results_bc.json',
-        'bc+kl': HERE / 'results_bckl.json'}
+        'bc+kl': HERE / 'results_bckl.json',
+        # #9: the same from the manager cloned on children
+        'bc only, child': HERE / 'results_bconlychild.json', 'bc, child': HERE / 'results_bcchild.json'}
 
 
 def score(e: dict, budget: int | None = None) -> int:

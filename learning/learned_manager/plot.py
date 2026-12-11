@@ -2,8 +2,10 @@
 
     .venv/bin/python learning/learned_manager/plot.py [--runs learning/learned_manager/logs]
 
-Writes ``curves.png`` (#8: flat, rules) and ``curves_prior.png`` (#15: flat
-from scratch and from the human-cloned manager) in this folder. Thin lines: each seed,
+Writes ``curves.png`` (#8: flat, rules), ``curves_prior.png`` (#15: flat
+from scratch and from the human-cloned manager) and ``curves_groups.png``
+(#9: from the adult- vs the child-cloned manager) in this folder, and prints
+per seed the env steps until the smoothed score first reaches 10 and 13. Thin lines: each seed,
 smoothed over 10 updates. Thick: the mean of the seeds. Dashed: reference
 means from the Q1 table (episode means, one life).
 """
@@ -23,8 +25,10 @@ ROOT = Path(__file__).resolve().parents[2]
 ARMS = {'flat': ('#257de0', 'flat, from scratch'),
         'rules': ('#f47230', 'rules (scripted survival)'),
         'bc': ('#00b894', 'flat, from the human-cloned manager'),
-        'bckl': ('#6a4ce2', 'same + KL to it (0.1)')}
-FIGURES = {'curves.png': ('flat', 'rules'), 'curves_prior.png': ('flat', 'bc', 'bckl')}
+        'bckl': ('#6a4ce2', 'same + KL to it (0.1)'),
+        'bcchild': ('#d63384', 'flat, from the child-cloned manager')}
+FIGURES = {'curves.png': ('flat', 'rules'), 'curves_prior.png': ('flat', 'bc', 'bckl'),
+           'curves_groups.png': ('flat', 'bc', 'bcchild')}
 REFS = [(15.0, 'scripted OaK'), (6.7, 'DQN extrinsic, final'), (5.7, 'adults, per episode')]
 
 
@@ -38,6 +42,20 @@ def main() -> None:
     a = ap.parse_args()
     for name, arms in FIGURES.items():
         draw(a.runs, arms, Path(__file__).with_name(name))
+    print('| arm | to 10 (k steps, per seed) | to 13 | mean score over the first 250k |\n|---|---|---|---|')
+    for arm in ARMS:
+        cells = [[], [], []]
+        for f in sorted(a.runs.glob(f'{arm}_s[0-9].jsonl')):
+            recs = [json.loads(line) for line in f.read_text().splitlines()]
+            x = np.array([r['step'] for r in recs])
+            y = np.array([r['score'] for r in recs])
+            ys = smooth(y)
+            for c, th in zip(cells, (10, 13)):
+                hit = np.flatnonzero(ys >= th)
+                c.append(f'{x[hit[0]] / 1000:.0f}' if len(hit) else 'never')
+            cells[2].append(f'{y[x <= 250_000].mean():.1f}')
+        if cells[0]:
+            print(f'| {arm} | ' + ' | '.join(' / '.join(c) for c in cells) + ' |')
 
 
 def draw(runs: Path, arms, out: Path) -> None:

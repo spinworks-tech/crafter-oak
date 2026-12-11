@@ -128,7 +128,7 @@ The paper's findings to target: adults out-explore children on most scores; entr
 
 **Answered when** we can say which objective and which prior produce adult-like vs child-like profiles under the Q3 measures, and which of the paper's findings an agent reproduces without being fitted to them.
 
-**Status.** Not started. Depends on Q2 and Q3.
+**Status.** Experiment 1 with the manager prior done (2026-12-11, [#9](https://github.com/spinworks-tech/crafter-oak/issues/9)). A manager cloned on children's option choices plays like the one cloned on adults' choices: −0.5 achievements per life (CI [−1.2, 0.1]; children vs adults −1.6), an adult opening (TV 0.31 to adults, 0.40 to children), and only 1 of 6 human gaps reproduced. The reason is in the data: given the same state, an adult clone predicts children's choices at least as well as a child clone does (−1.03 vs −1.05 nats per choice, same amount of data). Children differ in execution: 1.43× the steps per wood, 1.2× per stone, and shorter lives. Over options, the adult/child difference belongs to the workers, so the next test is per-group workers under one manager. As PPO's start, the child clone gets to 15 per life as fast as the adult clone does. Experiments 2 (manager objective) and 3 (goal utterances) are open.
 
 ## Evaluation rules that apply to all four
 

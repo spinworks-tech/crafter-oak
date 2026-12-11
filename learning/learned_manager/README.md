@@ -253,3 +253,147 @@ extrinsic final 7 [6, 8].
   (TV 0.34 vs 0.31), and its information gain (0.35) is the closest of any
   agent to the humans' 0.41. It dies in every episode: 34 deaths to zombies
   it chose to fight, as humans do.
+
+# Adult-like vs child-like managers (#9, Q4 experiment 1, 2026-12-11)
+
+Does a manager cloned on children play like a child? Same pipeline as #15:
+`bc.py --group child` clones the manager on children's option choices, the
+clone plays the 120 evaluation worlds with no RL, and the clone is also used as
+PPO's start. Workers are the scripted ones, so only the manager differs.
+The verdict rules were [fixed on the issue](https://github.com/spinworks-tech/crafter-oak/issues/9#issuecomment-7615987022)
+before the runs.
+
+```
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/learned_manager/bc.py --group child
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/manager/eval_manager.py --manager runs/manager_bconly_child \
+    --arm flat --name oakmgrbconlychild --record runs/rec --no-reference --out learning/learned_manager/results_bconlychild.json
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/learned_manager/train.py --arm flat --seed 0 \
+    --init runs/manager/bc_child.pt --out runs/manager_bcchild
+.venv/bin/python learning/learned_manager/groups.py     # tables below, also in groups.md
+```
+
+## The child clone
+
+Children give 3,586 choices from 25 people (7 dropped by the start mask).
+Their choice mix differs a lot from the adults': wood 54% vs 37%, stone 1.3%
+vs 16%. The clone fits them about as well as the adult clone fits adults
+(held out: −1.05 nats per choice, 69%; choice frequencies −1.46, 54%).
+
+## A. Child clone vs adult clone, no RL
+
+Means per life. Humans: every non-trial life, with the gap bootstrapped over
+participants. Clones: 40 lives × env seeds 0-2 on the same worlds, paired by
+world. *Child-like* means the clone gap has the human gap's sign and a CI
+that excludes 0.
+
+| measure | adults | children | children − adults [95% CI] | adult clone | child clone | child − adult clone [95% CI] | child-like? |
+|---|---|---|---|---|---|---|---|
+| achievements | 5.7 | 4.1 | **−1.6 [−2.6, −0.6]** | 6.9 | 6.3 | −0.5 [−1.2, 0.1] | no |
+| repeat share | 66% | 62% | −4.3 [−9.1, 0.0] | 71% | 74% | +3.2 [0.3, 6.5] | humans do not differ |
+| repeat share, first 200 steps | 65% | 61% | −4.1 [−8.6, 0.1] | 68% | 72% | +4.0 [0.7, 7.3] | humans do not differ |
+| achievement rises per 100 steps | 8.6 | 6.2 | **−2.4 [−3.7, −1.2]** | 10.6 | 11.8 | +1.1 [−0.4, 2.7] | no |
+| idle (`noop`) | 38% | 44% | +5.3 [−1.4, 11.7] | 0% | 0% | (no option presses `noop`) | |
+| asleep | 2.4% | 3.1% | +0.8 [−0.6, 2.1] | 1.8% | 1.5% | −0.2 [−1.2, 0.8] | humans do not differ |
+| revisit rate | 20% | 20% | +0.1 [−2.6, 2.8] | 26% | 21% | −5.0 [−11.2, 1.1] | humans do not differ |
+| map seen, first 200 steps | 8.4% | 7.3% | **−1.1 [−1.8, −0.5]** | 17.2% | 17.0% | −0.2 [−2.1, 1.6] | no |
+| life length | 224 | 200 | **−23 [−41, −7]** | 323 | 323 | +1 [−24, 24] | no |
+| reach `make_wood_pickaxe` | 48% | 34% | −14 [−32, 4] | 55% | 56% | +1 [−10, 12] | humans do not differ |
+| reach `collect_stone` | 27% | 20% | −7 [−22, 8] | 53% | 53% | 0 [−11, 11] | humans do not differ |
+| reach `place_furnace` | 5.6% | 1.1% | **−4.5 [−10.2, −0.3]** | 14.2% | 6.7% | **−7.5 [−14.2, −1.7]** | yes |
+| reach `make_stone_pickaxe` | 10.5% | 2.2% | **−8.4 [−16.3, −2.0]** | 19.2% | 25.0% | +5.8 [−3.3, 14.2] | no |
+
+Opening distance (TV between first-3-unlock distributions): adult clone to
+adults 0.34, to children 0.45; child clone to adults **0.31**, to children
+0.40; adults to children 0.33. The child clone opens like an adult.
+
+Verdict: **not shallower** (−0.5, CI crosses 0; one of four depth markers
+moves the children's way, one the other way). It **repeats more**, but
+children repeat less than adults, so that is not child-like. **Idling** is
+outside the option set. On five of the six measures where children
+differ from adults, the child clone does not.
+
+## Why: children choose like adults and execute slower
+
+Each clone was scored on both groups' held-out choices. The adult clone was
+also refitted on child-sized subsamples of the adult data, to rule out
+data size:
+
+| clone | adults held out | children held out |
+|---|---|---|
+| adult clone (7,078 training choices) | −1.06 (67%) | **−1.00 (70%)** |
+| child clone (2,914) | −1.20 (65%) | −1.05 (69%) |
+| adult clone, 2,914 choices (mean of 5 draws) | −1.11 (65%) | **−1.03 (70%)** |
+
+An adult clone predicts children's choices at least as well as a clone of
+children does, even with the same amount of data. Given the same state,
+children pick the same option adults would. Their different choice mix
+comes from the states they reach. They reach fewer of the deep ones
+because each step of the tree takes them longer and their lives are
+shorter:
+
+| option | adults, median steps | children | children / adults [95% CI] |
+|---|---|---|---|
+| collect_wood | 7 | 10 | **1.43 [1.12, 1.43]** |
+| collect_stone | 5 | 6 | **1.20 [1.17, 1.62]** |
+| make_wood_sword | 4 | 6 | 1.50 [1.00, 3.00] |
+| place_table | 10 | 11 | 1.10 [0.82, 1.62] |
+| defeat_zombie | 13 | 15 | 1.15 [0.92, 1.33] |
+| collect_drink, make_wood_pickaxe | 1, 5 | 1, 5 | 1.00 |
+
+(Steps from the previous achievement rise; medians of integers, so the CIs are coarse.)
+
+Over the option layer, an adult-vs-child difference therefore belongs in the
+**workers**: how fast and how reliably each option runs. It does not belong
+in the manager. The clones share the scripted workers, so they cannot show it.
+The next test is per-group *workers* (#6 cloned on one group's segments)
+under either manager.
+
+## B. The child clone as PPO's start
+
+Flat arm, 1M steps × seeds 0-2, as in #15 with `--init runs/manager/bc_child.pt`.
+Env steps (thousands) until the 10-update moving average of training scores
+first reaches 10 and 13 (all rows from `plot.py`):
+
+| start | to 10 | to 13 | mean score over the first 250k |
+|---|---|---|---|
+| scratch (#8) | 184 / 172 / 191 | 690 / 727 / 791 | 8.5 / 8.8 / 8.5 |
+| adult clone (#15) | 110 / 68 / 148 | 489 / 811 / 767 | 9.9 / 10.2 / 10.0 |
+| child clone | 131 / 75 / 123 | 502 / 671 / 609 | 9.7 / 10.3 / 9.6 |
+
+![learning curves, adult vs child start](curves_groups.png)
+
+| manager | achievements / life | mean | Δ vs adult start [95% CI] | died | opening TV to adults / children |
+|---|---|---|---|---|---|
+| from the adult clone (#15) | 15 [14, 15] | 13.9 | | 101/120 | 0.93 / 0.93 |
+| from the child clone | 15 [14, 15] | 13.4 | −0.5 [−1.2, 0.2] | 113/120 | 0.77 / 0.79 |
+
+Verdict: the child start **reaches 15**, and is **neither faster nor slower**
+than the adult start (the seeds interleave at both thresholds). Like the
+adult start, it is faster to 10 than scratch in every seed. Unlike the adult
+start, it is also faster to 13 in every seed (671k at most, against 690k at
+the earliest for scratch). With 3 seeds this is a weak hint, not a result.
+Its opening also stays closer to humans after RL (TV 0.77 vs 0.93). No rule
+was fixed for that, so it is an observation only.
+
+## What was learned (#9, experiment 1)
+
+- **A manager cloned on children does not play like a child.** It is no
+  shallower than the adult clone (−0.5 achievements per life, CI across 0).
+  It opens like an adult (TV 0.31 to adults, 0.40 to children), and it
+  matches the human gap on only one of six measures where children differ
+  (`place_furnace`).
+- **Children choose like adults.** Given the same state, an adult clone
+  predicts children's option choices at least as well as a child clone does,
+  with the same amount of data (−1.03 vs −1.05 nats). The children's
+  different choice mix (more wood, almost no stone) comes from the
+  states they get to, not from preferring different goals there.
+- **The difference is execution.** Children take 1.43× the steps per wood and
+  1.2× per stone, see less of the map in 200 steps, and die 23 steps sooner.
+  Under an options agent, those are properties of the workers and of
+  survival, not of the manager.
+- **The starting prior's group doesn't matter for RL.** Starting from either
+  clone, PPO gets to 15 per life on the same schedule.
+
+Next for Q4: per-group workers (cloned on adult-only vs child-only segments)
+under one manager, which is where this result says the difference should
+show. Then experiment 2, the manager's objective.

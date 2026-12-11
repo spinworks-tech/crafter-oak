@@ -4,17 +4,63 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
-## Where things stand (2026-12-10)
+## Where things stand (2026-12-11)
 
 | question | status | headline |
 |---|---|---|
 | Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
 | Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7) and as the learned manager's start (#15); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as a fixed goal order costs 1.1-1.3 per life; a manager cloned on human choices gets a learned manager to 10 achievements 40% sooner, same final score, and keeping it close (KL) costs 1.6 |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
-| Q4 adult vs child | not started (#9) | group split of the data is ready |
+| Q4 adult vs child | experiment 1 with the manager prior (#9) | a manager cloned on children plays like the adult clone; children choose like adults given the state and differ in execution, so the difference belongs in the workers |
 
 Done: #1-#8, #10, #11, #15. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
 (learned workers under the manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4).
+
+## 2026-12-11 — Adult-like vs child-like managers, Q4 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9), experiment 1)
+
+**Built.**
+- `bc.py --group child`: the #15 manager clone, fit on 3,586 children's
+  choices (held out −1.05 nats, 69%; frequencies −1.46, 54%).
+- [`groups.py`](../learning/learned_manager/groups.py): the same per-life
+  measures for humans and recordings, with the human gap (children − adults,
+  bootstrapped over participants) next to the clone gap (paired by world);
+  cross-scoring of the clones on both groups' held-out choices; human steps
+  per achievement rise by option. Verdict rules were fixed on the issue
+  first.
+
+**Numbers.** Scripted workers, 40 episodes × 3 seeds.
+
+| | children − adults (humans) | child − adult clone, no RL |
+|---|---|---|
+| achievements per life | −1.6 [−2.6, −0.6] | −0.5 [−1.2, 0.1] |
+| reach `make_stone_pickaxe` | −8.4 pts [−16.3, −2.0] | +5.8 [−3.3, 14.2] |
+| reach `place_furnace` | −4.5 pts [−10.2, −0.3] | −7.5 [−14.2, −1.7] |
+| map seen, first 200 steps | −1.1 pts [−1.8, −0.5] | −0.2 [−2.1, 1.6] |
+| opening TV, to adults / to children | 0.33 (between groups) | child clone 0.31 / 0.40 |
+
+| held-out choices scored by | adults | children |
+|---|---|---|
+| adult clone, child-sized data (5 draws) | −1.11 | **−1.03** |
+| child clone | −1.20 | −1.05 |
+
+From the child clone, PPO reaches 15 [14, 15] (−0.5 [−1.2, 0.2] vs the adult
+start), 10 achievements at 131 / 75 / 123k steps (adult start
+110 / 68 / 148k).
+
+**Learned.**
+- The child-cloned manager is not child-like: no shallower, adult opening,
+  1 of 6 human gaps reproduced.
+- Children choose like adults. An adult clone predicts children's choices at
+  least as well as a child clone, with the same amount of data. Their
+  different choice mix comes from the states they reach.
+- Children execute slower (1.43× steps per wood, 1.2× per stone) and die
+  sooner. In an options agent that is the workers, not the manager.
+- The group of the starting prior doesn't change RL: same final score, same
+  speed.
+
+**Next.** Per-group workers under one manager (the rest of experiment 1),
+then experiment 2 (manager objective).
+Full tables: [learning/learned_manager](../learning/learned_manager/README.md#adult-like-vs-child-like-managers-9-q4-experiment-1-2026-12-11).
 
 ## 2026-12-10 — Human prior as the learned manager's initial policy, Q2 ([#15](https://github.com/spinworks-tech/crafter-oak/issues/15))
 

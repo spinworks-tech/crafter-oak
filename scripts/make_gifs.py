@@ -4,7 +4,7 @@ Two sources: recorded episodes (runs/rec, the human dataset), upscaled from
 64x64, and live worker runs on the evaluation worlds, rendered at full size.
 Every clip is one example; captions carry the aggregate numbers.
 
-    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior manager]
+    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior manager groups]
 """
 from __future__ import annotations
 
@@ -242,6 +242,24 @@ def clone_opening(seed: int = 1, ep: int = 11, flat_length: int = 526) -> None:
     save(frames, 'clone_opening.gif', ms=150, hold=20)
 
 
+def clone_groups(seed: int = 2, ep: int = 1) -> None:
+    """#9: same world, the manager cloned on children vs cloned on adults (no RL),
+    whole lives. A typical pair: same opening, 7 vs 8 achievements."""
+    a = episode(_rec('oakmgrbconlychild', seed, ep))
+    b = episode(_rec('oakmgrbconly', seed, ep))
+    na, nb = first_notes(a[2]), first_notes(b[2])
+    T = max(len(a[0]), len(b[0]))
+    frames = []
+    for t in [*range(0, T - 1, 2), T - 1]:
+        pa = []
+        for label, (img, _, ach), notes in (('cloned on children', a, na), ('cloned on adults', b, nb)):
+            k = min(t, len(img) - 1)
+            title = f'{label}  step {k}  {_count(ach[k])}/22'
+            pa.append(panel(img[k], title, 'died' if k == len(img) - 1 else notes[k]))
+        frames.append(side(*pa))
+    save(frames, 'clone_child_vs_adult.gif', ms=70, hold=30)
+
+
 # -- live worker runs ----------------------------------------------------------
 
 def _render(env) -> np.ndarray:
@@ -309,6 +327,8 @@ def main() -> None:
     if 'manager' in which:
         manager_climb()
         clone_opening()
+    if 'groups' in which:
+        clone_groups()
     if 'recipes' in which:
         failed_recipes()
     if 'cow' in which:

@@ -10,8 +10,9 @@ options, and the human choice frequencies restricted to the open options.
 
 Writes ``runs/manager/bc_<group>.pt`` (a whole ``ManagerNet``; the critic is
 untrained) for ``train.py --init``, and copies it as
-``runs/manager_bconly/flat_s{0,1,2}.pt`` so ``eval_manager.py --manager
-runs/manager_bconly --arm flat`` plays the cloned policy with no RL.
+``runs/manager_bconly/flat_s{0,1,2}.pt`` (adults; other groups
+``runs/manager_bconly_<group>``) so ``eval_manager.py --manager DIR --arm flat``
+plays the cloned policy with no RL.
 """
 from __future__ import annotations
 
@@ -64,7 +65,7 @@ def main() -> None:
         print(f'| {ORDER[i]} | {100 * human[i] / n:.1f}% | {100 * pred[i]:.1f}% |')
     path = a.out / f'bc_{a.group}.pt'
     torch.save(net.state_dict(), path)
-    only = a.out.parent / 'manager_bconly'
+    only = a.out.parent / ('manager_bconly' if a.group == 'adult' else f'manager_bconly_{a.group}')
     only.mkdir(exist_ok=True)
     for s in range(3):
         shutil.copy(path, only / f'flat_s{s}.pt')
