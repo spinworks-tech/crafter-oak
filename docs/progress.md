@@ -48,7 +48,7 @@ Verdicts against the rules posted before the runs:
 - An entropy reward gives the manager the adults' two most common openings,
   in their order, from no human data. It plays them in 83% of lives, where
   adults play them in 34%.
-- Each objective halves achievements and loops on what inflates it: wood
+- Each objective cuts achievements from 15 to 7-9 and loops on what inflates it: wood
   counts (entropy), drinks and sleep (information gain), or both (empowerment).
 - Maximising the count bonus lowers the paper's information gain (0.20),
   because the paper's score averages the bonus over transitions.

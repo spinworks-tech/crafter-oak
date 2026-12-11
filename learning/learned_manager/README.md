@@ -528,6 +528,6 @@ adult length is the mean.
   tell the two apart.
 - **The paper's curve shapes are a property of the scores, not of the
   explorer.** A frozen achievement-trained policy reproduces them.
-- **Rewarding exploration costs depth.** Every objective halves achievements
+- **Rewarding exploration costs depth.** Every objective cuts achievements
   (15 → 7-9), and loops on whatever inflates its count: inventory states,
   drinks, sleep.
