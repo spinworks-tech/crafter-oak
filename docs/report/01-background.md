@@ -26,16 +26,38 @@ skeletons, manage food, drink and energy, and die a lot. Episodes cap at
 Humans played in real time, which matters later: 41-47% of logged human
 actions are `noop` — people thinking, not pressing.
 
-## Why options
+## What "OaK" means: options, and the Alberta Plan
 
-The OaK bet, carried over from our sibling project
-[gta1-gym](https://github.com/spinworks-tech/gta1-gym): decompose play into
-**workers** — one small option per achievement, each terminating the moment
-its achievement counter rises — under a **manager** that picks which worker
-runs and when to interrupt it. Dense signals are allowed only inside a
-worker behind a checkable termination test; the manager gets no shaping it
-could farm. The question is what this structure buys against flat DQN on a
-benchmark where humans are the reference.
+**OaK** is Richard Sutton's shorthand for **Options and Knowledge**, the
+agent architecture he has been sketching in recent talks as the long-range
+goal of the [Alberta Plan for AI Research](https://arxiv.org/abs/2208.11173)
+(Sutton, Bowling & Pilarski, 2022) — a twelve-step roadmap for understanding
+intelligence through continual reinforcement learning from experience, whose
+later steps are exactly temporal abstraction: discover subtasks, learn
+options that solve them, learn *models* of those options, and plan with the
+models.
+
+An **option** (Sutton, Precup & Singh, 1999) is a temporally extended
+action: a policy plus a termination condition, so the agent can decide at
+the level of "get wood" rather than "press left". In the full OaK vision the
+loop is open-ended: the agent *discovers* features of its state worth
+caring about, poses the subtask of attaining each one, learns an option per
+subtask, distills what each option does into predictive knowledge, and plans
+over that knowledge — abstraction built from experience, all the way up.
+
+This project implements a deliberately cut-down slice of that vision,
+carried over from our sibling project
+[gta1-gym](https://github.com/spinworks-tech/gta1-gym): the "features worth
+attaining" are *given*, not discovered — Crafter's achievement counters —
+so there is one **worker** option per achievement, each terminating the
+moment its counter rises, under a **manager** that picks which worker runs
+and when to interrupt it (a choice we later learn with semi-MDP methods,
+chapter 5, rather than plan with option models). Dense signals are allowed
+only inside a worker behind a checkable termination test; the manager gets
+no shaping it could farm. The question is what this structure buys against
+flat DQN on a benchmark where humans are the reference — and the human logs
+make it a two-way street: the options frame is also a lens for reading how
+*people* decompose the game.
 
 ## The four questions
 

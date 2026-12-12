@@ -11,8 +11,9 @@ with each run under [learning/](../../learning/).
 
 Lidayan et al. (PNAS 2026) had adults, children and three DQN agents play a
 simplified Crafter, and found humans out-explore the agents. We asked: what
-does an **options agent** (OaK — small terminating skills under a manager) do
-on the same benchmark, and what do the **human recordings** buy as a prior?
+does an **options agent** do on the same benchmark — OaK, after Sutton's
+*Options and Knowledge* architecture from the Alberta Plan: small
+terminating skills under a manager (chapter 1 unpacks the term) —, and what do the **human recordings** buy as a prior?
 Answers so far: hand-written options hit the game's ceiling (16 achievements
 vs DQN's 7 and adults' 5 per life); a manager *learned* from reward over
 those options nearly matches that (15) in DQN's budget; human data speeds
