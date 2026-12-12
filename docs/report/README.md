@@ -42,9 +42,7 @@ turn out to choose like adults — what differs is execution, mostly idling.
   numbers, then what they mean. GIFs from [docs/media](../media/) illustrate
   the behaviours the numbers describe.
 - All comparisons are medians and quartiles over ≥ 40 episodes × 3 seeds,
-  with verdict rules fixed on the GitHub issue *before* the runs — a
-  convention carried over from the sibling project
-  [gta1-gym](https://github.com/spinworks-tech/gta1-gym).
+  with verdict rules fixed on the GitHub issue *before* the runs.
 - The four research questions (Q1 benchmark, Q2 human priors, Q3 behaviour,
   Q4 adults vs children) are defined precisely on the
   [wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Research-Questions).

@@ -26,6 +26,51 @@ skeletons, manage food, drink and energy, and die a lot. Episodes cap at
 Humans played in real time, which matters later: 41-47% of logged human
 actions are `noop` — people thinking, not pressing.
 
+### Why Crafter is hard
+
+Crafter (Hafner, 2021) was designed as a compact stress test of exactly the
+abilities flat RL is worst at, and the simplified variant keeps all of them:
+
+- **Sparse, deep rewards.** Achievements sit on a tech tree: a stone pickaxe
+  needs wood → table → wood pickaxe → stone → back to the table, dozens of
+  correct steps in order, with nothing along the way saying you are on the
+  right track. Credit assignment has to span the whole chain.
+- **Partial observability.** The agent sees a 9×9 window of a 64×64 world.
+  Resources it has walked past are off-screen; doing anything deliberate
+  requires some form of memory or search.
+- **Procedural generation.** Every episode is a new map, so nothing can be
+  memorised by position — policies must be general over layouts.
+- **Competing drives.** Food, drink and energy decay while you explore, and
+  night brings zombies and skeleton arrows. Every step spent on the tech
+  tree is a step not spent surviving; dying resets all progress within the
+  life.
+
+A random agent unlocks about 3 of the cheapest achievements. This difficulty
+profile — long dependent chains under survival pressure, no intermediate
+reward — is precisely the shape of problem temporal abstraction is supposed
+to address, which is why it is a natural testbed for the OaK ideas below.
+
+### The baseline: why DQN, and why it is a strong one
+
+The paper's agents are built on **DQN** (Mnih et al., 2015): learn a neural
+network that estimates the value of each action from pixels, act greedily on
+it, and stabilise the learning with experience replay and a target network.
+DQN is the canonical model-free baseline for good reason — it was the first
+agent to reach human-level play across dozens of Atari games from raw pixels
+with one architecture and no game knowledge, and a decade of descendants has
+made it a tuned, well-understood workhorse. The paper strengthens it further
+with the standard cure for sparse rewards, intrinsic bonuses: **NovelD**
+(reward for crossing into novel states) and **APT** (reward for state-space
+coverage), alongside the plain extrinsic version.
+
+It is also, by design, *flat*: one policy, one timescale, every decision at
+the level of a single button press. On Crafter that shows. In 1M steps the
+best variant (extrinsic) reaches 7 achievements per life — the front of the
+tech tree — and the behavioural analysis in chapter 2 shows how: it never
+learns to refill its drink meter, wastes a fifth of its steps on recipes that
+cannot fire, and dies of neglect. The baseline is strong; the problem is
+shaped against it.
+
 ## What "OaK" means: options, and the Alberta Plan
 
 **OaK** is Richard Sutton's shorthand for **Options and Knowledge**, the
@@ -45,10 +90,24 @@ caring about, poses the subtask of attaining each one, learns an option per
 subtask, distills what each option does into predictive knowledge, and plans
 over that knowledge — abstraction built from experience, all the way up.
 
-This project implements a deliberately cut-down slice of that vision,
-carried over from our sibling project
-[gta1-gym](https://github.com/spinworks-tech/gta1-gym): the "features worth
-attaining" are *given*, not discovered — Crafter's achievement counters —
+### Why OaK fits Crafter
+
+Crafter's difficulty profile and the options recipe are almost mirror images
+of each other. The game's sparse, deep reward becomes dense and shallow once
+cut at the achievements: "get wood" succeeds or fails within tens of steps,
+so each worker faces a short-horizon task with a crisp success signal, and
+the brutal credit-assignment problem shrinks to the manager's much smaller
+one — ordering 16 options rather than 10,000 button presses. The competing
+drives (tech tree vs survival) stop being a single policy's internal
+conflict and become the manager's explicit scheduling decision. And the
+achievement counters hand us, for free, the one thing the full OaK vision
+still has to discover for itself: a set of features worth attaining, each
+with a checkable termination test. Crafter is, in effect, an OaK problem
+with the subtask-discovery step already done.
+
+This project implements that deliberately cut-down slice of the vision: the
+"features worth attaining" are *given*, not discovered — the achievement
+counters —
 so there is one **worker** option per achievement, each terminating the
 moment its counter rises, under a **manager** that picks which worker runs
 and when to interrupt it (a choice we later learn with semi-MDP methods,
