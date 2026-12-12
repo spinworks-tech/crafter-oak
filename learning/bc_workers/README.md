@@ -300,3 +300,111 @@ shows no gap**, as predicted.
   the rest, not tested: cloning averages over participants, and the child
   gap lives in which children play deep at all (participant-level skill and
   survival), not in the average step.
+
+# Start states from the manager (#12, fix 1, 2026-12-12)
+
+Under the scripted manager the #6 workers fall apart: the whole agent gets
+7 achievements per life where scripted workers get 16. Fix 1 trains
+each worker from the states where the manager actually calls it, instead of
+the fixture.
+
+```
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py starts              # start states
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py mstarts             # #6 nets on the manager starts
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --mode drop --starts manager   # ~3 h on 15 cores
+.venv/bin/python learning/bc_workers/mstart.py > learning/bc_workers/mstart.md
+```
+
+**Start states** ([`crafteroak/starts.py`](../../crafteroak/starts.py)). The
+scripted manager played 1,024 lives over the 256 training worlds (fresh
+creatures each time), and the game was saved each time an option started:
+the env, the remembered map and the step count. Up to 1,024 states per
+worker are kept, a uniform sample (728 for defeat_skeleton, 822-1,035 for the
+rest). Training resets restore one at random and reseed the creatures. For
+evaluation, the same was done from 2 lives on each of the 40 evaluation worlds of
+seed s: 40 states per worker per seed, 120 in all.
+
+**Arms.** BC+RL and scratch, as in #6 (drop-mode BC init, 300k PPO steps,
+3 seeds, vitals held, reward 1 on the worker's own success), except for
+the starts. The comparison is against the #6 nets. Rules were posted on the
+issue before the runs.
+
+## What the shift was
+
+The fixture always puts the table exactly 2 cells away: the first free cell
+of the ring at distance 2, in all 40 evaluation worlds of seed 0. Under the manager the
+table is 1 cell away in 67 of the 120 make_wood_pickaxe starts, 2 away in 22,
+and 3-10 away in 31. The #6 net learned "step, then press". From an
+adjacent table it may walk out of crafting range and then press the recipe
+until the 100-step budget runs out (82-98 presses in the failures inspected).
+The issue's guess, that the table was too far, was only part of it: most
+starts have it too near.
+
+![same manager start, fixture-trained vs manager-start-trained wood pickaxe worker](../../docs/media/mstart_wood_pickaxe.gif)
+
+## Level 1: each worker on the manager starts
+
+Success out of 120, #6 nets (old) vs trained from manager starts (new).
+Fisher exact test, per init. The two right-hand columns are the old fixture
+evaluation, run again for both net sets ([`mstart.md`](mstart.md)).
+
+| worker | scripted | BC+RL, old → new | scratch, old → new | fixture BC+RL | fixture scratch |
+|---|---|---|---|---|---|
+| make_wood_pickaxe | 120 | 67 → 110 **helps** | 48 → 112 **helps** | 120 → 120 | 120 → 120 |
+| make_wood_sword | 120 | 54 → 112 **helps** | 53 → 112 **helps** | 120 → 119 | 120 → 120 |
+| make_stone_pickaxe | 120 | 27 → 58 **helps** | 31 → 56 **helps** | 120 → 119 | 120 → 102 **costs** |
+| place_plant | 120 | 85 → 109 **helps** | 80 → 114 **helps** | 120 → 120 | 120 → 120 |
+| collect_sapling | 101 | 94 → 117 **helps** | 102 → 119 **helps** | 120 → 120 | 120 → 120 |
+| defeat_skeleton | 116 | 18 → 40 **helps** | 3 → 11 (p 0.05) | 13 → 31 | 5 → 3 |
+| place_furnace | 120 | 108 → 116 | 107 → 116 **helps** | 120 → 120 | 120 → 120 |
+| defeat_zombie | 90 | 34 → 42 | 25 → 4 **hurts** | 45 → 33 | 20 → 4 **costs** |
+| eat_cow | 119 | 93 → 99 | 72 → 60 | 113 → 112 | 102 → 79 **costs** |
+| collect_coal | 120 | 88 → 93 | 81 → 90 | 88 → 80 | 80 → 76 |
+| collect_iron | 120 | 37 → 34 | 30 → 33 | 31 → 29 | 25 → 28 |
+| the other 5 | 111-120 | 100-116 → 101-120 | 101-117 → 105-120 | no significant change | no significant change |
+| all 16 | 1,857 | 1,265 → 1,502 | 1,194 → 1,402 | | |
+
+- **Helps:** 6 workers in each arm: the wood pickaxe, wood sword, stone
+  pickaxe, place_plant and collect_sapling in both, plus defeat_skeleton
+  (BC+RL) or place_furnace (scratch).
+- **Hurts:** only defeat_zombie in the scratch arm (25 → 4), which also
+  drops on the fixture (20 → 4). The BC-initialised zombie worker does not
+  drop. Our guess, not checked: the manager calls defeat_zombie at night,
+  surrounded, and PPO from scratch never finds the reward there.
+- **Costs on the fixture:** 3 workers, all in the scratch arm. BC+RL has
+  none, so the BC prior also keeps the old competence.
+- **Not fixed:** collect_iron (34 / 120 against 120 scripted) and collect_coal
+  (93) do not move. Their gap is search, not where they start, so it belongs
+  to fix 2 (map encoding).
+
+## Level 2: the scripted manager over each worker set
+
+40 lives × env seeds 0-2. The #6 nets were re-evaluated in the same run,
+paired by world, 95% bootstrap CI over worlds within seed.
+
+| workers | achievements / life | mean | new − old [95% CI] | make_wood_pickaxe | make_wood_sword | collect_stone | place_furnace | make_stone_pickaxe | collect_coal | collect_iron |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BC+RL, #6 | 7 [5, 9] | 7.0 | | 54% | 29% | 28% | 7% | 9% | 9% | 2% |
+| BC+RL, manager starts | **10 [8, 12]** | 9.6 | **+2.6 [+1.9, +3.3]** | 84% | 81% | 62% | 27% | 32% | 22% | 4% |
+| scratch, #6 | 6 [4, 7] | 5.6 | | 32% | 14% | 11% | 1% | 2% | 1% | 0% |
+| scratch, manager starts | **8 [5, 10]** | 7.4 | **+1.7 [+1.1, +2.3]** | 73% | 60% | 32% | 7% | 9% | 12% | 0% |
+| scripted workers | 16 [15, 16] | 15.0 | | 99% | | | | | | |
+
+**Gain** in both arms by the rule (CI above 0). The re-run #6 rows match
+#11 (54% and 7.0 for BC+RL; 32% vs 29% and 5.6 for scratch). The BC prior's
+lead over scratch grows from +1.4 to +2.2 achievements per life.
+
+## What was learned
+
+- **The workers were failing on where they started, not on what they
+  knew.** The same budget, data and network, trained from manager starts,
+  lifts the whole agent from 7 to 10 achievements per life. That puts
+  learned OaK above the final DQN checkpoint (7 [6, 8]) for the first time.
+- **The fixture was narrower than it looked.** "Table 2-5 cells away" was
+  always 2 in practice, so the nets learned one distance. Any evaluation
+  fixture should be checked for how much of the state it actually varies.
+- **What is left is search and fights.** Between the new BC+RL agent and the
+  scripted one, the biggest worker-level gaps are collect_iron (34 vs 120),
+  make_stone_pickaxe (58 vs 120),
+  defeat_skeleton (40 vs 116) and defeat_zombie (42 vs 90). Those are the
+  workers the scripted versions solve with the remembered map, which is fix 2.

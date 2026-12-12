@@ -97,17 +97,22 @@ Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
 |---|---|
 | scripted OaK (hand-written workers, tech-tree manager, no reward) | 16 [15, 16] |
 | learned manager over scripted workers, 1M PPO steps on achievement reward | 15 [14, 15] (flat) / 15 [14, 16] (with survival rules) |
+| learned OaK, behaviour-cloned + PPO workers trained from manager start states | 10 [8, 12] |
+| learned OaK, PPO-from-scratch workers trained from manager start states | 8 [5, 10] |
 | DQN extrinsic, 1M steps (from the dataset) | 7 [6, 8] |
-| learned OaK, behaviour-cloned + PPO workers | 6 [5, 9] |
+| learned OaK, behaviour-cloned + PPO workers trained from the fixture (#6) | 7 [5, 9] |
 | adults, per episode / whole session | 5 [4, 7] / 12 [11, 14] |
-| learned OaK, PPO-from-scratch workers | 5 [4, 6] |
+| learned OaK, PPO-from-scratch workers trained from the fixture (#6) | 6 [4, 7] |
 
 - **Q1 benchmark:** done for scripted OaK, learned workers and a learned
   manager. The options structure with scripted workers beats everything. A
   manager learned from achievement reward in the DQN's 1M steps gets within
   0.5-1.3 achievements of the hand-ordered one
   ([learning/learned_manager](learning/learned_manager/README.md)). With
-  learned workers the agent is at the DQN and human-per-episode level.
+  learned workers trained from the states where the manager calls them, the
+  agent gets 10 achievements per life, above DQN. Trained from a fixed
+  fixture, the same workers get 7
+  ([learning/bc_workers](learning/bc_workers/README.md#start-states-from-the-manager-12-fix-1-2026-12-12)).
 - **Q2 human priors:** method 1 done. Cloning workers from human play speeds
   6 of 16 workers, raises 2 ceilings (eat_cow, defeat_zombie), lowers none,
   and adds one achievement per life
@@ -138,8 +143,8 @@ Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
   empowerment grows) come from the scores themselves: an
   achievement-trained agent shows them too
   ([objectives](learning/learned_manager/README.md#the-managers-objective-9-q4-experiment-2-2026-12-11)).
-- **Next:** learned workers that work from the states the manager calls them
-  in ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12)), the
+- **Next:** a map encoding for the learned workers, for search and fights
+  ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12), fix 2), the
   children's goal utterances as manager labels (#9, experiment 3), and Q2
   method 3.
 

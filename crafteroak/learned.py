@@ -8,7 +8,9 @@ of ``imitation.game_obs``: the same thing behaviour cloning sees in the logs.
 - ``WorkerEnv``: one worker's option as an RL episode. It starts from a saved
   world, applies the eval fixture (``workers.fixture``), holds vitals, gives
   reward 1 on the worker's own ``success`` and 0 otherwise, and ends on any
-  exit (success, dead, budget, precondition). No other reward.
+  exit (success, dead, budget, precondition). No other reward. With
+  ``starts`` (#12) it starts instead from states where the scripted manager
+  called the worker (``starts.collect``), with no fixture.
 - ``ppo``: PPO on a ``WorkerEnv``; returns every training episode's outcome
   for learning curves.
 - ``LearnedWorker``: drop-in for a scripted worker in ``workers.run`` (and
@@ -179,8 +181,9 @@ class WorkerEnv:
     """One worker's option as an RL episode, from a pool of saved worlds."""
 
     def __init__(self, name: str, pool: list[bytes], seed: int = 0, reseed: bool = True,
-                 memory: bool = False):
+                 memory: bool = False, starts: list[bytes] | None = None):
         self.name, self.pool, self.reseed, self.memory = name, pool, reseed, memory
+        self.starts = starts
         self.rng = np.random.default_rng(seed)
         self.base = make_workers(seed)[name]
         self.mask = self.base.mask
@@ -191,12 +194,17 @@ class WorkerEnv:
     def reset(self, index: int | None = None) -> torch.Tensor:
         """Load world ``index`` (default: random) and start the option there."""
         for _ in range(100):
-            i = int(self.rng.integers(len(self.pool))) if index is None else index
-            env = pickle.loads(self.pool[i])
-            if self.reseed:   # same world, fresh creatures and despawns
-                env._world.random = np.random.RandomState(int(self.rng.integers(2 ** 31 - 1)))
-            self.g.attach(env)
-            fixture(self.g, self.name)
+            if self.starts is not None:   # #12: where the scripted manager called it
+                from .starts import restore
+                i = int(self.rng.integers(len(self.starts))) if index is None else index
+                restore(self.g, self.starts[i], self.rng if self.reseed else None)
+            else:
+                i = int(self.rng.integers(len(self.pool))) if index is None else index
+                env = pickle.loads(self.pool[i])
+                if self.reseed:   # same world, fresh creatures and despawns
+                    env._world.random = np.random.RandomState(int(self.rng.integers(2 ** 31 - 1)))
+                self.g.attach(env)
+                fixture(self.g, self.name)
             if self.base.start(self.g) is None:
                 self.steps = 0
                 return obs_tensor(self.g, self.memory)[0]
@@ -297,16 +305,20 @@ def ppo(net: Policy, make_env: Callable[[int], WorkerEnv], total_steps: int, see
 
 
 def evaluate(net: Policy | None, name: str, pool: list[bytes], seed: int = 0,
-             greedy: bool = False, idle: bool = False) -> dict:
+             greedy: bool = False, idle: bool = False, starts: list[bytes] | None = None) -> dict:
     """Run worker ``name`` once per pool world (no reseed: every arm sees the
-    same worlds and creature RNG). ``net=None`` runs the scripted worker."""
+    same worlds and creature RNG). ``net=None`` runs the scripted worker.
+    With ``starts`` (#12), once per saved manager start state instead."""
+    from .starts import restore
     from .workers import run
     we = WorkerEnv(name, pool, seed, reseed=False)
     out, counts = [], collections.Counter()
-    for i in range(len(pool)):
-        env = pickle.loads(pool[i])
-        we.g.attach(env)
-        fixture(we.g, name)
+    for i in range(len(pool) if starts is None else len(starts)):
+        if starts is None:
+            we.g.attach(pickle.loads(pool[i]))
+            fixture(we.g, name)
+        else:
+            restore(we.g, starts[i])
         base = make_workers(seed * 1000 + i)[name]
         w = base if net is None else LearnedWorker(base, net, seed=seed * 1000 + i, greedy=greedy, idle=idle)
         status, steps = run(we.g, w, hook=we.hook)

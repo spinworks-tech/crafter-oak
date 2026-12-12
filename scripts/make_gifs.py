@@ -4,7 +4,7 @@ Two sources: recorded episodes (runs/rec, the human dataset), upscaled from
 64x64, and live worker runs on the evaluation worlds, rendered at full size.
 Every clip is one example; captions carry the aggregate numbers.
 
-    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior manager groups]
+    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior manager groups objectives mstart]
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ import crafter  # noqa: E402
 from crafteroak.data import ACHIEVEMENTS, STOCK_ACTIONS  # noqa: E402
 from crafteroak.imitation import obs_dim  # noqa: E402
 from crafteroak.learned import LearnedWorker, Policy, WorkerEnv  # noqa: E402
+from crafteroak.starts import restore  # noqa: E402
 from crafteroak.workers import fixture, make_workers, run  # noqa: E402
 
 OUT = Path('docs/media')
@@ -304,11 +305,17 @@ def _render(env) -> np.ndarray:
     return crafter.Env.render(env)
 
 
-def live(name: str, net_path: Path | None, world: bytes, seed: int) -> tuple[list[np.ndarray], str, int]:
+def live(name: str, net_path: Path | None, world: bytes, seed: int,
+         start: bytes | None = None) -> tuple[list[np.ndarray], str, int]:
+    """One worker run from the fixture on ``world``, or from a saved manager
+    start state (#12) when ``start`` is given."""
     we = WorkerEnv(name, [world], seed, reseed=False)
-    env = pickle.loads(world)
-    we.g.attach(env)
-    fixture(we.g, name)
+    if start is None:
+        we.g.attach(pickle.loads(world))
+        fixture(we.g, name)
+    else:
+        restore(we.g, start)
+    env = we.g.env
     base = make_workers(seed)[name]
     if net_path is None:
         w = base
@@ -326,12 +333,15 @@ def live(name: str, net_path: Path | None, world: bytes, seed: int) -> tuple[lis
     return frames, status, steps
 
 
-def duel(name: str, a: tuple[str, Path], b: tuple[str, Path], out: str, want) -> None:
-    """Pick the first eval world where ``want(result_a, result_b)`` holds, render both."""
+def duel(name: str, a: tuple[str, Path], b: tuple[str, Path], out: str, want, starts: bool = False) -> None:
+    """Pick the first eval world (or, with ``starts``, the first saved manager
+    start of seed 0) where ``want(result_a, result_b)`` holds, render both."""
     pool = pickle.load(open('runs/imitation/worlds_eval_s0.pkl', 'rb'))
-    for i, world in enumerate(pool):
-        ra = live(name, a[1], world, 1000 + i)
-        rb = live(name, b[1], world, 1000 + i)
+    blobs = pickle.load(open('runs/imitation/starts_eval_s0.pkl', 'rb'))[name] if starts else [None] * len(pool)
+    for i, blob in enumerate(blobs):
+        world = pool[i % len(pool)]
+        ra = live(name, a[1], world, 1000 + i, blob)
+        rb = live(name, b[1], world, 1000 + i, blob)
         if want(ra, rb):
             break
     else:
@@ -379,6 +389,11 @@ def main() -> None:
         duel('eat_cow', ('reactive', rl / 'scratch/eat_cow_s0.pt'), ('with memory', rlm / 'scratch/eat_cow_s0.pt'),
              'cow_memory_collapse.gif',
              lambda a, b: a[1] == 'success' and a[2] < 80 and b[1] != 'success')
+    if 'mstart' in which:
+        duel('make_wood_pickaxe', ('trained on fixture', rl / 'bc/make_wood_pickaxe_s0.pt'),
+             ('trained on manager starts', Path('runs/imitation/rl_mstart/bc/make_wood_pickaxe_s0.pt')),
+             'mstart_wood_pickaxe.gif',
+             lambda a, b: b[1] == 'success' and b[2] == 1 and a[1] == 'budget', starts=True)
 
 
 if __name__ == '__main__':

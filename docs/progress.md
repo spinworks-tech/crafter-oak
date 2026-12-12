@@ -4,17 +4,52 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
-## Where things stand (2026-12-11)
+## Where things stand (2026-12-12)
 
 | question | status | headline |
 |---|---|---|
-| Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 6 (BC + RL) / 5 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
+| Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 10 (BC + RL, trained from manager starts; 7 with #6's fixture-trained workers) / 8 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
 | Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7) and as the learned manager's start (#15); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as a fixed goal order costs 1.1-1.3 per life; a manager cloned on human choices gets a learned manager to 10 achievements 40% sooner, same final score, and keeping it close (KL) costs 1.6 |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
 Done: #1-#8, #10, #11, #15. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
-(learned workers under the manager), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+(learned workers under the manager: fix 1 done, fix 2 next), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-12 — Learned workers from manager start states ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12), fix 1)
+
+**Built.**
+- [`crafteroak/starts.py`](../crafteroak/starts.py): play the scripted
+  manager and save the game (env, remembered map, step count) whenever an
+  option starts. 728-1,035 training states per worker from the 256
+  training worlds, and 40 per worker per seed on the evaluation worlds.
+- `WorkerEnv(starts=...)` and `evaluate(starts=...)`; `run.py starts`,
+  `run.py rl --starts manager`, `run.py mstarts`;
+  [`mstart.py`](../learning/bc_workers/mstart.py) for the verdict tables.
+
+**Numbers.** Same budget as #6 (300k PPO steps × 16 workers × 3 seeds), only
+the start states change. The whole agent is the scripted manager, 40 lives × 3
+seeds, with the old workers re-run in the same process so the comparison is
+paired by world.
+
+| workers | achievements / life | new − old [95% CI] | reach make_wood_pickaxe | reach make_stone_pickaxe |
+|---|---|---|---|---|
+| BC + RL, #6 (fixture) | 7 [5, 9] | | 54% | 9% |
+| BC + RL, manager starts | **10 [8, 12]** | **+2.6 [+1.9, +3.3]** | 84% | 32% |
+| scratch, #6 (fixture) | 6 [4, 7] | | 32% | 2% |
+| scratch, manager starts | 8 [5, 10] | +1.7 [+1.1, +2.3] | 73% | 9% |
+| scripted workers | 16 [15, 16] | | 99% | |
+
+Per worker, on the 120 manager starts: wood pickaxe 67 → 110 and sword
+54 → 112 (BC + RL); 6 workers improve in each arm, and one gets worse
+(scratch defeat_zombie, 25 → 4). collect_iron (34) and collect_coal (93) do not move.
+
+**Learned.** The fixture always put the table exactly 2 cells away. Under
+the manager it is adjacent in 56% of calls, and the fixture-trained net
+steps out of range before pressing the recipe. With learned workers, OaK is
+now above the final DQN checkpoint (7 [6, 8]). What remains is search and
+fights (iron, stone, skeletons, zombies), which is fix 2: the map encoding.
+Details: [learning/bc_workers](../learning/bc_workers/README.md#start-states-from-the-manager-12-fix-1-2026-12-12).
 
 ## 2026-12-11 — The manager's objective, Q4 ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9), experiment 2)
 

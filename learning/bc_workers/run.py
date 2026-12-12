@@ -8,6 +8,10 @@
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc --group child --modes keep drop \
         --workers collect_wood ...   # #9: per group, adults matched to the children's segment count
     .venv/bin/python learning/bc_workers/run.py report
+    # #12: start states where the scripted manager calls each worker
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py starts
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --mode drop --starts manager
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py mstarts   # old nets on manager starts
 
 Needs ``runs/imitation/segments.npz`` (``imitation.build_dataset``). Nets and
 per-job outputs go to ``runs/imitation/``; summaries to ``results/*.json`` here.
@@ -84,6 +88,45 @@ def cmd_worlds(a) -> None:
     (RUNS / 'worlds_train.pkl').write_bytes(pickle.dumps([w for r in res[len(SEEDS):] for w in r]))
 
 
+def _collect(args) -> dict:
+    from crafteroak.starts import collect
+    pool, episodes, seed, cap = args
+    return collect(pool, episodes, seed=seed, cap=cap)
+
+
+def cmd_starts(a) -> None:
+    """#12: start states of every worker under the scripted manager.
+    Training: 1,024 lives over the 256 training worlds (4 each, fresh
+    creatures), at most 1,024 states per worker, split evenly over the jobs.
+    Evaluation: 2 lives on each of the 40 worlds of seed s, at most 40 per
+    worker, in ``starts_eval_s{s}.pkl``."""
+    train = pickle.loads((RUNS / 'worlds_train.pkl').read_bytes())
+    jobs = [(train[k::a.jobs], 4 * len(train[k::a.jobs]), 500 + k, -(-1024 // a.jobs))
+            for k in range(a.jobs)]
+    jobs += [(eval_pool(s), 80, 100 + s, 40) for s in SEEDS]
+    with Pool(a.jobs) as p:
+        res = p.map(_collect, jobs, chunksize=1)
+    merged = collections.defaultdict(list)
+    for r in res[:a.jobs]:
+        for k, v in r.items():
+            merged[k] += v
+    (RUNS / 'starts_train.pkl').write_bytes(pickle.dumps(dict(merged)))
+    for s, r in zip(SEEDS, res[a.jobs:]):
+        (RUNS / f'starts_eval_s{s}.pkl').write_bytes(pickle.dumps(r))
+    print('train', {k: len(v) for k, v in merged.items()})
+    for s, r in zip(SEEDS, res[a.jobs:]):
+        print(f'eval s{s}', {k: len(v) for k, v in r.items()})
+
+
+def eval_starts(seed: int) -> dict[str, list[bytes]]:
+    return pickle.loads((RUNS / f'starts_eval_s{seed}.pkl').read_bytes())
+
+
+def _ssfx(starts: str) -> str:
+    """Suffix for nets and results trained from manager start states (#12)."""
+    return '' if starts == 'fixture' else '_mstart'
+
+
 # -- BC -----------------------------------------------------------------------
 
 def _gsfx(group: str | None) -> str:
@@ -152,33 +195,41 @@ def cmd_bc(a) -> None:
 # -- RL -----------------------------------------------------------------------
 
 def rl_job(args) -> dict:
-    name, arm, seed, mode, steps, memory = args
+    name, arm, seed, mode, steps, memory, starts = args
     torch = _torch()
     from crafteroak.learned import Policy, WorkerEnv, evaluate, ppo
     train = pickle.loads((RUNS / 'worlds_train.pkl').read_bytes())
+    tstarts = pickle.loads((RUNS / 'starts_train.pkl').read_bytes())[name] if starts == 'manager' else None
+    mstarts = eval_starts(seed).get(name, []) if starts == 'manager' else None
     torch.manual_seed(1000 + seed)
     net = Policy(memory=memory)
     if arm == 'bc':
         net.load_state_dict(torch.load(RUNS / f'bc{_sfx(memory)}' / mode / f'{name}_s{seed}.pt'))
     pool = eval_pool(seed)
     start = summarise(evaluate(net, name, pool, seed))
-    episodes = ppo(net, lambda s: WorkerEnv(name, train, s, memory=memory), steps, seed=seed)
-    path = RUNS / f'rl{_sfx(memory)}' / arm / f'{name}_s{seed}.pt'
+    extra = {}
+    if mstarts is not None:
+        extra['mstart_start'] = summarise(evaluate(net, name, pool, seed, starts=mstarts))
+    episodes = ppo(net, lambda s: WorkerEnv(name, train, s, memory=memory, starts=tstarts), steps, seed=seed)
+    path = RUNS / f'rl{_sfx(memory)}{_ssfx(starts)}' / arm / f'{name}_s{seed}.pt'
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(net.state_dict(), path)
     ev = evaluate(net, name, pool, seed)
-    return dict(worker=name, arm=arm, seed=seed, mode=mode, memory=memory, budget=steps, start=start,
-                curve=[(t, s == 'success', n) for t, s, n in episodes],
-                actions=ev['actions'], **summarise(ev))
+    if mstarts is not None:
+        extra['mstart'] = summarise(evaluate(net, name, pool, seed, starts=mstarts))
+    return dict(worker=name, arm=arm, seed=seed, mode=mode, memory=memory, starts=starts, budget=steps,
+                start=start, curve=[(t, s == 'success', n) for t, s, n in episodes],
+                actions=ev['actions'], **summarise(ev), **extra)
 
 
 def cmd_rl(a) -> None:
     HERE.mkdir(exist_ok=True)
     names = a.workers or worker_names()
     slow = {'collect_iron', 'defeat_zombie', 'defeat_skeleton', 'wake_up', 'collect_coal'}
-    jobs = [(n, arm, s, a.mode, a.steps, a.memory) for n in names for arm in ('bc', 'scratch') for s in SEEDS]
+    jobs = [(n, arm, s, a.mode, a.steps, a.memory, a.starts) for n in names for arm in ('bc', 'scratch')
+            for s in SEEDS]
     jobs.sort(key=lambda j: j[0] not in slow)
-    out = HERE / f'rl{_sfx(a.memory)}.json'
+    out = HERE / f'rl{_sfx(a.memory)}{_ssfx(a.starts)}.json'
     res = json.loads(out.read_text()) if out.exists() and a.workers else []
     keep = [r for r in res if r['worker'] not in names]
     with Pool(a.jobs) as p:
@@ -186,8 +237,30 @@ def cmd_rl(a) -> None:
         for r in p.imap_unordered(rl_job, jobs, chunksize=1):
             new.append(r)
             print(r['worker'], r['arm'], r['seed'], f"{r['start']['success']}->{r['success']}/{r['n']}", flush=True)
-    (RUNS / f'rl_raw{_sfx(a.memory)}.json').write_text(json.dumps(keep + new))
+    (RUNS / f'rl_raw{_sfx(a.memory)}{_ssfx(a.starts)}.json').write_text(json.dumps(keep + new))
     out.write_text(json.dumps([compact(r) for r in keep + new]))
+
+
+def mstart_job(args) -> dict:
+    """#12: an existing net (or the scripted worker) on the manager start states."""
+    name, which, seed = args
+    torch = _torch()
+    from crafteroak.learned import Policy, evaluate
+    net = None
+    if which != 'scripted':
+        net = Policy()
+        net.load_state_dict(torch.load(RUNS / which / f'{name}_s{seed}.pt'))
+    ev = evaluate(net, name, eval_pool(seed), seed, starts=eval_starts(seed).get(name, []))
+    return dict(worker=name, which=which, seed=seed, **summarise(ev))
+
+
+def cmd_mstarts(a) -> None:
+    """Scripted workers, BC-only (drop) and the #6 RL nets on the manager start states."""
+    names = a.workers or worker_names()
+    jobs = [(n, w, s) for n in names for w in ('scripted', 'bc/drop', 'rl/bc', 'rl/scratch') for s in SEEDS]
+    with Pool(a.jobs) as p:
+        res = p.map(mstart_job, jobs, chunksize=1)
+    (HERE / 'mstarts_old.json').write_text(json.dumps(res, indent=1))
 
 
 def compact(r: dict) -> dict:
@@ -378,7 +451,7 @@ def q2_tables(rl: list[dict], names: list[str], sc_by: dict, rate, label: str) -
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument('stage', choices=['worlds', 'bc', 'rl', 'report'])
+    ap.add_argument('stage', choices=['worlds', 'starts', 'bc', 'rl', 'mstarts', 'report'])
     ap.add_argument('--jobs', type=int, default=15)
     ap.add_argument('--workers', nargs='*')
     ap.add_argument('--mode', default='drop', choices=MODES)
@@ -387,9 +460,12 @@ def main() -> None:
     ap.add_argument('--modes', nargs='+', default=list(MODES), choices=MODES, help='noop treatments for bc')
     ap.add_argument('--group', choices=('adult', 'child'),
                     help='bc on one group only (#9); adult data is subsampled to the children\'s segment count')
+    ap.add_argument('--starts', choices=('fixture', 'manager'), default='fixture',
+                    help='rl: train from the fixture (#6) or from scripted-manager start states (#12)')
     a = ap.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', '')
-    {'worlds': cmd_worlds, 'bc': cmd_bc, 'rl': cmd_rl, 'report': cmd_report}[a.stage](a)
+    {'worlds': cmd_worlds, 'starts': cmd_starts, 'bc': cmd_bc, 'rl': cmd_rl, 'mstarts': cmd_mstarts,
+     'report': cmd_report}[a.stage](a)
 
 
 if __name__ == '__main__':
