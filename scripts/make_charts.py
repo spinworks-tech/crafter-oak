@@ -120,8 +120,7 @@ def exploration_metrics():
         ax.set_xlim(0, max(vals) * 1.18)
         style(ax)
     axes[0].set_yticks(list(y), groups)
-    fig.suptitle('The paper\'s exploration scores, per participant medians — '
-                 'humans dominate one score only: information gain',
+    fig.suptitle('Exploration scores per group, per-participant medians (#4)',
                  x=0.01, ha='left', fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
     save(fig, 'exploration_metrics.png')
@@ -148,7 +147,7 @@ def behaviour_profile():
         ax.set_xlim(0, max(vals) * 1.2)
         style(ax)
     axes[0].set_yticks(list(y), groups)
-    fig.suptitle('How each group spends a life (Q3 profiles): humans idle, agents sleep and fumble',
+    fig.suptitle('Behaviour profiles per group (#5)',
                  x=0.01, ha='left', fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.88))
     save(fig, 'behaviour_profile.png')
@@ -219,7 +218,7 @@ def mstart_gain():
         ax.set_ylim(-0.6, len(rows) - 0.25)
         ax.set_title(title, loc='left', fontsize=9.5)
         style(ax)
-    fig.suptitle('#12: retrain the same workers from the states the manager calls them in',
+    fig.suptitle('Workers retrained from manager-visited start states (#12)',
                  x=0.01, ha='left', fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.86))
     save(fig, 'mstart_gain.png')
@@ -253,7 +252,7 @@ def humanness_vs_score():
     ax.set_ylim(0, 17.5)
     ax.set_xlabel('opening distance to adults (TV of first 3 unlocks) — more human-like →')
     ax.set_ylabel('achievements per life')
-    ax.set_title('The humanness–score frontier: no agent yet has both', loc='left', fontsize=11)
+    ax.set_title('Achievements per life vs opening distance to adults', loc='left', fontsize=11)
     ax.grid(axis='both', color=GRID, linewidth=0.8)
     for s in ('top', 'right'):
         ax.spines[s].set_visible(False)
@@ -283,7 +282,7 @@ def idle_transfer():
     ax.set_xlim(33, 48)
     ax.set_ylim(-0.5, 1.75)
     ax.set_xlabel('share of steps idle (noop)')
-    ax.set_title('Cloning carries the child idle gap over, to the point (#9)', loc='left', fontsize=11)
+    ax.set_title('Idle share by data group: humans and cloned agents (#9)', loc='left', fontsize=11)
     style(ax)
     save(fig, 'idle_transfer.png')
 

@@ -4,36 +4,41 @@
 [#2](https://github.com/spinworks-tech/crafter-oak/issues/2) ·
 [← groundwork](02-groundwork.md) · [learned workers →](04-learned-workers.md)*
 
-Before learning anything, establish the ceiling: what do options plus full
-game knowledge buy? Both levels hand-written.
+Before any learning, this chapter establishes the reference point: the
+score of the options structure with full game knowledge, both levels
+hand-written.
 
 ## Sixteen workers (#1)
 
-[`crafteroak/workers.py`](../../crafteroak/workers.py): one option per
-reachable achievement. Each terminates when its own achievement counter
-rises, or exits on dead / budget / precondition / stuck. Crafting actions are
-masked everywhere except their own option; `noop` is masked everywhere. The
-policy plans on a map *remembered from the 9×7 view* — it sees only what a
-human sees, no global-map cheating.
+[`crafteroak/workers.py`](../../crafteroak/workers.py) implements one
+option per reachable achievement. Each terminates when its own achievement
+counter rises, or exits on dead, budget, precondition or stuck. Crafting
+actions are masked everywhere except in their own option; `noop` is masked
+everywhere. The policy plans on a map remembered from the 9×7 view, not on
+the global semantic map, so its information is limited to what a human
+player sees.
 
-Evaluated in isolation with vitals held (survival is the manager's job), 14
-of 16 workers succeed in 100+ of 120 runs; the hardest are `wake_up` (102)
-and `defeat_zombie` (100). Lessons that shaped everything after:
+Evaluated in isolation with vitals held (survival is the manager's
+responsibility), 14 of 16 workers succeed in at least 100 of 120 runs; the
+weakest are `wake_up` (102) and `defeat_zombie` (100). Two observations
+from this stage shaped the later design:
 
-- **Sleeping is the dangerous option.** A sleeping player takes 7 damage per
-  zombie hit and wakes only when hurt. Sleeping on the spot killed 3 of 5;
-  walking to a dead end first raised success to ~85%. With no `place_stone`
-  you cannot wall yourself in, so *when and where* to sleep is a manager
-  decision, not a worker one.
-- Zombies are scarce by day, so `defeat_zombie` is mostly waiting for night.
+- **Sleep placement is a manager-level decision.** A sleeping player takes
+  7 damage per zombie hit and wakes only when hurt. Sleeping in place
+  killed 3 of 5 in a first check; walking to a dead end first raised
+  success to about 85%. Without `place_stone` the agent cannot wall itself
+  in, so when and where to sleep cannot be decided inside the option.
+- Zombies are scarce by day, so `defeat_zombie` consists mostly of waiting
+  for night (q3 at 317 steps; 12 of 120 runs exhaust their budget).
 
 ## The tech-tree manager (#2)
 
-[`crafteroak/manager.py`](../../crafteroak/manager.py) walks the tech tree in
-dependency order, refills vitals early, fights zombies that come close, and
-sleeps once by day. The key design lesson: **choosing and preempting must be
-one rule** — with two rules, two low vitals interrupt each other forever, and
-half the first test episodes starved exactly that way.
+[`crafteroak/manager.py`](../../crafteroak/manager.py) walks the tech tree
+in dependency order, refills vitals early, fights zombies that approach,
+and sleeps once per day. A design constraint found early: goal selection
+and preemption must be a single rule. With two separate rules, two low
+vitals interrupt each other indefinitely; half of the first test episodes
+starved this way.
 
 ## The first Q1 row
 
@@ -47,33 +52,35 @@ half the first test episodes starved exactly that way.
 
 ![Scripted OaK unlocking all 16](../media/scripted_oak_16.gif)
 
-*How to read this clip: one median-length scripted-OaK life, start to
-finish. The title counts unlocks (`N/22`); the yellow line names each new
-achievement as it lands. Watch the phases: wood and tools in the first
-seconds, then stone, then the furnace, then the night fights and the coal
-and iron tunnels — the tech tree walked in dependency order.*
+*Clip: one median-length scripted-OaK life, start to finish. The title
+counts unlocks (`N/22`); the caption line names each new achievement.
+The phases are visible in order: wood and tools, stone, furnace, night
+fights, then the coal and iron tunnels.*
 
-The ceiling is the option set, not the manager: 16 of the 17 achievements
-this env allows (`eat_plant` has no worker), median episode 598 steps.
-Remaining deaths are mostly skeleton arrows in tunnels while chasing the last
-goal.
+The ceiling is the option set, not the manager: the agent reaches 16 of
+the 17 achievements this environment allows (`eat_plant` has no worker),
+with a median episode of 598 steps. Remaining deaths are mostly skeleton
+arrows in tunnels during the last goals.
 
-## How human does it look? Not very.
+## Behavioural comparison
 
-On the exploration metrics (chapter 2's ruler), scripted OaK has adult-level
-entropy (4.95) and *twice* adult empowerment (570) — but information gain at
-the DQN level (0.16, humans 0.41). It never tries an action it knows does
-nothing, and trying such actions is precisely what that score rewards in
-humans. Its unlock *opening* is more adult than adults are to each other
-(TV 0.55 vs 0.62), because it plays the modal human opening every time —
-a first warning that "closest to the human average" and "human-like" are not
-the same thing. Nothing else in its profile looks human: 0% idle, 20% asleep,
-and it dies to arrows, not zombies.
+On the chapter 2 measures, scripted OaK is not human-like. It has
+adult-level entropy (4.95) and twice adult empowerment (570), but
+information gain at the DQN level (0.16, against 0.41 for humans): it does
+not try actions whose outcome it already knows, and such actions are what
+the score rewards in humans. Its unlock opening is closer to the adult
+average than adults are to each other (TV 0.55 vs 0.62), because it plays
+the modal human opening every time; a population that varies, as humans
+do, scores worse on such a measure than a fixed policy. The rest of its
+profile is far from human: 0% idle, 20% asleep, and it dies to arrows
+rather than zombies.
 
-Two caveats stated up front: the workers encode the rules while humans had no
-instructions, so this row is an upper reference, not a learning result; and
-the env itself bit us twice (crafting silently fails on the map's top/left
-edge; same-seed runs differ across processes).
+Two caveats apply. The workers encode the game's rules while the humans
+had no instructions, so this row is an upper reference, not a learning
+result. Two environment defects were also found at this stage: crafting
+silently fails on the map's top and left edges (`World.nearby` slices from
+−1), and runs of the same seed differ across processes.
 
-Now take the game knowledge away: can the workers be *learned*, and does
-human data help? [Chapter 4](04-learned-workers.md).
+The next chapter removes the game knowledge at the worker level: can the
+workers be learned, and does human data help?
+[Chapter 4](04-learned-workers.md).

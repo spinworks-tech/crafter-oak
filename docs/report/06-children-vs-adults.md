@@ -1,46 +1,46 @@
-# 6. Children vs adults: where the difference actually lives
+# 6. Children vs adults: locating the difference
 
 *2026-12-11 · issue [#9](https://github.com/spinworks-tech/crafter-oak/issues/9),
 experiments 1 and 2 ·
 [← the manager](05-manager-and-priors.md) · [findings →](07-findings.md)*
 
-The paper's human result: adults out-explore children. Q4 asks whether an
-agent can be steered to either profile — and in trying, where the difference
-between the groups actually lives. The options architecture turns out to be
-the right instrument, because it splits *what to do next* (manager) from
-*how it gets done* (workers), and the two levels give opposite answers.
+The paper's human result is that adults out-explore children. Q4 asks
+whether an agent can be steered to either profile, and, through the
+attempt, where the difference between the groups lies. The options
+architecture separates goal selection (manager) from execution (workers),
+and the two levels give different answers.
 
-## Experiment 1a: clone the manager per group
+## Experiment 1a: the manager cloned per group
 
-The #15 recipe, run on the 3,586 children's choices. If children choose
-goals differently, the child-cloned manager should play shallower, die
-sooner, open differently.
+The #15 procedure applied to the 3,586 children's choices. If children
+selected goals differently, a child-cloned manager should play shallower,
+die sooner, and open differently. It does not: the child clone loses only
+0.5 achievements per life (CI [−1.2, 0.1]; the human gap is −1.6), opens
+like an adult, and reproduces 1 of 6 human gaps. The sharpest test is
+cross-scoring: an adult clone predicts held-out children's choices at
+least as well as a child clone does (−1.03 vs −1.05 nats per choice, with
+matched data).
 
-It doesn't. The child clone loses only 0.5 achievements per life (humans:
-−1.6), opens like an adult, and reproduces 1 of 6 human gaps. The sharpest
-test is cross-scoring: **an adult clone predicts held-out children's choices
-at least as well as a child clone does** (−1.03 vs −1.05 nats, data matched).
-
-> **Children choose like adults.** Their different mix of choices comes from
-> the different states they reach, not from different preferences.
+Children therefore choose like adults. Their different mix of choices
+derives from the states they reach, not from different preferences.
 
 ![Child clone vs adult clone](../media/clone_child_vs_adult.gif)
 
-*How to read this clip: the same world, whole lives, manager cloned on
-children (left) vs on adults (right), no RL. A typical pair: same opening,
-nearly the same unlock count, one achievement apart at death. If children
-chose differently, these two panels would diverge — they don't.*
+*Clip: the same world, whole lives, manager cloned on children (left) vs
+on adults (right), no RL. A typical pair: same opening, one achievement
+apart at death. If children selected goals differently, the panels would
+diverge; they do not.*
 
-And PPO doesn't care either: starting from the child clone reaches the same
-final score at the same speed.
+RL is also indifferent to the group: PPO from the child clone reaches the
+same final score at the same speed as from the adult clone.
 
-## Experiment 1b: clone the workers per group
+## Experiment 1b: the workers cloned per group
 
-So the difference must be execution. In the human logs, children take 1.25×
-the steps per wood — but only 1.10× counting *active* steps. Most of the
-child slowdown is idling. Clone the workers per group **with the idles
-kept** (the worker may press `noop`), adults subsampled to the children's
-data size:
+The difference must then be in execution. In the human logs, children
+take 1.25× the steps per wood, but only 1.10× counting active steps;
+most of the slowdown is idling. Workers were cloned per group with the
+idles kept (the worker may press `noop`), adults subsampled to the
+children's data size:
 
 | | humans: children − adults | both levels cloned per group |
 |---|---|---|
@@ -50,28 +50,33 @@ data size:
 
 ![Idle share, child-cloned vs adult-cloned agent](../media/both_child_vs_adult_idle.gif)
 
-*How to read this clip: manager and workers both cloned per group, idles
-kept, same world. The yellow line is a running count of the share of steps
-spent idle — watch the left (child-data) number sit ~5 points above the
-right throughout the life, the same gap the humans show.*
+*Clip: manager and workers both cloned per group, idles kept, same
+world. The caption line is a running count of the share of steps spent
+idle; the left (child-data) figure stays about 5 points above the right
+throughout the life, matching the human gap.*
 
 ![Idle share: the human adult→child gap next to the cloned agents'](../media/charts/idle_transfer.png)
 
-*The aggregate behind the clip: the arrows are the adult-data → child-data
-shift, for humans (orange) and for the fully cloned agents (aqua). The two
-arrows are almost the same arrow.*
+*Figure: the adult-data → child-data shift in idle share, for humans
+(orange) and for the fully cloned agents (aqua). The two shifts are
+nearly identical.*
 
-**Idling is the child signature that cloning transfers, at the human level.**
-But it is not the mechanism of shallowness: the idling agent climbs just as
-fast per 100 steps and lives just as long. Neither cloned level reproduces
-the children's lower depth or shorter lives from matched data — whatever
-makes a child shallower is not in the choice stream and not in the idling.
+Idling is the component of the child signature that cloning transfers,
+and it transfers at the human magnitude. It does not explain the
+shallowness: achievement rises per 100 steps and life length are
+unchanged by the extra idling, and lives end the same way. Neither cloned
+level reproduces the children's lower depth or shorter lives from matched
+data; whatever produces those is in neither the choice stream nor the
+idling. A caveat: BC-only workers cap the agent at 3-5 achievements with
+0% on the depth markers, so depth differences have little room to appear
+(see #12, chapter 4).
 
-## Experiment 2: swap the manager's objective
+## Experiment 2: exploration objectives for the manager
 
-The other steering wheel: replace the learned manager's achievement reward
-with each of the paper's own exploration scores, computed live on the life's
-own transition table. Verdict rules posted before the runs.
+The second steering mechanism: the learned manager's achievement reward
+is replaced by each of the paper's exploration scores, computed online on
+the life's own transition table. Verdict criteria were posted before the
+runs.
 
 | reward | achievements / life | opening TV to adults | most common opening |
 |---|---|---|---|
@@ -81,30 +86,30 @@ own transition table. Verdict rules posted before the runs.
 | empowerment | 9 | 0.60 | wood → drink → table |
 | (adults) | 5 | 0.32 between halves | wood → table → sword (21%) |
 
-Three results, one per level of surprise:
+Three results:
 
-1. **An entropy reward produces the adult opening from zero human data.**
-   Its two most common openings are the adults' two most common, in order —
-   though it plays them in 83% of lives where adults manage 34%: the right
-   goals, too rigidly.
-2. **Every exploration objective costs half the score** (15 → 7-9) and loops
-   on whatever inflates it: wood counts (entropy), drinking and sleeping
-   (information gain), both (empowerment). And none moves an agent nearer
-   children than adults — the objectives don't explain the group difference.
-3. **The paper's curve shapes aren't about the explorer.** "Entropy plateaus
-   while empowerment grows steadily" reproduces in every arm — including a
-   frozen achievement-trained policy. The shapes are properties of the
-   scores, not of intrinsic motivation.
+1. **An entropy reward produces the adult opening with no human data.**
+   Its two most common openings are the adults' two most common, in the
+   same order, though it plays them in 83% of lives against the adults'
+   34%: the goals are right, the variability is not.
+2. **Every exploration objective reduces the score from 15 to 7-9**, and
+   each loops on what inflates its own measure: wood counts (entropy),
+   drinking and sleeping (information gain), both (empowerment). No
+   objective moves an agent closer to children than to adults, so the
+   objectives do not explain the group difference.
+3. **The paper's curve shapes are properties of the scores, not of the
+   explorer.** The finding that entropy plateaus while empowerment grows
+   steadily reproduces in every arm, including a frozen
+   achievement-trained policy.
 
 ![Entropy-rewarded manager opening like an adult](../media/objective_entropy_opening.gif)
 
-*How to read this clip: the first 90 steps of a manager rewarded by state
-entropy (left) and one rewarded by achievements (right), each a median life
-with its arm's most common opening. The yellow line accumulates the opening:
-left plays wood → table → sword — the adults' most common opening, reached
-with no human data — while right plays sapling → plant → wood, the
-cheapest.*
+*Clip: the first 90 steps of a manager rewarded by state entropy (left)
+and one rewarded by achievements (right), each a median life with its
+arm's most common opening. Left plays wood → table → sword, the adults'
+most common opening, with no human data; right plays sapling → plant →
+wood.*
 
-Experiment 3 — the children's transcribed goal utterances as labels for the
-manager's choices — is still open. On to what all this adds up to:
-[chapter 7](07-findings.md).
+Experiment 3 (the children's transcribed goal utterances as labels for
+the manager's choices) remains open. The cross-cutting conclusions are
+collected in [chapter 7](07-findings.md).
