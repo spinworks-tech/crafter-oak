@@ -26,10 +26,21 @@ unfinished safe goals.
 
 ![Tunnel death under the prior](../media/prior_tunnel_death.gif)
 
+*How to read this clip: the same world under both orders, the last stretch
+of the adult-prior life. Left, the adult-prior agent is underground chasing
+a skeleton early (the human order never learned to fear it) and takes the
+arrow; the closing caption lists the safe goals it never got to. Right, the
+tech-tree agent at the same steps, calmly working through them.*
+
 What it does buy is a human opening: TV of the first three unlocks to adults
 falls from 0.82 to 0.42 (adults to each other: 0.31).
 
 ![Opening under the human prior](../media/prior_opening.gif)
+
+*How to read this clip: the same world until each side's third unlock. The
+yellow line accumulates the opening (first three unlocks) as the TV measure
+sees it. Left, the tech-tree order; right, goals sampled from the adult
+unlock order — the right side's opening is the human one.*
 
 A methods lesson from this run: mean edit distance favours a fixed modal
 order over a population that *varies* like humans do — compare orders by
@@ -63,7 +74,17 @@ game knowledge, so not like for like). Two failures are the story:
   not give.
 
 ![Learned manager climbing](../media/learned_manager_climb.gif)
+
+*How to read this clip: one flat-manager life up to its last unlock; the
+title counts unlocks, the yellow line names each new one. Note the opening:
+sapling, then plant — the cheapest pair, which no human plays first.*
+
 ![Dying once there is nothing left to gain](../media/learned_manager_after_done.gif)
+
+*How to read this clip: the same life after its last unlock. The yellow
+counter now counts steps since anything was gained — the agent wanders,
+never eats or sleeps again, and runs itself to zero. With no death penalty
+and nothing left to score, the return is indifferent, and it shows.*
 
 And its opening is *less* human than the scripted one (TV 0.95): the return
 discovers sapling → plant, the cheapest pair, which no human bothers with.
@@ -82,6 +103,12 @@ above the −2.00 of bare choice frequencies), then run #8's PPO from it.
 | from cloned + KL 0.1 | 104k, 184k, 116k | 14 [11, 15] | 0.63 |
 
 ![The cloned manager's opening](../media/clone_opening.gif)
+
+*How to read this clip: the same world, two managers over the same scripted
+workers. Left, the net cloned on adult choices with no RL at all — it opens
+the human way. Right, the manager PPO learned from scratch — it opens with
+the cheap sapling-and-plant trick. The yellow line accumulates each side's
+first three unlocks.*
 
 Three findings:
 

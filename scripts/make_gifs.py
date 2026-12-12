@@ -57,7 +57,7 @@ def side(*panels: Image.Image) -> Image.Image:
     return out
 
 
-def save(frames: list[Image.Image], name: str, ms: int = 90, hold: int = 15) -> None:
+def save(frames: list[Image.Image], name: str, ms: int = 180, hold: int = 15) -> None:
     frames = frames + [frames[-1]] * hold
     pal = [f.convert('P', palette=Image.ADAPTIVE, colors=128) for f in frames]
     pal[0].save(OUT / name, save_all=True, append_images=pal[1:], duration=ms, loop=0, optimize=True)
@@ -91,7 +91,7 @@ def scripted_full() -> None:
     notes = unlock_notes(ach)
     frames = [panel(img[t], f'scripted OaK  step {t}  {int((ach[t] > 0).sum())}/22', notes[t])
               for t in range(0, len(img), 5)]
-    save(frames, 'scripted_oak_16.gif', ms=70)
+    save(frames, 'scripted_oak_16.gif', ms=140)
 
 
 def adult_opening() -> None:
@@ -117,7 +117,7 @@ def adult_opening() -> None:
     frames = [side(panel(himg[t], f'adult (human)  step {t}', hn[t]),
                    panel(simg[min(t, len(simg) - 1)], f'scripted OaK  step {t}', sn[min(t, len(simg) - 1)]))
               for t in range(0, T, 2)]
-    save(frames, 'opening_adult_vs_oak.gif', ms=90)
+    save(frames, 'opening_adult_vs_oak.gif', ms=180)
 
 
 def failed_recipes() -> None:
@@ -140,7 +140,7 @@ def failed_recipes() -> None:
     lo, hi = max(s - 10, 0), min(s + n + 10, len(img))
     frames = [panel(img[t], f'learned OaK (BC + RL)  step {t}', f'pressed: {STOCK_ACTIONS[act[t]]}')
               for t in range(lo, hi)]
-    save(frames, 'learned_failed_recipes.gif', ms=110)
+    save(frames, 'learned_failed_recipes.gif', ms=220)
 
 
 def _rec(arm: str, seed: int, ep: int) -> Path:
@@ -178,7 +178,7 @@ def prior_opening(seed: int = 1, ep: int = 38) -> None:
     frames = [side(panel(a[0][t], f'tech-tree order  step {t}', na[t]),
                    panel(b[0][t], f'adult-prior order  step {t}', nb[t]))
               for t in range(T)]
-    save(frames, 'prior_opening.gif', ms=120, hold=20)
+    save(frames, 'prior_opening.gif', ms=240, hold=20)
 
 
 def prior_tunnel(seed: int = 1, ep: int = 29, tail: int = 160) -> None:
@@ -197,7 +197,7 @@ def prior_tunnel(seed: int = 1, ep: int = 29, tail: int = 160) -> None:
             title, note = f'killed by an arrow, step {t}', 'not done: ' + ', '.join(todo)
         frames.append(side(panel(a[0][t], title, note),
                            panel(b[0][k], f'tech-tree  step {k}  {_count(b[2][k])}/22', nb[k])))
-    save(frames, 'prior_tunnel_death.gif', ms=80, hold=30)
+    save(frames, 'prior_tunnel_death.gif', ms=160, hold=30)
 
 
 def _rec_len(arm: str, seed: int, length: int) -> Path:
@@ -217,14 +217,14 @@ def manager_climb(seed: int = 1, length: int = 456) -> None:
     last = max(int(np.argmax(ach[:, i] > 0)) for i in range(ach.shape[1]) if ach[-1, i] > 0)
     frames = [panel(img[t], f'learned manager  step {t}  {_count(ach[t])}/22', notes[t])
               for t in range(0, last + 1, 3)]
-    save(frames, 'learned_manager_climb.gif', ms=80, hold=20)
+    save(frames, 'learned_manager_climb.gif', ms=160, hold=20)
     frames = []
     for t in range(last, len(img), 2):
         title, note = f'learned manager  step {t}  {_count(ach[t])}/22', f'{t - last} steps since the last unlock'
         if t >= len(img) - 2:
             title, note = f'exhausted, step {len(img) - 1}', 'no sleep since its last unlock'
         frames.append(panel(img[t], title, note))
-    save(frames, 'learned_manager_after_done.gif', ms=80, hold=30)
+    save(frames, 'learned_manager_after_done.gif', ms=160, hold=30)
 
 
 def clone_opening(seed: int = 1, ep: int = 11, flat_length: int = 526) -> None:
@@ -240,7 +240,7 @@ def clone_opening(seed: int = 1, ep: int = 11, flat_length: int = 526) -> None:
     frames = [side(panel(a[0][t], f'cloned on adults  step {t}', na[t]),
                    panel(b[0][t], f'learned, scratch  step {t}', nb[t]))
               for t in range(T)]
-    save(frames, 'clone_opening.gif', ms=150, hold=20)
+    save(frames, 'clone_opening.gif', ms=300, hold=20)
 
 
 def clone_groups(seed: int = 2, ep: int = 1) -> None:
@@ -258,7 +258,7 @@ def clone_groups(seed: int = 2, ep: int = 1) -> None:
             title = f'{label}  step {k}  {_count(ach[k])}/22'
             pa.append(panel(img[k], title, 'died' if k == len(img) - 1 else notes[k]))
         frames.append(side(*pa))
-    save(frames, 'clone_child_vs_adult.gif', ms=70, hold=30)
+    save(frames, 'clone_child_vs_adult.gif', ms=140, hold=30)
 
 
 def both_groups(seed: int = 2, ep: int = 30) -> None:
@@ -279,7 +279,7 @@ def both_groups(seed: int = 2, ep: int = 30) -> None:
                     else f'idle {100 * idle:.0f}% of steps so far')
             pa.append(panel(img[k], f'{label}  step {k}  {_count(ach[k])}/22', note))
         frames.append(side(*pa))
-    save(frames, 'both_child_vs_adult_idle.gif', ms=70, hold=30)
+    save(frames, 'both_child_vs_adult_idle.gif', ms=140, hold=30)
 
 
 def objective_opening(steps: int = 90) -> None:
@@ -295,7 +295,7 @@ def objective_opening(steps: int = 90) -> None:
     for t in range(steps):
         frames.append(side(*(panel(img[min(t, len(img) - 1)], f'{label}  step {t}', n[min(t, len(n) - 1)])
                              for (label, (img, _, _)), n in zip(runs, notes))))
-    save(frames, 'objective_entropy_opening.gif', ms=90, hold=30)
+    save(frames, 'objective_entropy_opening.gif', ms=180, hold=30)
 
 
 # -- live worker runs ----------------------------------------------------------
@@ -356,7 +356,7 @@ def duel(name: str, a: tuple[str, Path], b: tuple[str, Path], out: str, want, st
             pa.append(panel(fr[k], f'{label}  step {k}', note))
         frames.append(side(*pa))
     print(out, 'world', i, a[0], ra[1:], b[0], rb[1:])
-    save(frames, out, ms=60)
+    save(frames, out, ms=120)
 
 
 def main() -> None:

@@ -23,6 +23,12 @@ learning where tasks are about finding things, makes the opening human-like,
 and costs score whenever it is kept against the reward's will; and children
 turn out to choose like adults — what differs is execution, mostly idling.
 
+![Achievements per life: every agent and human group, median and quartiles](../media/charts/q1_achievements.png)
+
+*The journey in one chart: achievements per life for every row of the Q1
+table. Aqua is ours, blue the paper's baselines, orange the humans. Black
+lines are quartiles. Chapters 3-5 build the aqua rows top to bottom.*
+
 ## Chapters
 
 | # | chapter | period | issues | question |
@@ -39,8 +45,14 @@ turn out to choose like adults — what differs is execution, mostly idling.
 ## How to read it
 
 - Each chapter opens with what was at stake, then what was built, then the
-  numbers, then what they mean. GIFs from [docs/media](../media/) illustrate
-  the behaviours the numbers describe.
+  numbers, then what they mean. Charts carry the aggregate comparisons; the
+  GIF clips from [docs/media](../media/) each show *one* example episode of
+  the behaviour, slowed to roughly 4-7 frames a second, with an italic line
+  underneath saying what to watch for.
+- In every chart the colors mean the same thing: **aqua** our OaK agents,
+  **blue** the paper's baselines (DQN family, random), **orange** humans. In
+  worker charts the same split marks human-seeded (orange) vs blank-slate
+  (blue) arms.
 - All comparisons are medians and quartiles over ≥ 40 episodes × 3 seeds,
   with verdict rules fixed on the GitHub issue *before* the runs.
 - The four research questions (Q1 benchmark, Q2 human priors, Q3 behaviour,

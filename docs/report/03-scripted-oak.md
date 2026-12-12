@@ -47,6 +47,12 @@ half the first test episodes starved exactly that way.
 
 ![Scripted OaK unlocking all 16](../media/scripted_oak_16.gif)
 
+*How to read this clip: one median-length scripted-OaK life, start to
+finish. The title counts unlocks (`N/22`); the yellow line names each new
+achievement as it lands. Watch the phases: wood and tools in the first
+seconds, then stone, then the furnace, then the night fights and the coal
+and iron tunnels — the tech tree walked in dependency order.*
+
 The ceiling is the option set, not the manager: 16 of the 17 achievements
 this env allows (`eat_plant` has no worker), median episode 598 steps.
 Remaining deaths are mostly skeleton arrows in tunnels while chasing the last

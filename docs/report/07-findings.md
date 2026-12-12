@@ -39,6 +39,14 @@ erases the human opening every time. Keeping it with a KL term costs
 behaviour-cloned manager — DQN's score with no environment steps at all.
 (Chapter 5.)
 
+![Achievements per life vs opening distance to adults, every agent](../media/charts/humanness_vs_score.png)
+
+*Findings 4, 5 and 9 in one picture: score (up) against how human the
+opening is (right; the humans themselves sit at ~0.32 by construction).
+High scorers sit left, human-like openings sit low, and the upper-right
+corner — adult-like play at a scripted-level score — is empty. The KL arm
+and the adult-prior order are the closest anyone has come to both.*
+
 ## On behaviour (Q3)
 
 **6. Score equality is not behaviour equality.** Agents that match or beat

@@ -25,6 +25,13 @@ because the installed torch has no kernels for a GTX 1050 Ti.
 | prior lowers the ceiling | **none** |
 | no effect | sapling, the places, the makes, wake_up, iron, skeleton |
 
+![Per-worker successes: scratch vs BC + RL, with the scripted worker as reference](../media/charts/bc_vs_scratch_workers.png)
+
+*Every worker, both arms, on the same 120 evaluation episodes. The grey
+tick is the scripted worker's score — the gap between the dots and the tick
+is what learning still hasn't recovered, and it is widest exactly where the
+scripted worker plans on a remembered map (zombies, skeletons, iron).*
+
 The pattern: **the human prior helps where the task is finding and
 approaching something**, most of all chasing a cow — scratch PPO sits at 0.03
 return after 60k steps where BC+RL is at 0.43. It does nothing for crafting,
@@ -39,6 +46,11 @@ identical policies. (It returns with a vengeance in chapter 6.)
 
 ![BC vs scratch chasing a cow](../media/cow_bc_vs_scratch.gif)
 
+*How to read this clip: the same world, the same cow, two policies at the
+same training budget. Left (BC + RL) walks roughly at the cow and corners
+it; right (scratch) drifts and runs out of budget. The end caption gives
+each run's outcome and step count.*
+
 ## Memory: the obvious fix that made everything worse (#11)
 
 Both arms trail the scripted workers on coal, iron, creatures — and the
@@ -50,6 +62,11 @@ map into an MLP is the wrong encoding; the conclusion is about the encoding,
 not about memory.
 
 ![Memory collapse on eat_cow](../media/cow_memory_collapse.gif)
+
+*How to read this clip: the same task with and without the map input. Left,
+the plain reactive net finds the cow and eats; right, the same arm with the
+15×15 memory window circles without closing in until the budget ends — the
+bigger input made the policy worse, not better.*
 
 ## The whole agent: learned OaK's Q1 row
 
@@ -72,6 +89,12 @@ eighth divergence: the learned agent keeps the human opening but presses
 failing recipes 6-15% of steps.
 
 ![Learned agent pressing failing recipes](../media/learned_failed_recipes.gif)
+
+*How to read this clip: one panel, one learned-OaK episode; the yellow line
+is the button pressed on each step. Watch for runs of `make_*` presses with
+no table in reach — nothing on screen changes, because the recipe cannot
+fire from there. This is the single behaviour that separates the 6-7 row
+from the scripted 16.*
 
 It also does not make the *order* of play more human (TV to adults 0.70 vs
 scratch's 0.69) — because the manager, not the workers, sets the order. So
@@ -104,9 +127,21 @@ is paired; they score one above the earlier 6 and 5. Per worker:
 - One gets worse: scratch defeat_zombie, 25 → 4.
 - Iron and coal do not move.
 
+![The #12 gain: fixture-trained vs manager-start-trained, achievements and pickaxe reach](../media/charts/mstart_gain.png)
+
+*The same workers, the same budget — only the start states of training
+changed. Left: whole-agent score, both arms. Right: how much deeper the
+agent now gets into the tech tree.*
+
 Learned OaK now beats the final DQN checkpoint (7). The prior's lead over
 scratch also widens, from +1.4 to +2.2 per life. What separates it from
 scripted OaK now is search and fights, which is the map-encoding thread in
 [chapter 8](08-open-threads.md).
 
 ![Same manager start: fixture-trained vs manager-start-trained worker](../media/mstart_wood_pickaxe.gif)
+
+*How to read this clip: both panels start from the identical saved
+manager-start state, table adjacent. Left, the fixture-trained worker does
+its learned "step, then press" and walks itself out of crafting range,
+pressing until the budget ends; right, the retrained worker presses once
+and is done.*

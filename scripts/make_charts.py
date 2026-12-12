@@ -1,0 +1,298 @@
+"""Summary charts for the report (docs/media/charts/).
+
+Static PNGs for GitHub markdown. One color per entity class in every chart:
+humans orange, baseline agents (DQN family, random) blue, our OaK agents
+aqua; in worker charts the same orange/blue split marks human-seeded vs
+blank-slate arms. Palette and mark rules follow the dataviz method (three
+slots, validated all-pairs; values are direct-labeled because orange and
+aqua sit under 3:1 on white).
+
+Numbers are pasted from the run write-ups, with the source next to each
+block; regenerate after a result changes.
+
+    .venv/bin/python scripts/make_charts.py
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+OUT = Path('docs/media/charts')
+
+HUMAN = '#f47230'   # humans, and human-seeded arms
+BASE = '#257de0'    # baseline agents (DQN family, random), and blank-slate arms
+OAK = '#00b894'     # our OaK agents
+INK = '#191919'
+INK2 = '#666666'
+GRID = '#e7e7e7'
+AXIS = '#c2c2c2'
+
+plt.rcParams.update({
+    'font.family': 'sans-serif',
+    'font.size': 9,
+    'text.color': INK,
+    'axes.edgecolor': AXIS,
+    'axes.labelcolor': INK2,
+    'xtick.color': INK2,
+    'ytick.color': INK2,
+    'axes.titlecolor': INK,
+    'figure.facecolor': 'white',
+    'axes.facecolor': 'white',
+    'svg.fonttype': 'none',
+})
+
+
+def style(ax, xgrid: bool = True):
+    for s in ('top', 'right', 'left'):
+        ax.spines[s].set_visible(False)
+    ax.spines['bottom'].set_color(AXIS)
+    if xgrid:
+        ax.grid(axis='x', color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+
+
+def save(fig, name: str):
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / name, dpi=180, bbox_inches='tight', facecolor='white')
+    plt.close(fig)
+    print(name)
+
+
+def legend(ax, items, loc='lower right'):
+    handles = [plt.Line2D([], [], marker='s', linestyle='', markersize=7, color=c, label=l)
+               for l, c in items]
+    ax.legend(handles=handles, loc=loc, frameon=False, fontsize=8,
+              labelcolor=INK2, handletextpad=0.3, borderaxespad=0.2)
+
+
+# -- 1. Q1 headline: achievements per life ------------------------------------
+# progress.md status table; #12 rows from learning/bc_workers (manager starts).
+
+def q1_achievements():
+    rows = [  # label, median, q1, q3, class
+        ('scripted OaK', 16, 15, 16, OAK),
+        ('learned manager (flat), scripted workers', 15, 14, 15, OAK),
+        ('learned OaK, BC + RL workers', 10, 8, 12, OAK),
+        ('learned OaK, scratch workers', 8, 5, 10, OAK),
+        ('DQN extrinsic (1M steps)', 7, 6, 8, BASE),
+        ('adults, per life', 5, 4, 7, HUMAN),
+        ('DQN NovelD', 4, 2, 6, BASE),
+        ('children, per life', 4, 2, 6, HUMAN),
+        ('random', 3, 1, 3, BASE),
+        ('DQN APT', 0, 0, 1, BASE),
+    ]
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    y = range(len(rows))[::-1]
+    for yy, (label, med, q1, q3, color) in zip(y, rows):
+        ax.barh(yy, med, height=0.58, color=color)
+        ax.plot([q1, q3], [yy, yy], color=INK, linewidth=1.2, solid_capstyle='butt')
+        ax.text(max(med, q3) + 0.25, yy, f'{med}', va='center', color=INK, fontsize=9)
+    ax.set_yticks(list(y), [r[0] for r in rows])
+    ax.set_xlim(0, 17.6)
+    ax.set_xlabel('achievements per life — median (bar) and quartiles (line), 40 episodes × 3 seeds')
+    ax.set_title('Q1: achievements per life, every agent and group', loc='left', fontsize=11)
+    style(ax)
+    legend(ax, [('ours (OaK)', OAK), ('paper baselines', BASE), ('humans', HUMAN)])
+    save(fig, 'q1_achievements.png')
+
+
+# -- 2. The paper's exploration scores (ch2 table, #4) -------------------------
+
+def exploration_metrics():
+    groups = ['random', 'APT', 'NovelD', 'DQN extrinsic', 'children', 'adults', 'scripted OaK']
+    colors = [BASE, BASE, BASE, BASE, HUMAN, HUMAN, OAK]
+    data = {
+        'state entropy (nats)': [1.77, 3.00, 3.64, 3.78, 3.88, 4.96, 4.95],
+        'information gain': [0.14, 0.14, 0.20, 0.18, 0.40, 0.41, 0.16],
+        'empowerment (bits)': [39, 93, 151, 188, 80, 269, 570],
+    }
+    fig, axes = plt.subplots(1, 3, figsize=(9.6, 2.9), sharey=True)
+    y = range(len(groups))[::-1]
+    for ax, (title, vals) in zip(axes, data.items()):
+        for yy, v, c in zip(y, vals, colors):
+            ax.barh(yy, v, height=0.58, color=c)
+            ax.text(v + max(vals) * 0.02, yy, f'{v:g}', va='center', color=INK2, fontsize=8)
+        ax.set_title(title, loc='left', fontsize=9.5)
+        ax.set_xlim(0, max(vals) * 1.18)
+        style(ax)
+    axes[0].set_yticks(list(y), groups)
+    fig.suptitle('The paper\'s exploration scores, per participant medians — '
+                 'humans dominate one score only: information gain',
+                 x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    save(fig, 'exploration_metrics.png')
+
+
+# -- 3. Behaviour profiles (ch2 table, #5) -------------------------------------
+
+def behaviour_profile():
+    groups = ['adults', 'children', 'DQN extrinsic', 'random', 'scripted OaK']
+    colors = [HUMAN, HUMAN, BASE, BASE, OAK]
+    data = {
+        'idle (% of steps)': [38, 45, 2, 42, 0],
+        'asleep (% of steps)': [0, 0, 17, 19, 20],
+        'failing recipe presses (%)': [2, 2, 19, 20, 1],
+        'revisit rate': [0.18, 0.19, 0.37, 0.47, 0.25],
+    }
+    fig, axes = plt.subplots(1, 4, figsize=(10.8, 2.3), sharey=True)
+    y = range(len(groups))[::-1]
+    for ax, (title, vals) in zip(axes, data.items()):
+        for yy, v, c in zip(y, vals, colors):
+            ax.barh(yy, v, height=0.58, color=c)
+            ax.text(v + max(vals) * 0.03, yy, f'{v:g}', va='center', color=INK2, fontsize=8)
+        ax.set_title(title, loc='left', fontsize=9.5)
+        ax.set_xlim(0, max(vals) * 1.2)
+        style(ax)
+    axes[0].set_yticks(list(y), groups)
+    fig.suptitle('How each group spends a life (Q3 profiles): humans idle, agents sleep and fumble',
+                 x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
+    save(fig, 'behaviour_profile.png')
+
+
+# -- 4. BC + RL vs scratch per worker (#6 Q2 table) ----------------------------
+
+def bc_vs_scratch():
+    rows = [  # worker, scratch, bc+rl, scripted
+        ('defeat_zombie', 20, 45, 103),
+        ('defeat_skeleton', 5, 13, 118),
+        ('collect_iron', 25, 31, 116),
+        ('collect_coal', 80, 88, 118),
+        ('wake_up', 99, 97, 101),
+        ('eat_cow', 102, 113, 120),
+        ('collect_drink', 113, 112, 119),
+        ('collect_stone', 114, 117, 120),
+        ('5 crafting workers (each)', 120, 120, 120),
+        ('wood, sapling, 3 place (each)', 120, 120, 120),
+    ]
+    fig, ax = plt.subplots(figsize=(7.2, 3.4))
+    y = range(len(rows))[::-1]
+    for yy, (label, sc, bc, scripted) in zip(y, rows):
+        ax.plot([sc, bc], [yy, yy], color=AXIS, linewidth=1.6, zorder=1)
+        ax.plot([scripted], [yy], marker='|', markersize=11, color=INK2, zorder=2)
+        ax.plot([sc], [yy], 'o', markersize=7, color=BASE, zorder=3,
+                markeredgecolor='white', markeredgewidth=1.2)
+        ax.plot([bc], [yy], 'o', markersize=7, color=HUMAN, zorder=3,
+                markeredgecolor='white', markeredgewidth=1.2)
+        if bc != sc:
+            ax.text((sc + bc) / 2, yy + 0.3, f'{sc}→{bc}', ha='center',
+                    color=INK2, fontsize=7.5)
+    ax.set_yticks(list(y), [r[0] for r in rows])
+    ax.set_xlim(0, 128)
+    ax.set_xlabel('successes out of 120 evaluation episodes (300k PPO steps per worker)')
+    ax.set_title('Per worker: PPO from scratch vs behaviour-cloned first (#6)', loc='left', fontsize=11)
+    style(ax)
+    legend(ax, [('from scratch', BASE), ('BC + RL (human-seeded)', HUMAN), ('scripted worker', INK2)],
+           loc='lower left')
+    save(fig, 'bc_vs_scratch_workers.png')
+
+
+# -- 5. #12: fixture-trained vs manager-start-trained --------------------------
+
+def mstart_gain():
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 2.1))
+    left = [  # label, old, new, color
+        ('BC + RL workers', 7, 10, HUMAN),
+        ('scratch workers', 6, 8, BASE),
+    ]
+    right = [
+        ('reach wood pickaxe', 54, 84, HUMAN),
+        ('reach stone pickaxe', 9, 32, HUMAN),
+    ]
+    for ax, rows, xmax, unit, title in (
+            (axes[0], left, 17, '', 'achievements per life'),
+            (axes[1], right, 100, '%', 'share of lives (BC + RL arm)')):
+        y = range(len(rows))[::-1]
+        for yy, (label, old, new, color) in zip(y, rows):
+            ax.annotate('', xy=(new, yy), xytext=(old, yy),
+                        arrowprops=dict(arrowstyle='-|>', color=color, linewidth=1.8))
+            ax.plot([old], [yy], 'o', markersize=7, color=color, markerfacecolor='white',
+                    markeredgewidth=1.6)
+            ax.text(old, yy + 0.28, f'{old}{unit}', ha='center', color=INK2, fontsize=8)
+            ax.text(new, yy + 0.28, f'{new}{unit}', ha='center', color=INK, fontsize=8)
+        ax.set_yticks(list(y), [r[0] for r in rows])
+        ax.set_xlim(0, xmax)
+        ax.set_ylim(-0.6, len(rows) - 0.25)
+        ax.set_title(title, loc='left', fontsize=9.5)
+        style(ax)
+    fig.suptitle('#12: retrain the same workers from the states the manager calls them in',
+                 x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.86))
+    save(fig, 'mstart_gain.png')
+
+
+# -- 6. Humanness vs score (chapters 3, 5, 6) ----------------------------------
+# x: total variation of the first-3-unlock distribution to adults; y: ach/life.
+
+def humanness_vs_score():
+    pts = [  # label, TV to adults, ach/life, class, label offset
+        ('adults (split half)', 0.32, 5, HUMAN, (-8, 5)),
+        ('children', 0.33, 4, HUMAN, (-8, -13)),
+        ('DQN extrinsic', 0.89, 7, BASE, (6, -13)),
+        ('scripted OaK', 0.55, 16, OAK, (6, 4)),
+        ('scripted + adult-prior order', 0.42, 13.4, OAK, (6, 4)),
+        ('learned manager, scratch', 0.95, 15, OAK, (6, 6)),
+        ('learned manager, from clone', 0.93, 15, OAK, (6, -14)),
+        ('from clone + KL', 0.63, 14, OAK, (6, 4)),
+        ('manager clone, no RL', 0.34, 7, OAK, (-8, 5)),
+        ('entropy reward', 0.56, 7, OAK, (6, -13)),
+        ('empowerment reward', 0.60, 9, OAK, (6, 4)),
+        ('info-gain reward', 0.78, 7, OAK, (6, 6)),
+    ]
+    fig, ax = plt.subplots(figsize=(7.4, 4.4))
+    for label, tv, ach, color, (dx, dy) in pts:
+        ax.plot([tv], [ach], 'o', markersize=8, color=color,
+                markeredgecolor='white', markeredgewidth=1.5, zorder=3)
+        ax.annotate(label, (tv, ach), textcoords='offset points', xytext=(dx, dy),
+                    fontsize=8, color=INK, ha='left' if dx > 0 else 'right')
+    ax.set_xlim(1.02, 0.25)   # reversed: right = more human
+    ax.set_ylim(0, 17.5)
+    ax.set_xlabel('opening distance to adults (TV of first 3 unlocks) — more human-like →')
+    ax.set_ylabel('achievements per life')
+    ax.set_title('The humanness–score frontier: no agent yet has both', loc='left', fontsize=11)
+    ax.grid(axis='both', color=GRID, linewidth=0.8)
+    for s in ('top', 'right'):
+        ax.spines[s].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+    legend(ax, [('ours (OaK)', OAK), ('paper baselines', BASE), ('humans', HUMAN)], loc='lower left')
+    save(fig, 'humanness_vs_score.png')
+
+
+# -- 7. Idle transfer (#9 experiment 1) ----------------------------------------
+
+def idle_transfer():
+    rows = [  # label, adult-data value, child-data value, color
+        ('humans', 38.4, 43.8, HUMAN),
+        ('agents, manager + workers cloned', 37.2, 42.6, OAK),
+    ]
+    fig, ax = plt.subplots(figsize=(7.0, 1.7))
+    y = range(len(rows))[::-1]
+    for yy, (label, a, c, color) in zip(y, rows):
+        ax.annotate('', xy=(c, yy), xytext=(a, yy),
+                    arrowprops=dict(arrowstyle='-|>', color=color, linewidth=1.8))
+        ax.plot([a], [yy], 'o', markersize=7, color=color, markerfacecolor='white',
+                markeredgewidth=1.6)
+        ax.text(a, yy + 0.22, f'adults {a}%', ha='center', color=INK2, fontsize=8)
+        ax.text(c, yy + 0.22, f'children {c}%', ha='center', color=INK, fontsize=8)
+    ax.set_yticks(list(y), [r[0] for r in rows])
+    ax.set_xlim(33, 48)
+    ax.set_ylim(-0.5, 1.75)
+    ax.set_xlabel('share of steps idle (noop)')
+    ax.set_title('Cloning carries the child idle gap over, to the point (#9)', loc='left', fontsize=11)
+    style(ax)
+    save(fig, 'idle_transfer.png')
+
+
+if __name__ == '__main__':
+    q1_achievements()
+    exploration_metrics()
+    behaviour_profile()
+    bc_vs_scratch()
+    mstart_gain()
+    humanness_vs_score()
+    idle_transfer()

@@ -42,6 +42,13 @@ worst agent on everything. The one score where humans are *far* ahead of all
 agents is information gain — trying actions whose outcome you don't know yet.
 Hold that thought; it comes back in every later chapter.
 
+![The three exploration scores per group, side by side](../media/charts/exploration_metrics.png)
+
+*The same table as a picture (scripted OaK added from chapter 3, as a
+preview). The middle panel is the story: on entropy and empowerment an agent
+can match or beat adults, but no agent of any kind approaches the humans'
+information gain.*
+
 ## Behaviour profiles: where agents stop looking human (#5)
 
 [`crafteroak/profiles.py`](../../crafteroak/profiles.py) computes, for any
@@ -58,6 +65,13 @@ it kills you, so the killer is only visible one frame earlier).
 | failing recipe presses | 2% | 2% | 19% | 20% |
 | revisit rate | 0.18 | 0.19 | 0.37 | 0.47 |
 | main death | zombie 67% | zombie 64% | vitals 51% | vitals 46% |
+
+![Behaviour profile per group: idle, asleep, failing recipes, revisits](../media/charts/behaviour_profile.png)
+
+*Four of the profile measures side by side. Humans (orange) idle and never
+sleep; agents (blue) do the reverse, and waste a fifth of their presses on
+recipes that cannot fire. Scripted OaK (aqua, from chapter 3) is its own
+kind of inhuman: zero idle, 20% asleep.*
 
 The six divergences, each with a suspected cause:
 
@@ -76,6 +90,12 @@ The six divergences, each with a suspected cause:
 This table is Q3's backbone: every agent built after this gets a row in it.
 
 ![Adult opening vs agent opening](../media/opening_adult_vs_oak.gif)
+
+*How to read this clip: left is a real adult's first minutes, right is
+scripted OaK (chapter 3) on its own world; the yellow line under each title
+shows unlocks as they land. Both play the same opening — wood, table,
+pickaxe — but the agent needs a fraction of the steps: by the time the human
+has the pickaxe, the agent is several achievements ahead.*
 
 Next: the first agent to profile — hand-written options at full strength,
 in [chapter 3](03-scripted-oak.md).

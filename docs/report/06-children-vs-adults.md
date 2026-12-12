@@ -26,6 +26,11 @@ at least as well as a child clone does** (−1.03 vs −1.05 nats, data matched)
 
 ![Child clone vs adult clone](../media/clone_child_vs_adult.gif)
 
+*How to read this clip: the same world, whole lives, manager cloned on
+children (left) vs on adults (right), no RL. A typical pair: same opening,
+nearly the same unlock count, one achievement apart at death. If children
+chose differently, these two panels would diverge — they don't.*
+
 And PPO doesn't care either: starting from the child clone reaches the same
 final score at the same speed.
 
@@ -44,6 +49,17 @@ data size:
 | life length | −23 steps | +6 |
 
 ![Idle share, child-cloned vs adult-cloned agent](../media/both_child_vs_adult_idle.gif)
+
+*How to read this clip: manager and workers both cloned per group, idles
+kept, same world. The yellow line is a running count of the share of steps
+spent idle — watch the left (child-data) number sit ~5 points above the
+right throughout the life, the same gap the humans show.*
+
+![Idle share: the human adult→child gap next to the cloned agents'](../media/charts/idle_transfer.png)
+
+*The aggregate behind the clip: the arrows are the adult-data → child-data
+shift, for humans (orange) and for the fully cloned agents (aqua). The two
+arrows are almost the same arrow.*
 
 **Idling is the child signature that cloning transfers, at the human level.**
 But it is not the mechanism of shallowness: the idling agent climbs just as
@@ -81,6 +97,13 @@ Three results, one per level of surprise:
    scores, not of intrinsic motivation.
 
 ![Entropy-rewarded manager opening like an adult](../media/objective_entropy_opening.gif)
+
+*How to read this clip: the first 90 steps of a manager rewarded by state
+entropy (left) and one rewarded by achievements (right), each a median life
+with its arm's most common opening. The yellow line accumulates the opening:
+left plays wood → table → sword — the adults' most common opening, reached
+with no human data — while right plays sapling → plant → wood, the
+cheapest.*
 
 Experiment 3 — the children's transcribed goal utterances as labels for the
 manager's choices — is still open. On to what all this adds up to:
