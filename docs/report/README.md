@@ -16,7 +16,9 @@ does an **options agent** do on the same benchmark — OaK, after Sutton's
 terminating skills under a manager (chapter 1 unpacks the term) —, and what do the **human recordings** buy as a prior?
 Answers so far: hand-written options hit the game's ceiling (16 achievements
 vs DQN's 7 and adults' 5 per life); a manager *learned* from reward over
-those options nearly matches that (15) in DQN's budget; human data speeds
+those options nearly matches that (15) in DQN's budget; learned workers,
+once trained from the states the manager calls them in, give 10, above DQN;
+human data speeds
 learning where tasks are about finding things, makes the opening human-like,
 and costs score whenever it is kept against the reward's will; and children
 turn out to choose like adults — what differs is execution, mostly idling.
@@ -28,7 +30,7 @@ turn out to choose like adults — what differs is execution, mostly idling.
 | 1 | [Background: the paper, the environment, the plan](01-background.md) | 2026-12-04 | — | why this project exists |
 | 2 | [Groundwork: loader, metrics, recorder, behaviour profiles](02-groundwork.md) | 12-04 → 12-08 | #3 #4 #5 | can we measure humans and agents on one ruler? (Q3) |
 | 3 | [Scripted OaK: workers and the tech-tree manager](03-scripted-oak.md) | 12-08 | #1 #2 | what do options + game knowledge buy? (Q1) |
-| 4 | [Learned workers: behaviour cloning vs from scratch](04-learned-workers.md) | 12-09 | #6 #11 | what does human data buy a skill? (Q2 method 1) |
+| 4 | [Learned workers: behaviour cloning vs from scratch](04-learned-workers.md) | 12-09, 12-12 | #6 #11 #12 | what does human data buy a skill? (Q2 method 1) |
 | 5 | [The manager: human order as prior, and learning it from reward](05-manager-and-priors.md) | 12-10 | #7 #8 #15 | what does human data buy the chooser? (Q1, Q2 method 2) |
 | 6 | [Children vs adults: cloning per group, and the manager's objective](06-children-vs-adults.md) | 12-11 | #9 | what makes a child play like a child? (Q4) |
 | 7 | [Findings: what we claim after one week](07-findings.md) | — | — | the cross-cutting conclusions |

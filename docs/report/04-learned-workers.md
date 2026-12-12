@@ -65,8 +65,9 @@ chapter-2 ruler scores it:
 The human prior is worth about +1 achievement per life, with 2-3× the
 pickaxe, stone and zombie rates. But the whole agent sits at the human/DQN
 level, far from scripted OaK's 16 — and the gap is **crafting under the
-manager**: make_* workers were trained with the table 2-5 cells away and
-press recipes into thin air when it is further. The Q3 profile gained an
+manager**: make_* workers were trained from a fixture that, in practice,
+always put the table exactly 2 cells away, and press recipes into thin air
+from the states the manager calls them in. The Q3 profile gained an
 eighth divergence: the learned agent keeps the human opening but presses
 failing recipes 6-15% of steps.
 
@@ -75,3 +76,37 @@ failing recipes 6-15% of steps.
 It also does not make the *order* of play more human (TV to adults 0.70 vs
 scratch's 0.69) — because the manager, not the workers, sets the order. So
 the manager is where human data goes next: [chapter 5](05-manager-and-priors.md).
+
+## The fix: train from where the manager calls them (#12, 12-12)
+
+Three days later we came back to the crafting gap. We played the scripted
+manager over the training worlds, saved the game every time it started an
+option (728-1,035 states per worker), and retrained every worker from those
+states. The budget, data and network stayed the same as #6.
+
+The shift was not the one we had guessed. The table was rarely *too far*.
+Under the manager it is adjacent in 67 of 120 calls, 2 away in 22 (the only
+distance the fixture ever produced) and 3-10 away in 31. The fixture-trained
+net had learned "step, then press", so from an adjacent table it can walk
+out of range and press the recipe until its budget runs out.
+
+| scripted manager over… | achievements / life | new − old [95% CI] | reach wood pickaxe | reach stone pickaxe |
+|---|---|---|---|---|
+| BC + RL, fixture-trained | 7 [5, 9] | | 54% | 9% |
+| BC + RL, manager starts | **10 [8, 12]** | **+2.6 [+1.9, +3.3]** | 84% | 32% |
+| scratch, fixture-trained | 6 [4, 7] | | 32% | 2% |
+| scratch, manager starts | 8 [5, 10] | +1.7 [+1.1, +2.3] | 73% | 9% |
+
+The fixture-trained workers were re-run on the same worlds, so the comparison
+is paired; they score one above the earlier 6 and 5. Per worker:
+- 6 of 16 improve in each arm (wood pickaxe 67 → 110 and sword 54 → 112 of
+  120, BC + RL).
+- One gets worse: scratch defeat_zombie, 25 → 4.
+- Iron and coal do not move.
+
+Learned OaK now beats the final DQN checkpoint (7). The prior's lead over
+scratch also widens, from +1.4 to +2.2 per life. What separates it from
+scripted OaK now is search and fights, which is the map-encoding thread in
+[chapter 8](08-open-threads.md).
+
+![Same manager start: fixture-trained vs manager-start-trained worker](../media/mstart_wood_pickaxe.gif)

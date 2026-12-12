@@ -10,8 +10,10 @@ up across the others.
 **1. The option structure is worth more than the learning algorithm.**
 Hand-written options: 16 achievements per life. A manager *learned from
 achievement reward alone* over those options: 15, in DQN's exact budget —
-double DQN's 7. With the workers learned too, the whole agent falls to 5-6,
-at the human-per-episode level. The decomposition carries the agent; each
+double DQN's 7. With the workers learned too, the whole agent falls to 10
+(8 with workers learned from scratch), once the workers are trained from
+the states the manager calls them in; trained from a fixed fixture, it
+reaches only 6-7, the human-per-episode level. The decomposition carries the agent; each
 level you replace with learning costs what that level knew. (Chapters 3-5.)
 
 **2. Sample efficiency is still a rout for the humans.** Adults reach 12

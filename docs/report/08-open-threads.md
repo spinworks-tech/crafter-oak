@@ -6,15 +6,17 @@ What the week leaves unanswered, in rough order of leverage.
 
 ## Workers that hold up under the manager ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12))
 
-The single biggest known gap. Learned workers are trained from states where
-their preconditions comfortably hold, then fail under the manager from the
-states it actually calls them in — the make_* workers press recipes with the
-table out of range, capping the whole agent at 5-6 achievements and 0% stone
-pickaxes. Train from manager-visited states, and find a map encoding that
-doesn't collapse (chapter 4 showed the flat one-hot window makes everything
-worse; candidates are a conv encoder or direction-and-distance features).
-This is also the prerequisite for a sharper Q4 depth test: with BC-only
-workers capped so low, child-vs-adult depth differences have no room to show.
+Still the biggest known gap, now half closed. **Fix 1 is done (12-12):**
+the workers are retrained from the states where the manager calls them, which
+lifts the whole agent from 7 to 10 achievements per life and stone pickaxes
+from 9% to 32% of lives (chapter 4). **Fix 2 remains:** a map encoding that
+doesn't collapse. Chapter 4 showed that the flat one-hot window makes
+everything worse; the candidates are a conv encoder or direction-and-distance
+features. The workers still furthest from scripted all need the map: iron
+(34 vs 120 of 120), skeletons (40 vs 116) and zombies (42 vs 90). This is
+also the prerequisite for a sharper Q4 depth test: the per-group workers are
+still BC-only and fixture-trained, capped too low for child-vs-adult depth
+differences to show.
 
 ## Q4 experiment 3: the goal utterances ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9))
 
