@@ -28,10 +28,26 @@ Finally, the children in the dataset select goals the same way the adults
 do; the groups differ in execution, and the largest transferable component
 of that difference is idling.
 
+## Research questions
+
+The work is organised around four questions, referred to as Q1 to Q4
+throughout the report and in the figure titles.
+
+| | name | question | where |
+|---|---|---|---|
+| **Q1** | benchmark | Does an options agent reach more achievements than the paper's DQN agents, and than adults, at comparable training budgets? | chapters 3-5 |
+| **Q2** | human priors | What does seeding the agent with human play gain, and what does it cost? Three injection methods: (1) initialising the workers by behaviour cloning, (2) using the human unlock order as the manager's prior, (3) discovering the option set from the data (not started). | chapters 4, 5 |
+| **Q3** | behaviour | Score aside, does the agent play like a person, and where does it diverge? | chapters 2, 3, 5 |
+| **Q4** | adults vs children | Can the agent be steered toward an adult-like or a child-like player, and what produces the difference? | chapter 6 |
+
+The full specification of each question, with its measure and the condition
+for calling it answered, is on the
+[wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Research-Questions).
+
 ![Achievements per life: every agent and human group, median and quartiles](../media/charts/q1_achievements.png)
 
-*Figure: achievements per life for every row of the Q1 table, median with
-quartiles. Aqua: this project's agents. Blue: the paper's baselines.
+*Figure: the benchmark comparison (Q1). Achievements per life for every agent
+and human group, median with quartiles. Aqua: this project's agents. Blue: the paper's baselines.
 Orange: humans. Chapters 3-5 construct the aqua rows from top to bottom.*
 
 ## The methods in the figure
@@ -87,6 +103,3 @@ The human rows are per life; over a whole session of roughly 5,000 steps
 - All comparisons are medians and quartiles over at least 40 episodes × 3
   seeds, with verdict criteria fixed on the corresponding GitHub issue
   before the runs.
-- The four research questions (Q1 benchmark, Q2 human priors, Q3
-  behaviour, Q4 adults vs children) are specified on the
-  [wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Research-Questions).
