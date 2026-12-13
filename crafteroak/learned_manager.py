@@ -40,7 +40,7 @@ import torch.nn.functional as F
 from crafter import constants
 
 from .data import ACHIEVEMENTS, INVENTORY, Episode, load_episode, unlocks
-from .learned import _mlp
+from .learned import _mlp, swap_workers
 from .manager import ORDER, Manager
 from .metrics import FACINGS, facing_dirs
 from .workers import MAT, OBJ, Game, make_workers, remember
@@ -282,9 +282,11 @@ def rollout(args) -> list[dict]:
 
     ``objective`` (#9): ``achievements`` (the default, #8) rewards first
     unlocks; one of ``intrinsic.KINDS`` rewards the rise in that score of the
-    life's transition table instead, times ``scale``."""
+    life's transition table instead, times ``scale``. ``workers`` (#16):
+    ``(folder, training seed)`` of learned worker nets to choose among,
+    in place of the scripted workers."""
     state, arm, pool, seed, steps, gamma, *rest = args
-    objective, scale = rest if rest else ('achievements', 1.0)
+    objective, scale, workers = [*rest, *('achievements', 1.0, None)[len(rest):]]
     torch.set_num_threads(1)
     net = ManagerNet()
     net.load_state_dict(state)
@@ -300,6 +302,8 @@ def rollout(args) -> list[dict]:
         env._world.random = np.random.RandomState(int(rng.integers(2 ** 31 - 1)))
         g.attach(env)
         m = LearnedManager(net, arm, seed=int(rng.integers(2 ** 31 - 1)), record=True)
+        if workers is not None:
+            swap_workers(m, workers[0], workers[1], int(rng.integers(2 ** 31 - 1)))
         log = m.play(g)
         used += log.length
         cs = m.choices

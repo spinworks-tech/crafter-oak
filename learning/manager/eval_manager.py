@@ -63,18 +63,6 @@ BUDGETS = (5_000, 10_000)
 _RE = re.compile(r'ach(\d+)-len(\d+)')
 
 
-def _learned(manager: Manager, nets: Path, seed: int, ep: int, idle: bool = False) -> None:
-    import torch
-    from crafteroak.learned import LearnedWorker, Policy
-    for name, base in list(manager.workers.items()):
-        path = nets / f'{name}_s{seed}.pt'
-        if not path.exists():
-            continue
-        state = torch.load(path)
-        net = Policy.from_state(state)
-        manager.workers[name] = LearnedWorker(base, net, seed=seed * 1000 + ep, idle=idle)
-
-
 def play(args) -> list[dict]:
     seed, start, episodes, record, learned, name, prior, data, mgr, idle = args
     if prior == 'uniform':
@@ -102,7 +90,8 @@ def play(args) -> list[dict]:
         else:
             manager = Manager(seed=seed * 1000 + ep, prior=prior)
         if learned is not None:
-            _learned(manager, learned, seed, ep, idle)
+            from crafteroak.learned import swap_workers
+            swap_workers(manager, learned, seed, seed * 1000 + ep, idle)
         log = manager.play(g, max_steps=max(BUDGETS))
         exits = collections.Counter(f'{n}:{r}' for n, r, _ in log.options)
         out.append(dict(seed=seed, episode=ep, length=log.length, died=log.died, cause=log.cause,

@@ -20,7 +20,9 @@ of ``imitation.game_obs``: the same thing behaviour cloning sees in the logs.
 from __future__ import annotations
 
 import collections
+import functools
 import pickle
+from pathlib import Path
 from typing import Callable
 
 import numpy as np
@@ -187,6 +189,20 @@ class LearnedWorker:
         assert self.mask[a], f'{self.name} emitted masked action {ACTIONS[a]}'
         self.counts[ACTIONS[a]] += 1
         return a
+
+
+@functools.lru_cache(maxsize=None)
+def _load_policy(path: str) -> Policy:
+    return Policy.from_state(torch.load(path))
+
+
+def swap_workers(manager, nets: str | Path, seed: int, sample_seed: int, idle: bool = False) -> None:
+    """Replace ``manager``'s scripted workers with the nets ``<name>_s<seed>.pt``
+    found in ``nets``; a worker with no file stays scripted."""
+    for name, base in list(manager.workers.items()):
+        path = Path(nets) / f'{name}_s{seed}.pt'
+        if path.exists():
+            manager.workers[name] = LearnedWorker(base, _load_policy(str(path)), seed=sample_seed, idle=idle)
 
 
 class WorkerEnv:

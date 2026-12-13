@@ -15,6 +15,9 @@ Writes ``OUT/<arm>_s<seed>.pt`` (also ``..._<k>k.pt`` every ``--save-every``
 steps) and ``OUT/<arm>_s<seed>.jsonl``, one line per update: env steps,
 training-episode scores, lengths, deaths, choice histogram, losses.
 
+``--workers DIR`` (#16) trains the manager over learned workers instead of the
+scripted ones, so that both policies are learned.
+
 Episodes start from the 256 training worlds of ``learning/bc_workers``
 (``runs/imitation/worlds_train.pkl``, env seeds 1000-1015), never the
 evaluation worlds, with fresh creature RNG each time. Workers are the scripted
@@ -46,8 +49,8 @@ def _init(path: str) -> None:
 
 
 def _rollout(args):
-    state, arm, seed, steps, gamma, objective, scale = args
-    return lm.rollout((state, arm, POOL, seed, steps, gamma, objective, scale))
+    state, arm, seed, steps, gamma, objective, scale, workers = args
+    return lm.rollout((state, arm, POOL, seed, steps, gamma, objective, scale, workers))
 
 
 def main() -> None:
@@ -66,6 +69,8 @@ def main() -> None:
     ap.add_argument('--objective', choices=('achievements', 'entropy', 'info_gain', 'empowerment'),
                     default='achievements')
     ap.add_argument('--scale', type=float, default=1.0, help='reward multiplier (intrinsic objectives)')
+    ap.add_argument('--workers', type=Path,
+                    help='folder of learned worker nets <name>_s<seed>.pt to choose among (#16)')
     ap.add_argument('--worlds', default=str(ROOT / 'runs' / 'imitation' / 'worlds_train.pkl'))
     ap.add_argument('--out', type=Path, default=ROOT / 'runs' / 'manager')
     a = ap.parse_args()
@@ -88,7 +93,7 @@ def main() -> None:
         while step < a.steps:
             state = {k: v.clone() for k, v in net.state_dict().items()}
             jobs = [(state, a.arm, int(rng.integers(2 ** 31 - 1)), a.per_update // a.actors, a.gamma,
-                     a.objective, a.scale)
+                     a.objective, a.scale, None if a.workers is None else (str(a.workers), a.seed))
                     for _ in range(a.actors)]
             eps = [e for r in pool.map(_rollout, jobs) for e in r]
             step += sum(e['length'] for e in eps)

@@ -1,6 +1,7 @@
 """Run with: CUDA_VISIBLE_DEVICES= .venv/bin/python tests/test_learned_manager.py  (no pytest needed)."""
 import collections
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +10,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import crafter  # noqa: E402
 from crafteroak import learned_manager as lm  # noqa: E402
-from crafteroak.learned import world_pool  # noqa: E402
+from crafteroak.learned import LearnedWorker, Policy, swap_workers, world_pool  # noqa: E402
 from crafteroak.manager import ORDER  # noqa: E402
 from crafteroak.workers import Game  # noqa: E402
 
@@ -128,6 +129,20 @@ def test_log_choices_match_the_live_game():
     same = np.r_[0:16 + 2 * n, 81 + 2 * len(lm._MAP):lm.OBS_DIM]   # inv, unlocked, mask; creatures, time
     for obs, i in zip(d['obs'], starts):
         assert np.allclose(obs[same], live[i + 1][same]), (i, np.flatnonzero(~np.isclose(obs, live[i + 1])))
+
+
+
+def test_rollout_over_learned_workers():
+    """#16: with a folder of nets, the options' actions come from the nets."""
+    with tempfile.TemporaryDirectory() as d:
+        for name in ORDER:
+            torch.save(Policy().state_dict(), Path(d) / f'{name}_s0.pt')
+        m = lm.LearnedManager(lm.ManagerNet(), 'flat', seed=0)
+        swap_workers(m, d, 0, 0)
+        assert all(isinstance(w, LearnedWorker) for w in m.workers.values())
+        state = lm.ManagerNet().state_dict()
+        e = lm.rollout((state, 'flat', world_pool(0, 1), 0, 1, 0.999, 'achievements', 1.0, (d, 0)))[0]
+        assert e['length'] > 0 and len(e['action']) > 0
 
 
 if __name__ == '__main__':
