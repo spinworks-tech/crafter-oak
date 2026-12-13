@@ -30,7 +30,7 @@ import torch.nn.functional as F
 
 import crafter
 
-from .imitation import features, game_obs, obs_dim
+from .imitation import NEAR_DIM, OBS_DIM, features, game_obs, near_summary, obs_dim
 from .workers import ACTIONS, Game, Worker, fixture, hold_vitals, make_workers
 
 N_ACT = len(ACTIONS)
@@ -57,9 +57,11 @@ def world_pool(seed: int, n: int) -> list[bytes]:
     return out
 
 
-def obs_tensor(g: Game, memory: bool = False) -> torch.Tensor:
+def obs_tensor(g: Game, memory: bool | str = False) -> torch.Tensor:
     v, inv, f, m = game_obs(g)
-    return torch.from_numpy(features(v[None], inv[None], np.array([f]), m[None] if memory else None))
+    near = near_summary(g.mem, g.pos)[None] if memory == 'near' else None
+    return torch.from_numpy(features(v[None], inv[None], np.array([f]),
+                                     m[None] if memory is True else None, near))
 
 
 def _mlp(inp: int, out: int, hidden: int) -> nn.Sequential:
@@ -68,13 +70,22 @@ def _mlp(inp: int, out: int, hidden: int) -> nn.Sequential:
 
 
 class Policy(nn.Module):
-    """``memory``: the input includes the remembered-map window (#11)."""
+    """``memory``: False; True, the remembered-map window (#11); or 'near',
+    the nearest-material summary of the remembered map (#12 fix 2)."""
 
-    def __init__(self, hidden: int = 256, memory: bool = False):
+    def __init__(self, hidden: int = 256, memory: bool | str = False):
         super().__init__()
         self.memory = memory
         self.actor = _mlp(obs_dim(memory), N_ACT, hidden)
         self.critic = _mlp(obs_dim(memory), 1, hidden)
+
+    @classmethod
+    def from_state(cls, state: dict) -> 'Policy':
+        """A net shaped for a saved ``state_dict``, with it loaded."""
+        dim = state['actor.0.weight'].shape[1]
+        net = cls(memory={OBS_DIM: False, OBS_DIM + NEAR_DIM: 'near'}.get(dim, True))
+        net.load_state_dict(state)
+        return net
 
     def logits(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
         return self.actor(x).masked_fill(~mask, -1e9)
@@ -98,7 +109,8 @@ def train_bc(net: Policy, wd: dict[str, np.ndarray], epochs: int = 30, lr: float
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     x = torch.from_numpy(features(wd['view'], wd['inv'], wd['face'],
-                                  wd['mem'] if net.memory else None))
+                                  wd['mem'] if net.memory is True else None,
+                                  wd['near'] if net.memory == 'near' else None))
     y = torch.from_numpy(wd['action'].astype(np.int64))
     mask = torch.from_numpy(wd['train_mask'])
     eps = np.unique(wd['episode'])
@@ -181,7 +193,7 @@ class WorkerEnv:
     """One worker's option as an RL episode, from a pool of saved worlds."""
 
     def __init__(self, name: str, pool: list[bytes], seed: int = 0, reseed: bool = True,
-                 memory: bool = False, starts: list[bytes] | None = None):
+                 memory: bool | str = False, starts: list[bytes] | None = None):
         self.name, self.pool, self.reseed, self.memory = name, pool, reseed, memory
         self.starts = starts
         self.rng = np.random.default_rng(seed)

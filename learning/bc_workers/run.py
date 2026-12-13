@@ -12,6 +12,9 @@
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py starts
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --mode drop --starts manager
     CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py mstarts   # old nets on manager starts
+    # #12 fix 2: nearest-material summary of the remembered map (rebuild segments.npz first)
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc --near --modes drop
+    CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --near --mode drop --starts manager
 
 Needs ``runs/imitation/segments.npz`` (``imitation.build_dataset``). Nets and
 per-job outputs go to ``runs/imitation/``; summaries to ``results/*.json`` here.
@@ -134,9 +137,9 @@ def _gsfx(group: str | None) -> str:
     return '' if group is None else f'_{group}'
 
 
-def _sfx(memory: bool) -> str:
-    """Suffix for nets and result files of the memory variant (#11)."""
-    return '_mem' if memory else ''
+def _sfx(memory: bool | str) -> str:
+    """Suffix for nets and result files of the memory variants (#11, #12 fix 2)."""
+    return {False: '', True: '_mem', 'near': '_near'}[memory]
 
 
 def _segments(wd: dict) -> np.ndarray:
@@ -456,13 +459,16 @@ def main() -> None:
     ap.add_argument('--workers', nargs='*')
     ap.add_argument('--mode', default='drop', choices=MODES)
     ap.add_argument('--steps', type=int, default=300_000)
-    ap.add_argument('--memory', action='store_true', help='remembered-map input (#11)')
+    ap.add_argument('--memory', action='store_true', help='remembered-map window input (#11)')
+    ap.add_argument('--near', action='store_true', help='nearest-material summary of the remembered map (#12 fix 2)')
     ap.add_argument('--modes', nargs='+', default=list(MODES), choices=MODES, help='noop treatments for bc')
     ap.add_argument('--group', choices=('adult', 'child'),
                     help='bc on one group only (#9); adult data is subsampled to the children\'s segment count')
     ap.add_argument('--starts', choices=('fixture', 'manager'), default='fixture',
                     help='rl: train from the fixture (#6) or from scripted-manager start states (#12)')
     a = ap.parse_args()
+    if a.near:
+        a.memory = 'near'
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', '')
     {'worlds': cmd_worlds, 'starts': cmd_starts, 'bc': cmd_bc, 'rl': cmd_rl, 'mstarts': cmd_mstarts,
      'report': cmd_report}[a.stage](a)

@@ -70,14 +70,14 @@ def legend(ax, items, loc='lower right'):
 
 
 # -- 1. Q1 headline: achievements per life ------------------------------------
-# progress.md status table; #12 rows from learning/bc_workers (manager starts).
+# progress.md status table; #12 rows from learning/bc_workers (manager starts + map summary).
 
 def q1_achievements():
     rows = [  # label, median, q1, q3, class
         ('scripted OaK', 16, 15, 16, OAK),
         ('learned manager (flat), scripted workers', 15, 14, 15, OAK),
-        ('learned OaK, BC + RL workers', 10, 8, 12, OAK),
-        ('learned OaK, scratch workers', 8, 5, 10, OAK),
+        ('learned OaK, BC + RL workers', 12, 9, 13, OAK),
+        ('learned OaK, scratch workers', 8, 6, 11, OAK),
         ('DQN extrinsic (1M steps)', 7, 6, 8, BASE),
         ('adults, per life', 5, 4, 7, HUMAN),
         ('DQN NovelD', 4, 2, 6, BASE),
@@ -224,6 +224,47 @@ def mstart_gain():
     save(fig, 'mstart_gain.png')
 
 
+# -- 5b. #12 fix 2: the map summary (chapter 4) --------------------------------
+# learning/bc_workers/near.md (level 2) and the per-start split by table distance
+# (README, section "Map memory as a summary").
+
+def near_gain():
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 2.5), gridspec_kw=dict(width_ratios=(1, 1.15)))
+    ax = axes[0]
+    stages = ['fixture', 'manager\nstarts', '+ map\nsummary']
+    for vals, color, dy in (((7, 10, 12), HUMAN, 0.9), ((6, 8, 8), BASE, -2.0)):
+        ax.plot(range(3), vals, '-o', color=color, linewidth=1.8, markersize=6)
+        for x, v in enumerate(vals):
+            ax.text(x, v + dy, f'{v}', ha='center', color=INK, fontsize=8)
+    ax.set_xticks(range(3), stages)
+    ax.set_xlim(-0.3, 2.3)
+    ax.set_ylim(0, 16)
+    ax.set_title('achievements per life (median)', loc='left', fontsize=9.5)
+    style(ax, xgrid=False)
+    ax.grid(axis='y', color=GRID, linewidth=0.8)
+    legend(ax, [('BC + RL workers', HUMAN), ('scratch workers', BASE)], loc='upper left')
+    ax = axes[1]
+    bands = [('adjacent', 35, 33, 35), ('2-9', 40, 20, 37), ('10+ (out of view)', 45, 5, 41)]
+    y = range(len(bands))[::-1]
+    for yy, (label, n, old, new) in zip(y, bands):
+        ax.barh(yy + 0.18, 100 * old / n, height=0.34, color=AXIS)
+        ax.barh(yy - 0.18, 100 * new / n, height=0.34, color=OAK)
+        ax.text(100 * old / n + 1.5, yy + 0.18, f'{old}/{n}', va='center', color=INK2, fontsize=7.5)
+        ax.text(100 * new / n + 1.5, yy - 0.18, f'{new}/{n}', va='center', color=INK, fontsize=7.5)
+    ax.set_yticks(list(y), [b[0] for b in bands])
+    ax.set_xlim(0, 112)
+    ax.set_ylabel('table distance (cells)')
+    ax.set_title('stone pickaxe worker success, by table distance', loc='left', fontsize=9.5)
+    style(ax)
+    handles = [plt.Line2D([], [], marker='s', linestyle='', markersize=7, color=c, label=l)
+               for l, c in (('no map memory', AXIS), ('map summary', OAK))]
+    ax.legend(handles=handles, loc='upper left', bbox_to_anchor=(1.0, 1.0), frameon=False, fontsize=8,
+              labelcolor=INK2, handletextpad=0.3)
+    fig.suptitle('#12: start states, then a compact map memory', x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
+    save(fig, 'near_gain.png')
+
+
 # -- 6. Humanness vs score (chapters 3, 5, 6) ----------------------------------
 # x: total variation of the first-3-unlock distribution to adults; y: ach/life.
 
@@ -365,5 +406,6 @@ if __name__ == '__main__':
     behaviour_profile()
     bc_vs_scratch()
     mstart_gain()
+    near_gain()
     humanness_vs_score()
     idle_transfer()

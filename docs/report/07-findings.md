@@ -11,14 +11,15 @@ comes from.
 each level can be learned, though not yet both at once.** Both levels
 hand-written: 16 achievements per life, against DQN's 7. Learned manager,
 hand-written workers: 15, in DQN's budget. Hand-written manager, learned
-workers: 10 with human initialisation and 8 without, provided they are
-trained from the states the manager calls them in (6-7 and 5-6 from a fixed
-fixture). (Chapters 3-5.)
+workers: 12 with human initialisation and 8 without, provided they are
+trained from the states the manager calls them in and given a compact
+summary of the remembered map (10 and 8 without the map, 6-7 and 5-6 from a
+fixed fixture). (Chapters 3-5.)
 
 **2. Humans learn from far less experience.** Adults reach 12 achievements
 over a session of about 5,000 steps. The learned workers needed 4.8M steps,
 about 1,000 times as much, plus human data, and the agent built from them
-reaches 10 per life. (Chapter 4.)
+reaches 12 per life. (Chapter 4.)
 
 ## On human priors (Q2)
 

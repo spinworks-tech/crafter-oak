@@ -4,7 +4,7 @@ Two sources: recorded episodes (runs/rec, the human dataset), upscaled from
 64x64, and live worker runs on the evaluation worlds, rendered at full size.
 Every clip is one example; captions carry the aggregate numbers.
 
-    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior manager groups objectives mstart]
+    CUDA_VISIBLE_DEVICES= .venv/bin/python scripts/make_gifs.py [full opening recipes cow memory prior manager groups objectives mstart near]
 """
 from __future__ import annotations
 
@@ -20,7 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import crafter  # noqa: E402
 
 from crafteroak.data import ACHIEVEMENTS, STOCK_ACTIONS  # noqa: E402
-from crafteroak.imitation import obs_dim  # noqa: E402
 from crafteroak.learned import LearnedWorker, Policy, WorkerEnv  # noqa: E402
 from crafteroak.starts import restore  # noqa: E402
 from crafteroak.workers import fixture, make_workers, run  # noqa: E402
@@ -321,8 +320,7 @@ def live(name: str, net_path: Path | None, world: bytes, seed: int,
         w = base
     else:
         state = torch.load(net_path)
-        net = Policy(memory=state['actor.0.weight'].shape[1] == obs_dim(True))
-        net.load_state_dict(state)
+        net = Policy.from_state(state)
         w = LearnedWorker(base, net, seed=seed, greedy=False)
     frames = [_render(env)]
 
@@ -394,6 +392,11 @@ def main() -> None:
              ('trained on manager starts', Path('runs/imitation/rl_mstart/bc/make_wood_pickaxe_s0.pt')),
              'mstart_wood_pickaxe.gif',
              lambda a, b: b[1] == 'success' and b[2] == 1 and a[1] == 'budget', starts=True)
+    if 'near' in which:
+        duel('make_stone_pickaxe', ('no map memory', Path('runs/imitation/rl_mstart/bc/make_stone_pickaxe_s0.pt')),
+             ('nearest-material summary', Path('runs/imitation/rl_near_mstart/bc/make_stone_pickaxe_s0.pt')),
+             'near_stone_pickaxe.gif',
+             lambda a, b: b[1] == 'success' and 12 < b[2] < 60 and a[1] != 'success', starts=True)
 
 
 if __name__ == '__main__':

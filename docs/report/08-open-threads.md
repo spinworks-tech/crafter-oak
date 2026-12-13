@@ -6,15 +6,14 @@ What remains unanswered, in approximate order of expected leverage.
 
 ## Workers that hold up under the manager ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12))
 
-The largest known gap, now half closed. Training from the manager's own start
-states (chapter 4) lifted the agent from 7 to 10 achievements per life. What
-remains is giving the workers a memory of the map in a form that helps: the
-first attempt made them worse. Candidates are a convolutional network over the
-map, or the direction and distance to each material. The workers furthest
-behind the scripted ones all need it: iron (34 against 120 successes of 120),
-skeletons (40 against 116) and zombies (42 against 90). Stronger workers
-would also sharpen the children-adults depth test, which currently uses
-imitation-only workers too weak for a difference to show.
+Both planned fixes are done (chapter 4). Training from the manager's own start
+states lifted the agent from 7 to 10 achievements per life, and a compact
+summary of the remembered map took it to 12, against 16 for hand-written
+workers. What remains is fights and iron: skeletons (19 against 116 successes
+of 120 for the human-initialised arm, which the map summary made worse),
+zombies (49 against 90) and iron (45 against 120). Stronger workers would
+also sharpen the children-adults depth test, which still uses imitation-only
+workers trained on the fixture, too weak for a difference to show.
 
 ## Both levels learned at once
 

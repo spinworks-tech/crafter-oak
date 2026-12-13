@@ -66,14 +66,12 @@ _RE = re.compile(r'ach(\d+)-len(\d+)')
 def _learned(manager: Manager, nets: Path, seed: int, ep: int, idle: bool = False) -> None:
     import torch
     from crafteroak.learned import LearnedWorker, Policy
-    from crafteroak.imitation import obs_dim
     for name, base in list(manager.workers.items()):
         path = nets / f'{name}_s{seed}.pt'
         if not path.exists():
             continue
         state = torch.load(path)
-        net = Policy(memory=state['actor.0.weight'].shape[1] == obs_dim(True))
-        net.load_state_dict(state)
+        net = Policy.from_state(state)
         manager.workers[name] = LearnedWorker(base, net, seed=seed * 1000 + ep, idle=idle)
 
 

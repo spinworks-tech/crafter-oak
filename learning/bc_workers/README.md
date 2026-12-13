@@ -408,3 +408,109 @@ lead over scratch grows from +1.4 to +2.2 achievements per life.
   make_stone_pickaxe (58 vs 120),
   defeat_skeleton (40 vs 116) and defeat_zombie (42 vs 90). Those are the
   workers the scripted versions solve with the remembered map, which is fix 2.
+
+# Map memory as a summary (#12, fix 2, 2026-12-13)
+
+Fix 1 left a gap in search and fights. #11's flat 15×15 one-hot window
+(3,150 extra inputs) made every worker worse, so fix 2 gives the net a
+compact summary of the same remembered map instead
+([`imitation.near_summary`](../../crafteroak/imitation.py)). For "never
+seen" and each of the 12 materials it gives four numbers, 52 in all:
+- whether any cell of that kind is remembered;
+- the offset (dx, dy) to the nearest one by walking distance, divided by 16
+  and clipped to ±1;
+- that distance, divided by 32 and capped at 1.
+
+The summary covers the whole 64×64 remembered map, which is what the
+scripted workers plan on. "Never seen" points to the nearest unexplored
+ground.
+
+```
+# rebuild segments.npz (adds the `near` column; every other column is unchanged), then
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py bc --near --modes drop
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/bc_workers/run.py rl --near --mode drop --starts manager   # ~4.5 h on 15 cores
+.venv/bin/python learning/bc_workers/near.py > learning/bc_workers/near.md
+```
+
+**Arm.** Fix 1 exactly (manager start states, drop-mode BC init, 300k PPO
+steps, 3 seeds), plus the summary input. The baseline is the fix-1 nets.
+Rules and predictions were posted on the issue before the runs. Computing the
+summary costs 0.65 ms per step, which makes training about 1.5× slower.
+
+## Level 1: each worker on the manager starts
+
+Success out of 120, fix 1 (no memory) → with the summary. Fisher exact test,
+per init ([`near.md`](near.md)).
+
+| worker | BC held-out accuracy | BC+RL | scratch | fixture BC+RL | fixture scratch |
+|---|---|---|---|---|---|
+| make_stone_pickaxe | 0.25 → 0.37 | 58 → 113 **helps** | 56 → 109 **helps** | 119 → 120 | 102 → 120 |
+| defeat_zombie | 0.52 → 0.50 | 42 → 49 | 4 → 32 **helps** | 33 → 41 | 4 → 27 |
+| make_wood_sword | 0.45 → 0.43 | 112 → 118 | 112 → 119 **helps** | 119 → 120 | 120 → 120 |
+| defeat_skeleton | 0.37 → 0.38 | 40 → 19 **hurts** | 11 → 14 | 31 → 17 **costs** | 3 → 5 |
+| collect_coal | 0.35 → 0.37 | 93 → 103 | 90 → 97 | 80 → 92 | 76 → 80 |
+| collect_iron | 0.35 → 0.27 | 34 → 45 (p 0.17) | 33 → 29 | 29 → 31 | 28 → 27 |
+| eat_cow | 0.47 → 0.44 | 99 → 90 | 60 → 67 | 112 → 116 | 79 → 87 |
+| the other 9 | within ±0.02, except place_furnace 0.24 → 0.29 | no significant change | no significant change | no drop flagged | no drop flagged |
+| all 16 | | 1,502 → 1,574 | 1,402 → 1,509 | | |
+
+- **BC no longer overfits.** Held-out accuracy is within ±0.02 on 12 of 16
+  workers, while #11's window lost 0.07-0.10 on eat_cow, zombie and the
+  stone pickaxe. It rises on the stone pickaxe (0.25 → 0.37) and the furnace
+  (0.24 → 0.29). It falls on iron (0.35 → 0.27), which has only ~18 human
+  segments, and a little on eat_cow (0.47 → 0.44).
+- **The stone pickaxe nearly doubles, in both arms.** The split by table
+  distance (BC+RL, all 120 starts, re-run per start) shows why:
+
+  | table distance (cells) | starts | fix 1 | summary |
+  |---|---|---|---|
+  | 1 (adjacent) | 35 | 33 | 35 |
+  | 2-9 | 40 | 20 | 37 |
+  | 10+ (out of view) | 45 | **5** | **41** |
+
+  The manager calls make_stone_pickaxe after mining stone, often far from
+  the table it placed. Without memory, the worker cannot know where the
+  table is once it is off screen. The summary's table entry points back to it.
+- **Predictions vs outcome.** The stone pickaxe was predicted, and it came
+  through. Coal (+10) and iron (+11, BC+RL) moved the right way but not
+  significantly, so the prediction for the search workers is only half met. The
+  crafting workers stayed flat, as predicted.
+- **Not predicted:** scratch defeat_zombie recovers (4 → 32, the fix-1
+  collapse undone), and BC+RL defeat_skeleton gets worse (40 → 19,
+  and 31 → 17 on the fixture). Neither is explained yet.
+
+![same manager start, table out of view: no memory vs the map summary](../../docs/media/near_stone_pickaxe.gif)
+
+## Level 2: the scripted manager over each worker set
+
+40 lives × env seeds 0-2, paired by world with the fix-1 evaluation, 95%
+bootstrap CI over worlds within seed.
+
+| workers | achievements / life | mean | summary − fix 1 [95% CI] | median length | wood pickaxe | stone | furnace | stone pickaxe | coal | iron |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BC+RL, fix 1 | 10 [8, 12] | 9.6 | | 462 | 84% | 62% | 27% | 32% | 22% | 4% |
+| BC+RL, summary | **12 [9, 13]** | 10.7 | **+1.1 [+0.4, +1.7]** | 491 | 87% | 72% | 48% | 59% | 42% | 15% |
+| scratch, fix 1 | 8 [5, 10] | 7.4 | | 344 | 73% | 32% | 7% | 9% | 12% | 0% |
+| scratch, summary | 8 [6, 11] | 8.2 | **+0.8 [+0.1, +1.6]** | 358 | 75% | 40% | 16% | 22% | 20% | 2% |
+| scripted workers | 16 [15, 16] | 15.0 | | | 99% | | | | | |
+
+**Gain in both arms** by the rule (CI above 0), so the conv-encoder arm is
+not run. Every depth marker rises. In the BC+RL arm, stone-pickaxe reach
+nearly doubles (32% → 59%), coal doubles (22% → 42%) and iron nearly
+quadruples (4% → 15%). Iron rises at the whole-agent level even though
+the worker-level change is not significant: more lives now reach the
+point where the manager calls collect_iron at all.
+
+## What was learned
+
+- **Memory helps once it is in a form the network can use.** The same remembered
+  map that hurt every worker as 3,150 one-hot cells adds +1.1 achievements per
+  life as 52 numbers. #11's conclusion ("the encoding fails, not memory")
+  holds.
+- **The memory win is remembering where you left things.** The largest single
+  effect is walking back to a table that is out of view (5 → 41 of 45). That is
+  the same skill the scripted stone-pickaxe worker gets from its map.
+- **#12 overall:** start states took learned OaK from 7 to 10 achievements
+  per life, and the map summary took it from 10 to 12, against 16 scripted. What
+  remains is fights (skeletons 19 / 120 BC+RL, zombies 49 vs 90) and iron (45
+  vs 120).

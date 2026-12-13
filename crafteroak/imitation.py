@@ -15,6 +15,12 @@ live env have, so a policy trained on one runs on the other:
   off the map. The logs replay ``remember`` over the episode. The one
   difference: the live map also holds the reset view, which the logs do not
   keep (record 0's semantic map is blank).
+- ``near`` (optional, #12 fix 2): a compact summary of the same remembered
+  map, the whole 64x64 of it. For "never seen" and each of the 12 materials:
+  whether any such cell is remembered, the offset (dx, dy) to the nearest
+  one by walking (Manhattan) distance, scaled by 16 and clipped to [-1, 1],
+  and that distance over 32, capped at 1. 52 numbers in place of the
+  window's 3,150 one-hot cells.
 
 **Pairs.** After ``load_episode`` drops the reset record, ``action[i]`` is the
 action taken from the state shown at record ``i - 1``, so the pair is
@@ -51,8 +57,33 @@ N_MEM = len(MAT) + 2                  # 0 never seen, 1..12 materials, off the m
 MEM_DIM = MEM * MEM * N_MEM
 
 
-def obs_dim(memory: bool) -> int:
-    return OBS_DIM + (MEM_DIM if memory else 0)
+NEAR_IDS = len(MAT) + 1                # 0 never seen, 1..12 materials
+NEAR_DIM = NEAR_IDS * 4
+_GX, _GY = np.meshgrid(np.arange(64), np.arange(64), indexing='ij')
+
+
+def obs_dim(memory: bool | str) -> int:
+    """``memory``: False, True (the 15x15 window, #11) or 'near' (#12 fix 2)."""
+    return OBS_DIM + {False: 0, True: MEM_DIM, 'near': NEAR_DIM}[memory]
+
+
+def near_summary(mem: np.ndarray, pos) -> np.ndarray:
+    """(NEAR_DIM,) float32: per id, [known, dx, dy, distance] to its nearest
+    remembered cell (see the module docstring)."""
+    x, y = int(pos[0]), int(pos[1])
+    gx, gy = _GX[:mem.shape[0], :mem.shape[1]], _GY[:mem.shape[0], :mem.shape[1]]
+    d = (np.abs(gx - x) + np.abs(gy - y)).ravel()
+    flat = mem.ravel()
+    out = np.zeros((NEAR_IDS, 4), np.float32)
+    big = 10 ** 6
+    for k in range(NEAR_IDS):
+        dk = np.where(flat == k, d, big)
+        i = int(dk.argmin())
+        if dk[i] == big:
+            continue
+        out[k] = (1, np.clip((gx.flat[i] - x) / 16, -1, 1), np.clip((gy.flat[i] - y) / 16, -1, 1),
+                  min(dk[i], 32) / 32)
+    return out.ravel()
 NOOP = ACTIONS.index('noop')
 NOOP_MODES = ('drop', 'collapse', 'keep')
 
@@ -82,11 +113,11 @@ def game_obs(g: Game) -> tuple[np.ndarray, np.ndarray, int, np.ndarray]:
 
 
 def features(view: np.ndarray, inv: np.ndarray, face: np.ndarray,
-             mem: np.ndarray | None = None) -> np.ndarray:
+             mem: np.ndarray | None = None, near: np.ndarray | None = None) -> np.ndarray:
     """(N, obs_dim) float32 from ``view`` (N, 9, 7), ``inv`` (N, 16), ``face``
-    (N,) and, if given, ``mem`` (N, MEM, MEM)."""
+    (N,) and, if given, ``mem`` (N, MEM, MEM) or ``near`` (N, NEAR_DIM)."""
     n = len(view)
-    out = np.zeros((n, obs_dim(mem is not None)), np.float32)
+    out = np.zeros((n, obs_dim('near' if near is not None else mem is not None)), np.float32)
     v = view.reshape(n, -1).astype(np.int64)
     cells = VIEW_W * VIEW_H
     out[np.arange(n)[:, None], np.arange(cells) * N_IDS + v] = 1
@@ -95,6 +126,8 @@ def features(view: np.ndarray, inv: np.ndarray, face: np.ndarray,
     if mem is not None:
         m = mem.reshape(n, -1).astype(np.int64)
         out[np.arange(n)[:, None], OBS_DIM + np.arange(MEM * MEM) * N_MEM + m] = 1
+    elif near is not None:
+        out[:, OBS_DIM:] = near
     return out
 
 
@@ -103,7 +136,7 @@ def features(view: np.ndarray, inv: np.ndarray, face: np.ndarray,
 def episode_samples(ep: Episode) -> dict[str, np.ndarray]:
     """Every (obs, action) pair that lies in an achievement-terminated segment.
 
-    Keys: ``view`` (N, 9, 7), ``mem`` (N, 15, 15), ``inv`` (N, 16), ``face`` (N,), ``action`` (N,)
+    Keys: ``view`` (N, 9, 7), ``mem`` (N, 15, 15), ``near`` (N, NEAR_DIM), ``inv`` (N, 16), ``face`` (N,), ``action`` (N,)
     env indices, ``worker`` (N,) achievement the segment ends in, ``segment``
     (N,) segment number within the episode, ``pos`` (N,) step within it.
     """
@@ -120,14 +153,16 @@ def episode_samples(ep: Episode) -> dict[str, np.ndarray]:
         rows['segment'] += [s] * len(steps)
         rows['pos'] += list(range(len(steps)))
     obs = np.array(rows['obs'], np.int64)
-    want, crops = set(obs.tolist()), {}
+    want, crops, nears = set(obs.tolist()), {}, {}
     mem = np.zeros(ep.semantic.shape[1:], np.uint8)
     for i in range(max(want, default=-1) + 1):
         remember(mem, ep.semantic[i], ep.player_pos[i])
         if i in want:
             crops[i] = mem_crop(mem, ep.player_pos[i])
+            nears[i] = near_summary(mem, ep.player_pos[i])
     return dict(
         mem=np.array([crops[i] for i in obs], np.uint8).reshape(-1, MEM, MEM),
+        near=np.array([nears[i] for i in obs], np.float32).reshape(-1, NEAR_DIM),
         view=np.array([view_ids(ep.semantic[i], ep.player_pos[i]) for i in obs],
                       np.uint8).reshape(-1, VIEW_W, VIEW_H),
         inv=ep.inventory[obs].astype(np.uint8), face=face[obs].astype(np.uint8),

@@ -1,7 +1,7 @@
 # OaK in Crafter: options agents and human priors on the Lidayan et al. benchmark
 
 A technical report on the work in this repository between 2026-12-04 and
-2026-12-12. The running log behind it is
+2026-12-13. The running log behind it is
 [docs/progress.md](../progress.md); full tables accompany each run under
 [learning/](../../learning/).
 
@@ -18,7 +18,7 @@ Four questions are addressed.
 - **Score.** With both levels hand-written, the agent reaches 16
   achievements per life, against 7 for DQN and 5 for adults. Learning the
   manager alone (hand-written workers kept) gives 15 within DQN's training
-  budget. Learning the workers alone (hand-written manager kept) gives 10,
+  budget. Learning the workers alone (hand-written manager kept) gives 12,
   above DQN but with 4.8 times DQN's environment steps plus human data. An
   agent with both levels learned has not been run.
 - **Human data.** It speeds learning of skills that consist of finding and
@@ -106,7 +106,7 @@ chapters 5 and 6 was done before it.
 | 1 | [Background: the paper, the environment, the plan](01-background.md) | 2026-12-04 | — | motivation and definitions |
 | 2 | [Groundwork: loader, metrics, recorder, behaviour profiles](02-groundwork.md) | 12-04 → 12-08 | #3 #4 #5 | a common measurement pipeline for humans and agents (Q3) |
 | 3 | [Scripted OaK: workers and the tech-tree manager](03-scripted-oak.md) | 12-08 | #1 #2 | the value of options plus game knowledge (Q1) |
-| 4 | [Learned workers: behaviour cloning vs from scratch](04-learned-workers.md) | 12-09, 12-12 | #6 #11 #12 | the value of human data at the worker level (Q2 method 1) |
+| 4 | [Learned workers: behaviour cloning vs from scratch](04-learned-workers.md) | 12-09, 12-12, 12-13 | #6 #11 #12 | the value of human data at the worker level (Q2 method 1) |
 | 5 | [The manager: human order as prior, and learning it from reward](05-manager-and-priors.md) | 12-10 | #7 #8 #15 | the value of human data at the manager level (Q1, Q2 method 2) |
 | 6 | [Children vs adults: per-group cloning and the manager's objective](06-children-vs-adults.md) | 12-11 | #9 | the source of the adult-child difference (Q4) |
 | 7 | [Findings](07-findings.md) | — | — | cross-cutting conclusions |

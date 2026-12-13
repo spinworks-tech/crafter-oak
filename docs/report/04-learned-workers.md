@@ -1,6 +1,6 @@
 # 4. Learned workers: behaviour cloning vs from scratch
 
-*2026-12-09 and 12-12 · issues [#6](https://github.com/spinworks-tech/crafter-oak/issues/6),
+*2026-12-09, 12-12 and 12-13 · issues [#6](https://github.com/spinworks-tech/crafter-oak/issues/6),
 [#11](https://github.com/spinworks-tech/crafter-oak/issues/11),
 [#12](https://github.com/spinworks-tech/crafter-oak/issues/12) ·
 [← scripted OaK](03-scripted-oak.md) · [the manager →](05-manager-and-priors.md)*
@@ -153,11 +153,70 @@ terrain. No worker improved, and the creature workers degraded (eat_cow
 held-out accuracy 0.47 → 0.37) and PPO collapses on the moving targets.
 The conclusion concerns how the map was presented, not memory as such:
 listing every cell of the map as separate inputs to a simple network is the
-wrong representation. Finding a better one is the first item in
-[chapter 8](08-open-threads.md).
+wrong representation. The next section tries a better one.
 
 ![Memory collapse on eat_cow](../media/cow_memory_collapse.gif)
 
 *Clip: the same task with and without the map input. Left, the reactive
 net finds the cow; right, the same arm with the 15×15 window circles
 without closing in until the budget ends.*
+
+## The second fix: the map as a summary (#12, 12-13)
+
+The second fix keeps the remembered map and changes how it is presented.
+In place of 3,150 one-hot cells, the network gets 52 numbers. For "never
+seen" and for each of the 12 materials, they say whether such a cell has
+been seen, the direction to the nearest one, and how far away it is. The
+summary covers the whole remembered map, which is what the scripted workers
+plan on. Everything else was as in the first fix: the manager's start
+states, the training budget, the seeds. The prediction, posted before the
+runs, was that the search workers (iron, coal, stone pickaxe) would improve
+and the rest would stay flat.
+
+With this input, imitation no longer overfits. Held-out accuracy is within
+±0.02 on 12 of 16 workers, where the window had cost 0.07-0.10. Under the
+scripted manager, paired by world against the first fix:
+
+| scripted manager over… | achievements / life | summary − fix 1 [95% CI] | reach stone pickaxe | reach coal | reach iron |
+|---|---|---|---|---|---|
+| BC + RL, manager starts | 10 [8, 12] | | 32% | 22% | 4% |
+| BC + RL, + map summary | **12 [9, 13]** | **+1.1 [+0.4, +1.7]** | 59% | 42% | 15% |
+| scratch, manager starts | 8 [5, 10] | | 9% | 12% | 0% |
+| scratch, + map summary | 8 [6, 11] | +0.8 [+0.1, +1.6] | 22% | 20% | 2% |
+
+Most of the gain comes from one worker, and the prediction picked it
+for a different reason than the one that turned out to matter. The stone
+pickaxe worker succeeds from 113 of 120 manager starts, up from 58, in both
+arms. The manager calls it after mining stone, often far from the table.
+Split by table distance, the worker without memory succeeds in 33 of 35
+starts with the table adjacent, 20 of 40 at 2-9 cells, and 5 of 45 when the
+table is 10 or more cells away, out of view. With the summary it is 35, 37
+and 41: the summary's table entry points back to a table the worker can no
+longer see. Iron and coal moved in the predicted direction but not
+significantly at the worker level (BC + RL iron 34 → 45 of 120). At the
+whole-agent level iron reach still quadruples, because more lives get far
+enough for the manager to call the iron worker at all.
+
+One worker got worse: BC + RL defeat_skeleton, 40 → 19 of 120 (31 → 17
+on the fixture). One recovered from the first fix: scratch defeat_zombie,
+4 → 32. Neither is explained yet.
+
+![Left: the agent's score across the two fixes. Right: stone pickaxe worker success by distance to the table](../media/charts/near_gain.png)
+
+*Figure: left, achievements per life for each worker set: trained on the
+fixture, trained from the manager's start states, then with the map
+summary added. Right, the stone pickaxe worker from the 120 manager starts
+of the evaluation worlds, grouped by how far the nearest table is; grey
+without memory, green with the summary.*
+
+![Same manager start, table out of view: no memory vs the map summary](../media/near_stone_pickaxe.gif)
+
+*Clip: both panels start from the identical saved manager-start state, with
+the table out of view. Left, the worker without memory wanders north to
+the map edge until its budget runs out. Right, the worker with the summary
+walks back to the table it saw earlier and crafts the pickaxe after 26
+steps.*
+
+The memory result from #11 now reads differently. Memory helps once it is
+in a form a small network can use, and what it buys first is remembering
+where things were left.

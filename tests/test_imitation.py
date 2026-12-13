@@ -133,6 +133,32 @@ def test_segments_and_noop():
     assert len(wd['action']) == 8 and wd['train_mask'][env_noop] and not mask[env_noop]
 
 
+def test_near_summary_points_at_the_nearest_remembered_cell():
+    """#12 fix 2: per id, [known, dx/16, dy/16, distance/32], walking distance, clipped."""
+    from crafteroak.workers import MAT
+    mem = np.zeros((64, 64), np.uint8)
+    mem[10:20, 10:20] = MAT['grass']
+    mem[13, 12] = MAT['coal']                 # 3 right, 2 up: distance 5
+    mem[18, 18] = MAT['coal']                 # farther: distance 14
+    mem[60, 10] = MAT['iron']                 # 50 right: offset and distance clip
+    f = I.near_summary(mem, (10, 14)).reshape(-1, 4)
+    assert f.shape == (I.NEAR_IDS, 4) and I.obs_dim('near') == I.OBS_DIM + I.NEAR_DIM
+    assert np.allclose(f[MAT['coal']], [1, 3 / 16, -2 / 16, 5 / 32])
+    assert np.allclose(f[MAT['iron']], [1, 1, -4 / 16, 1])
+    assert np.allclose(f[MAT['grass']], [1, 0, 0, 0])
+    assert np.allclose(f[0], [1, -1 / 16, 0, 1 / 32])  # never seen: just left of the patch
+    assert (f[MAT['diamond']] == 0).all()             # nothing remembered: all zero
+    x = I.features(np.zeros((1, 9, 7), np.uint8), np.zeros((1, 16)), np.array([0]), near=f.ravel()[None])
+    assert x.shape == (1, I.obs_dim('near')) and np.allclose(x[0, I.OBS_DIM:], f.ravel())
+
+
+def test_policy_from_state_restores_every_input_kind():
+    from crafteroak.learned import Policy
+    for kind in (False, True, 'near'):
+        net = Policy.from_state(Policy(memory=kind).state_dict())
+        assert net.memory == kind
+
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

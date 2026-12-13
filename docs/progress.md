@@ -4,17 +4,48 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
-## Where things stand (2026-12-12)
+## Where things stand (2026-12-13)
 
 | question | status | headline |
 |---|---|---|
-| Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 10 (BC + RL, trained from manager starts; 7 with #6's fixture-trained workers) / 8 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
+| Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 12 (BC + RL, trained from manager starts with a map summary; 10 without the map, 7 with #6's fixture-trained workers) / 8 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
 | Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7) and as the learned manager's start (#15); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as a fixed goal order costs 1.1-1.3 per life; a manager cloned on human choices gets a learned manager to 10 achievements 40% sooner, same final score, and keeping it close (KL) costs 1.6 |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
-Done: #1-#8, #10, #11, #15. Open: [#12](https://github.com/spinworks-tech/crafter-oak/issues/12)
-(learned workers under the manager: fix 1 done, fix 2 next), [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+Done: #1-#8, #10-#12, #15. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-13 — Learned workers with a map summary ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12), fix 2)
+
+**Built.**
+- `imitation.near_summary`: 52 numbers from the whole remembered map. For
+  "never seen" and each of the 12 materials: whether it is known, the offset
+  to the nearest cell, and the distance. It replaces #11's 3,150-cell one-hot
+  window.
+- `run.py --near`; `segments.npz` rebuilt with a `near` column (every other
+  column identical); `Policy.from_state` loads any input kind;
+  [`near.py`](../learning/bc_workers/near.py) for the verdict tables.
+
+**Numbers.** Fix 1's arm plus the summary, same budget and seeds. Scripted
+manager, 40 lives × 3 seeds, paired by world against fix 1.
+
+| workers | achievements / life | summary − fix 1 [95% CI] | reach stone pickaxe | reach coal | reach iron |
+|---|---|---|---|---|---|
+| BC + RL, fix 1 | 10 [8, 12] | | 32% | 22% | 4% |
+| BC + RL, + summary | **12 [9, 13]** | **+1.1 [+0.4, +1.7]** | 59% | 42% | 15% |
+| scratch, fix 1 | 8 [5, 10] | | 9% | 12% | 0% |
+| scratch, + summary | 8 [6, 11] | +0.8 [+0.1, +1.6] | 22% | 20% | 2% |
+
+Per worker: the stone pickaxe goes 58 → 113 (BC + RL) and 56 → 109 (scratch)
+of 120 manager starts. Scratch zombie recovers (4 → 32). BC + RL skeleton
+gets worse (40 → 19). Iron and coal rise, but not significantly.
+
+**Learned.** Memory helps once it is in a form a small network can use; #11's window
+overfit, while the summary leaves BC accuracy flat. The win is remembering
+where things are. With the table out of view, the stone-pickaxe worker
+succeeds 41 of 45 times with the summary and 5 of 45 without. #12 is done:
+learned OaK went from 7 to 12 across the two fixes. What remains is fights and iron.
+Details: [learning/bc_workers](../learning/bc_workers/README.md#map-memory-as-a-summary-12-fix-2-2026-12-13).
 
 ## 2026-12-12 — Learned workers from manager start states ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12), fix 1)
 
