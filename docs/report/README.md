@@ -112,6 +112,63 @@ chapters 5 and 6 was done before it.
 | 7 | [Findings](07-findings.md) | — | — | cross-cutting conclusions |
 | 8 | [Open problems](08-open-threads.md) | — | #12 #9 | what remains unanswered |
 
+## TL;DR: does OaK beat DQN and the humans?
+
+Status on 2026-12-13.
+
+**Not yet as a learned agent.** The options agent scores significantly more
+achievements than both DQN and the humans, but every version that has been
+run has at least one of its two levels written by hand with knowledge of the
+game's rules. An agent with both levels learned has not been run, so there is
+no evidence either way on whether the OaK architecture beats them unaided.
+
+Mean achievements, with the difference and its 95% interval. An interval that
+excludes zero is a statistically clear difference.
+
+| agent | what is hand-written | per life | minus DQN (6.7) | minus adults (5.8) |
+|---|---|---|---|---|
+| learned workers, from human data | manager | 10.7 | +4.0 [+2.8, +5.2] | +4.9 [+3.7, +6.1] |
+| learned workers, from scratch | manager | 8.2 | +1.5 [+0.2, +2.8] | +2.4 [+1.0, +3.7] |
+| learned manager | workers | 13.7 | +7.0 [+5.9, +8.1] | +7.9 [+6.8, +9.0] |
+| reference, nothing learned | both | 15.0 | +8.3 [+7.4, +9.2] | +9.2 [+8.2, +10.2] |
+
+Humans restart several times in a session, so one life understates them. Over
+the same number of steps as a typical adult session (about 4,400), counting
+each achievement once:
+
+| agent | what is hand-written | per session | minus DQN (10.8) | minus adults (12.1) |
+|---|---|---|---|---|
+| learned workers, from human data | manager | 14.7 | +4.0 [+3.2, +4.8] | +2.6 [+1.6, +3.7] |
+| learned workers, from scratch | manager | 14.0 | +3.2 [+1.8, +4.4] | +1.9 [+0.3, +3.3] |
+| learned manager | workers | 15.9 | +5.1 [+4.6, +5.7] | +3.8 [+2.9, +4.7] |
+
+The agents are also ahead of children, per life and per session.
+
+**Why this is not a like-for-like win:**
+
+- **Game knowledge.** The hand-written level encodes the rules. The humans had
+  no instructions, and DQN was given none. Even the "learned workers" were
+  given one sub-goal and reward per achievement, restrictions on which buttons
+  each may press, and training start states produced by the hand-written
+  manager.
+- **Input.** Our agents read the screen as a grid of named objects plus the
+  inventory. DQN learns from pixels.
+- **Experience.** The learned workers used 4.8M training steps, against 1M for
+  DQN and a few thousand for a person. On learning speed the humans win by a
+  wide margin.
+- **Behaviour.** A higher score is not human-like play ([finding
+  6](07-findings.md)).
+- **Few training runs.** The learned agents have 3 training seeds each. All
+  seeds are above the DQN and adult means, but intervals from 3 seeds are
+  rough.
+
+**What would settle it:** run the learned manager over the learned workers,
+and compare that agent in the same way.
+
+Method and full tables, including children:
+[learning/significance.md](../../learning/significance.md), produced by
+[learning/significance.py](../../learning/significance.py).
+
 ## Conventions
 
 - Each chapter states the question, the method, the numbers, and the
