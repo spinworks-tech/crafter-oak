@@ -1,16 +1,16 @@
 # Approach
 
-The architecture is the one from [gta1-gym's options agent](https://github.com/spinworks-tech/gta1-gym/blob/main/docs/oak-design.md): workers with their own goal, termination test and action mask; a manager that picks a worker and a goal and is judged on game outcome only. What changes in Crafter is that every piece we had to dig out of PlayStation RAM is given.
+The agent is an options agent: workers with their own goal, termination test and action mask, and a manager that picks a worker and is judged on game outcome only. Crafter provides directly most of what such an agent needs:
 
-| piece | gta1-gym | crafter-oak |
-|---|---|---|
-| termination test | RAM bytes (`ctrl_mode`, position, arrow target) | achievement counter went up; inventory changed |
-| worker state | position, heading, bearing, police cars from RAM | 9×9 semantic view, inventory, facing tile |
-| goal source | the game's yellow arrow | the tech tree, or the human unlock order |
-| action masks | `enter_exit` only inside its own option | craft/place actions only inside their options |
-| road map ("knowledge") | histogram of driven cells | semantic map is given; nothing to build |
-| evaluation variance | sticky actions on a deterministic emulator | world seed |
-| speed | ~hundreds of steps/s per core, one process per core | thousands of steps/s, plain Python |
+| piece | source in Crafter |
+|---|---|
+| termination test | achievement counter went up; inventory changed |
+| worker state | 9×9 semantic view, inventory, facing tile |
+| goal source | the tech tree, or the human unlock order |
+| action masks | craft/place actions exist only inside their options |
+| map ("knowledge") | the semantic map is given; nothing to build |
+| evaluation variance | world seed |
+| speed | thousands of steps/s, plain Python |
 
 ## Options
 
@@ -27,7 +27,7 @@ Masks: a `make_*` or `place_*` action exists only inside its own option; `sleep`
 
 ## Manager
 
-v1 scripted: walk the tech tree in the order the preconditions allow, preferring the next cheapest unlocked achievement; keep food, drink and energy above thresholds by preempting with `eat_cow`, `collect_drink`, `wake_up`. This is the baseline and the demonstration source for a learned manager, exactly as the scripted GTA manager was.
+v1 scripted: walk the tech tree in the order the preconditions allow, preferring the next cheapest unlocked achievement; keep food, drink and energy above thresholds by preempting with `eat_cow`, `collect_drink`, `wake_up`. This is the baseline and the demonstration source for a learned manager.
 
 v2 learned: options as the action space, reward = new achievements this episode (what the paper and Crafter both score), no shaping. Human prior variants are Q2 in [Research Questions](Research-Questions).
 

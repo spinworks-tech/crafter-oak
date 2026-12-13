@@ -136,8 +136,6 @@ Experiment 2 done (2026-12-11). *Objective:* the learned manager rewarded by one
 
 ## Evaluation rules that apply to all four
 
-Carried over from gta1-gym, where each was learned the hard way:
-
 - Medians and quartiles, at least 40 episodes, 2-3 seeds per arm. Achievement counts are long-tailed.
 - Any per-episode shaping term is compared against its geometric ceiling before being trusted.
 - No shaping on the manager. Dense signals only inside workers, behind a termination test.
