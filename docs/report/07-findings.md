@@ -88,3 +88,11 @@ the explorers.** They appear even for an agent that has stopped learning.
 **12. The rules for judging each experiment were fixed before it ran,** and
 posted on its issue. Some expected results did not survive them, for example
 that a manager imitating children would play like a child. (All chapters.)
+
+## On planning
+
+**13. An accurate option model did not by itself make the manager learn
+faster.** A manager that plans one choice ahead with a learned model of the
+options was level with PPO at 100k steps over learned workers (−0.1, interval
+−0.9 to +0.8) and behind it over hand-written workers (−3.6). The model's
+predictions were good; the value learner using them was not. (Chapter 5, #17.)

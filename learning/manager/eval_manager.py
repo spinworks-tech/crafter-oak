@@ -13,7 +13,9 @@ lives (``uniform``: every open goal equally likely).
 
 ``--manager DIR --arm flat|rules`` (#8) plays the learned manager
 ``DIR/<arm>_s<seed>.pt`` (``crafteroak/learned_manager.py``), sampling its
-choices; the net trained with seed ``s`` plays on env seed ``s``.
+choices (``--greedy``: taking the most likely); the net trained with seed
+``s`` plays on env seed ``s``. A value net from ``learning/planning`` (#17)
+is read from the same place and always plays greedily.
 
 ``--learned DIR`` replaces every worker that has a net ``DIR/<name>_s<seed>.pt``
 with a ``learned.LearnedWorker`` (scripted start/status/mask, the net's
@@ -64,7 +66,7 @@ _RE = re.compile(r'ach(\d+)-len(\d+)')
 
 
 def play(args) -> list[dict]:
-    seed, start, episodes, record, learned, name, prior, data, mgr, idle = args
+    seed, start, episodes, record, learned, name, prior, data, mgr, idle, greedy = args
     if prior == 'uniform':
         prior = UnlockPrior.uniform()
     elif prior is not None:
@@ -73,10 +75,10 @@ def play(args) -> list[dict]:
         import torch
         torch.set_num_threads(1)
     if mgr is not None:
-        from crafteroak.learned_manager import LearnedManager, ManagerNet
+        from crafteroak.learned_manager import LearnedManager
+        from crafteroak.planning import load_net
         mdir, arm = mgr
-        net = ManagerNet()
-        net.load_state_dict(torch.load(mdir / f'{arm}_s{seed}.pt'))
+        net = load_net(mdir / f'{arm}_s{seed}.pt')
     env = crafter.Env(seed=seed)
     env._episode = start   # reset() makes world hash((seed, episode + 1)): chunks see the same worlds
     if record is not None:
@@ -86,7 +88,7 @@ def play(args) -> list[dict]:
     for ep in range(start, start + episodes):
         g.reset()
         if mgr is not None:
-            manager = LearnedManager(net, arm, seed=seed * 1000 + ep)
+            manager = LearnedManager(net, arm, seed=seed * 1000 + ep, greedy=greedy)
         else:
             manager = Manager(seed=seed * 1000 + ep, prior=prior)
         if learned is not None:
@@ -156,13 +158,14 @@ def main() -> None:
     ap.add_argument('--arm', choices=('flat', 'rules'), default='flat')
     ap.add_argument('--idle', action='store_true',
                     help='learned workers may press noop (#9: nets cloned with the idles kept)')
+    ap.add_argument('--greedy', action='store_true', help='learned manager takes its most likely option')
     ap.add_argument('--no-reference', action='store_true', help='skip the dataset reference rows')
     ap.add_argument('--chunks', type=int, default=1, help='processes per seed')
     a = ap.parse_args()
 
     size = -(-a.episodes // a.chunks)
     jobs = [(s, c, min(size, a.episodes - c), a.record, a.learned, a.name, a.prior, a.data,
-             None if a.manager is None else (a.manager, a.arm), a.idle)
+             None if a.manager is None else (a.manager, a.arm), a.idle, a.greedy)
             for s in a.seeds for c in range(0, a.episodes, size)]
     with Pool(len(jobs)) as pool:
         eps = [e for r in pool.map(play, jobs) for e in r]

@@ -71,8 +71,10 @@ Why this is not a like-for-like win:
 - **Children and adults choose goals alike.** They differ in how they carry
   them out; the part that cloning reproduces is time spent idle.
 
-Not done: the agent does not discover its own skills, has no learned model of
-its options and does not plan. Those are the larger parts of OaK still missing.
+Not done: the agent does not discover its own skills. A first attempt at the
+other missing part of OaK, planning with a learned model of the options, gave
+an accurate model but did not learn faster than PPO
+([learning/planning](learning/planning/README.md)).
 See [open problems](docs/report/08-open-threads.md). Dated results are in
 [docs/progress.md](docs/progress.md) and the research questions in the
 [wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Research-Questions).
@@ -136,6 +138,7 @@ crafteroak/metrics.py the paper's entropy, information gain and empowerment, per
 crafteroak/profiles.py behaviour profiles per group: unlock order, time, space, death cause
 crafteroak/learned.py worker networks: observations, cloning, PPO
 crafteroak/learned_manager.py manager network and semi-MDP PPO
+crafteroak/planning.py option model and the planning manager
 learning/             one folder per evaluated run, with its table and failure modes
 learning/significance.py  leads over DQN and humans, with bootstrap intervals
 docs/report/          the technical report

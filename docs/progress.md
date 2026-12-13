@@ -13,7 +13,33 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
-Done: #1-#8, #10-#12, #15, #16. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+Done: #1-#8, #10-#12, #15-#17. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-13 — Option models and planning ([#17](https://github.com/spinworks-tech/crafter-oak/issues/17))
+
+**Built.** [`crafteroak/planning.py`](../crafteroak/planning.py): an option
+model (success, reward, duration, end of life, next manager observation) and a
+Q-learning manager that uses it for one-step Dyna targets;
+[`learning/planning`](../learning/planning/README.md); `eval_manager.py
+--greedy`.
+
+**Numbers.** 100k env steps, 3 seeds, 40 lives each; mean achievements per life.
+
+| manager | learned workers (scratch) | hand-written workers |
+|---|---|---|
+| planning | 6.5 | 6.7 |
+| planning off | 5.0 | 6.5 |
+| PPO, 100k steps | 6.6 | 10.2 |
+| PPO, 1M steps | 9.6 | 13.7 |
+
+**Learned.** By the rules posted before the runs, planning did not learn faster
+than PPO (−0.1 [−0.9, +0.8] and −3.6 [−4.8, −2.3]). The model helped the value
+learner over learned workers (+1.6 [+0.7, +2.5]) and not over hand-written ones.
+The model's predictions are accurate; the value learner picks `collect_drink`
+for 80-88% of its choices.
+
+**Next.** Use the same model for lookahead over several choices, or to train
+the PPO manager on imagined lives.
 
 ## 2026-12-13 — Both levels learned ([#16](https://github.com/spinworks-tech/crafter-oak/issues/16))
 

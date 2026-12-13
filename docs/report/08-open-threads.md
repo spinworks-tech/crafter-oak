@@ -15,12 +15,20 @@ zombies (49 against 90) and iron (45 against 120). Stronger workers would
 also sharpen the children-adults depth test, which still uses imitation-only
 workers trained on the fixture, too weak for a difference to show.
 
+## Planning that pays off ([#17](https://github.com/spinworks-tech/crafter-oak/issues/17))
+
+A learned model of the options predicts their outcomes well, but planning one
+choice ahead with it did not beat PPO (chapter 5). Two uses of the same model
+remain untried: looking several choices ahead when deciding, and training the
+PPO manager on imagined lives. The value learner's habit of repeating a free
+option also needs a fix before either is tested.
+
 ## Skills that nobody designed
 
 Both levels can now be learned (chapter 5), but the 16 options themselves, their
 success tests and their start conditions are hand-picked from the game's
 achievement counters. Discovering them is the largest step missing from the OaK
-loop, along with learned option models and planning. A first test is to segment
+loop. A first test is to segment
 the human recordings without the achievement labels and see how many of the 16
 skills come back.
 

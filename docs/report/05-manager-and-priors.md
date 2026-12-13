@@ -167,3 +167,39 @@ hand-written. The rules for judging it were posted on
 - **It learns a narrow game.** It almost never chooses `defeat_skeleton`, the
   scratch variant also almost never `eat_cow`, and all 120 lives end in death.
 
+## Option models and planning (#17, 12-13)
+
+Everything above learns the manager by trial and error. OaK proposes more: the
+agent should learn a *model* of each option (what it leads to and how long it
+takes) and *plan* with those models, and so need less experience. This was
+tested with the options already built. The rules were posted on
+[#17](https://github.com/spinworks-tech/crafter-oak/issues/17) before the runs.
+
+The model predicts, for any option from the manager's view, whether it will
+succeed, the achievements gained, the steps taken, whether the life ends and
+what the manager will see next. The planning manager learns a value for each
+option. Each real choice teaches the value of the option taken; the model then
+supplies an imagined outcome for every other option that could have started in
+the same state. With planning off, only the real choices are used. All three
+managers get 100k steps, a tenth of the PPO manager's budget.
+
+![Planning at 100k steps against PPO at 100k and 1M](../media/charts/planning.png)
+
+*Figure: mean achievements per life. Dots are the three training seeds.*
+
+| difference in mean achievements | over learned workers | over hand-written workers |
+|---|---|---|
+| planning − PPO, both at 100k steps | −0.1 [−0.9, +0.8] | −3.6 [−4.8, −2.3] |
+| planning − planning off | +1.6 [+0.7, +2.5] | +0.2 [−1.4, +1.6] |
+
+- **Planning did not learn faster than PPO**, in either worker set.
+- **The model is accurate.** Its predicted success rates and durations match
+  lives it did not train on, except for options the agent rarely tried.
+- **The value learner is the weak part.** In evaluation, 80-88% of its choices
+  are `collect_drink`, which is free next to water; it does not separate
+  options whose values are nearly tied.
+- **The model looks only one choice ahead** and only from states already
+  visited, so it cannot shorten the search for deep achievements.
+
+This is a negative result for one cheap form of planning, not for option
+models. Details: [learning/planning](../../learning/planning/README.md).

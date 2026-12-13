@@ -461,7 +461,35 @@ def leads():
     save(fig, 'leads.png')
 
 
+def planning():
+    """#17: planning manager at 100k steps against PPO, per worker set."""
+    rows = ['planning\n100k steps', 'planning off\n100k steps', 'PPO\n100k steps', 'PPO\n1M steps']
+    data = {  # mean, per-seed means
+        'over learned workers (no human data)': [(6.5, (6.2, 6.5, 7.0)), (5.0, (5.2, 4.4, 5.3)),
+                                                 (6.6, (6.7, 6.9, 6.4)), (9.6, (9.9, 9.3, 9.4))],
+        'over hand-written workers': [(6.7, (6.9, 7.0, 6.1)), (6.5, (5.5, 7.6, 6.4)),
+                                      (10.2, (10.1, 10.8, 9.9)), (13.7, (14.2, 13.8, 13.2))],
+    }
+    grey = '#a8adb3'
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6), sharex=True, sharey=True)
+    y = [3, 2, 1, 0]
+    for ax, (name, vals) in zip(axes, data.items()):
+        for yy, (m, seeds), c in zip(y, vals, (OAK, grey, grey, grey)):
+            ax.barh(yy, m, height=0.5, color=c)
+            ax.plot(seeds, [yy] * 3, 'o', markersize=4.5, color=INK, markerfacecolor='white', markeredgewidth=1)
+            ax.text(max(m, *seeds) + 0.3, yy, f'{m}', va='center', fontsize=8.5)
+        ax.set_title(name, loc='left', fontsize=9.5)
+        style(ax)
+    axes[0].set_yticks(y, rows)
+    axes[0].set_xlim(0, 16)
+    fig.supxlabel('mean achievements per life (dots: the three training seeds)', fontsize=8.5, color=INK2)
+    fig.suptitle('Planning with option models did not learn faster than PPO', x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    save(fig, 'planning.png')
+
+
 if __name__ == '__main__':
+    planning()
     lead_explained()
     leads()
     oak_architecture()

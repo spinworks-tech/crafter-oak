@@ -1,0 +1,5304 @@
+{
+ "episodes": [
+  {
+   "seed": 0,
+   "episode": 0,
+   "length": 332,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_sapling": 115,
+    "collect_drink": 176,
+    "collect_wood": 188,
+    "place_table": 201,
+    "wake_up": 269,
+    "make_wood_sword": 278
+   },
+   "actions": {
+    "move_up": 86,
+    "move_right": 76,
+    "move_down": 64,
+    "move_left": 48,
+    "do": 35,
+    "place_table": 2,
+    "sleep": 18,
+    "make_wood_sword": 3
+   },
+   "exits": {
+    "collect_drink:success": 2,
+    "collect_wood:success": 7,
+    "collect_sapling:success": 2,
+    "place_table:success": 2,
+    "wake_up:success": 1,
+    "make_wood_sword:success": 3,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_drink": 2,
+    "collect_wood": 7,
+    "collect_sapling": 2,
+    "place_table": 2,
+    "wake_up": 2,
+    "make_wood_sword": 3
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 1,
+   "length": 58,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 5,
+    "place_table": 12,
+    "make_wood_sword": 13,
+    "make_wood_pickaxe": 33,
+    "collect_stone": 38
+   },
+   "actions": {
+    "move_right": 12,
+    "move_up": 30,
+    "do": 10,
+    "place_table": 2,
+    "make_wood_sword": 2,
+    "move_left": 1,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 8,
+    "place_table:success": 2,
+    "make_wood_sword:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_wood": 9,
+    "place_table": 2,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 2,
+   "length": 316,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_drink": 15,
+    "collect_sapling": 40,
+    "collect_wood": 46,
+    "place_table": 70,
+    "make_wood_pickaxe": 102,
+    "place_plant": 103,
+    "eat_cow": 205,
+    "make_wood_sword": 250
+   },
+   "actions": {
+    "move_up": 31,
+    "move_down": 24,
+    "move_right": 30,
+    "move_left": 13,
+    "do": 197,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "place_plant": 1,
+    "make_wood_sword": 1,
+    "sleep": 17
+   },
+   "exits": {
+    "collect_drink:success": 3,
+    "collect_sapling:success": 5,
+    "collect_wood:success": 4,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "place_plant:success": 1,
+    "make_wood_sword:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_drink": 3,
+    "collect_sapling": 5,
+    "collect_wood": 4,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "place_plant": 1,
+    "make_wood_sword": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 3,
+   "length": 374,
+   "died": true,
+   "cause": "drink+energy",
+   "unlocks": {
+    "collect_wood": 3,
+    "place_table": 12,
+    "make_wood_pickaxe": 13,
+    "collect_drink": 15,
+    "collect_sapling": 38,
+    "collect_stone": 91,
+    "make_wood_sword": 178,
+    "eat_cow": 213,
+    "defeat_skeleton": 272,
+    "collect_coal": 301
+   },
+   "actions": {
+    "move_right": 74,
+    "do": 109,
+    "move_down": 87,
+    "place_table": 1,
+    "make_wood_pickaxe": 7,
+    "move_up": 66,
+    "move_left": 29,
+    "make_wood_sword": 1
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 3,
+    "collect_drink:success": 1,
+    "collect_sapling:success": 2,
+    "collect_stone:success": 1,
+    "make_wood_sword:success": 1,
+    "eat_cow:success": 1,
+    "collect_coal:success": 1,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_wood": 4,
+    "place_table": 1,
+    "make_wood_pickaxe": 3,
+    "collect_drink": 2,
+    "collect_sapling": 2,
+    "collect_stone": 1,
+    "make_wood_sword": 1,
+    "eat_cow": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 4,
+   "length": 50,
+   "died": true,
+   "cause": "unknown",
+   "unlocks": {
+    "collect_wood": 13,
+    "collect_sapling": 40
+   },
+   "actions": {
+    "move_right": 10,
+    "move_up": 6,
+    "move_left": 6,
+    "do": 24,
+    "move_down": 2,
+    "sleep": 2
+   },
+   "exits": {
+    "collect_wood:success": 1,
+    "collect_sapling:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 1,
+    "collect_sapling": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 5,
+   "length": 353,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_sapling": 3,
+    "collect_drink": 34,
+    "collect_wood": 48,
+    "wake_up": 63,
+    "place_table": 79,
+    "make_wood_sword": 80,
+    "make_wood_pickaxe": 88,
+    "collect_stone": 178,
+    "make_stone_pickaxe": 233
+   },
+   "actions": {
+    "do": 66,
+    "move_up": 109,
+    "move_left": 60,
+    "move_right": 57,
+    "move_down": 38,
+    "sleep": 16,
+    "place_table": 1,
+    "make_wood_sword": 3,
+    "make_wood_pickaxe": 2,
+    "make_stone_pickaxe": 1
+   },
+   "exits": {
+    "collect_sapling:success": 5,
+    "collect_drink:success": 2,
+    "collect_wood:success": 8,
+    "wake_up:success": 3,
+    "place_table:success": 1,
+    "make_wood_sword:success": 3,
+    "make_wood_pickaxe:success": 2,
+    "collect_stone:success": 3,
+    "make_stone_pickaxe:success": 1,
+    "collect_stone:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 5,
+    "collect_drink": 2,
+    "collect_wood": 8,
+    "wake_up": 3,
+    "place_table": 1,
+    "make_wood_sword": 3,
+    "make_wood_pickaxe": 2,
+    "collect_stone": 4,
+    "make_stone_pickaxe": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 6,
+   "length": 318,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_drink": 33,
+    "collect_wood": 41,
+    "wake_up": 56,
+    "place_table": 57,
+    "collect_sapling": 65,
+    "make_wood_pickaxe": 70,
+    "place_plant": 72,
+    "make_wood_sword": 76,
+    "eat_cow": 183,
+    "collect_stone": 267,
+    "collect_coal": 296
+   },
+   "actions": {
+    "move_up": 74,
+    "move_left": 38,
+    "do": 69,
+    "move_right": 47,
+    "move_down": 55,
+    "sleep": 28,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "place_plant": 1,
+    "make_wood_sword": 4
+   },
+   "exits": {
+    "collect_drink:success": 4,
+    "collect_wood:success": 7,
+    "wake_up:success": 4,
+    "place_table:success": 1,
+    "collect_sapling:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "place_plant:success": 1,
+    "make_wood_sword:success": 3,
+    "eat_cow:success": 1,
+    "collect_stone:success": 2,
+    "collect_coal:success": 1,
+    "make_wood_sword:dead": 1
+   },
+   "picks": {
+    "collect_drink": 4,
+    "collect_wood": 7,
+    "wake_up": 4,
+    "place_table": 1,
+    "collect_sapling": 1,
+    "make_wood_pickaxe": 1,
+    "place_plant": 1,
+    "make_wood_sword": 4,
+    "eat_cow": 1,
+    "collect_stone": 2,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 7,
+   "length": 353,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 24,
+    "place_table": 27,
+    "wake_up": 47,
+    "make_wood_sword": 64,
+    "place_plant": 96
+   },
+   "actions": {
+    "move_right": 45,
+    "move_up": 88,
+    "do": 70,
+    "place_table": 2,
+    "move_left": 39,
+    "sleep": 15,
+    "move_down": 88,
+    "make_wood_sword": 5,
+    "place_plant": 1
+   },
+   "exits": {
+    "collect_wood:success": 9,
+    "collect_sapling:success": 5,
+    "place_table:success": 2,
+    "wake_up:success": 2,
+    "make_wood_sword:success": 5,
+    "place_plant:success": 1,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_wood": 9,
+    "collect_sapling": 5,
+    "place_table": 2,
+    "wake_up": 2,
+    "make_wood_sword": 5,
+    "place_plant": 1,
+    "collect_drink": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 8,
+   "length": 394,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 18,
+    "eat_cow": 22,
+    "collect_wood": 45,
+    "collect_drink": 80,
+    "place_table": 135,
+    "make_wood_sword": 136,
+    "wake_up": 218,
+    "place_plant": 226
+   },
+   "actions": {
+    "move_right": 78,
+    "move_up": 47,
+    "do": 82,
+    "move_down": 70,
+    "move_left": 43,
+    "place_table": 51,
+    "make_wood_sword": 3,
+    "sleep": 19,
+    "place_plant": 1
+   },
+   "exits": {
+    "eat_cow:success": 1,
+    "collect_wood:success": 6,
+    "collect_drink:success": 3,
+    "place_table:budget": 1,
+    "place_table:success": 1,
+    "make_wood_sword:success": 3,
+    "collect_sapling:success": 2,
+    "wake_up:success": 1,
+    "place_plant:success": 1,
+    "defeat_zombie:dead": 1
+   },
+   "picks": {
+    "eat_cow": 1,
+    "collect_wood": 6,
+    "collect_drink": 3,
+    "place_table": 2,
+    "make_wood_sword": 3,
+    "collect_sapling": 2,
+    "wake_up": 1,
+    "place_plant": 1,
+    "defeat_zombie": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 9,
+   "length": 397,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_sapling": 16,
+    "collect_wood": 26,
+    "wake_up": 67,
+    "place_plant": 82,
+    "place_table": 120,
+    "make_wood_pickaxe": 121,
+    "make_wood_sword": 132,
+    "collect_stone": 148
+   },
+   "actions": {
+    "do": 90,
+    "move_right": 75,
+    "move_up": 61,
+    "move_down": 82,
+    "sleep": 35,
+    "move_left": 45,
+    "place_plant": 2,
+    "place_table": 1,
+    "make_wood_pickaxe": 2,
+    "make_wood_sword": 4
+   },
+   "exits": {
+    "collect_sapling:success": 3,
+    "collect_wood:success": 6,
+    "wake_up:success": 3,
+    "place_plant:success": 2,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 2,
+    "make_wood_sword:success": 2,
+    "collect_stone:success": 2,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 3,
+    "collect_wood": 6,
+    "wake_up": 3,
+    "place_plant": 2,
+    "place_table": 1,
+    "make_wood_pickaxe": 2,
+    "make_wood_sword": 2,
+    "collect_stone": 2,
+    "collect_drink": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 10,
+   "length": 323,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 6,
+    "collect_drink": 16,
+    "place_table": 19,
+    "make_wood_sword": 20,
+    "collect_sapling": 27,
+    "make_wood_pickaxe": 31,
+    "wake_up": 72,
+    "collect_stone": 138,
+    "collect_coal": 167
+   },
+   "actions": {
+    "move_left": 55,
+    "move_up": 52,
+    "do": 131,
+    "move_down": 47,
+    "move_right": 28,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 4,
+    "sleep": 4
+   },
+   "exits": {
+    "collect_wood:success": 9,
+    "collect_drink:success": 1,
+    "place_table:success": 1,
+    "make_wood_sword:success": 1,
+    "collect_sapling:success": 3,
+    "make_wood_pickaxe:success": 4,
+    "wake_up:success": 2,
+    "collect_stone:success": 3,
+    "collect_coal:success": 2,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_wood": 10,
+    "collect_drink": 1,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "collect_sapling": 3,
+    "make_wood_pickaxe": 4,
+    "wake_up": 2,
+    "collect_stone": 3,
+    "collect_coal": 2
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 11,
+   "length": 186,
+   "died": true,
+   "cause": "lava",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 7,
+    "place_table": 75,
+    "collect_drink": 84,
+    "make_wood_sword": 93,
+    "wake_up": 128,
+    "make_wood_pickaxe": 130,
+    "collect_stone": 174
+   },
+   "actions": {
+    "move_right": 40,
+    "move_up": 16,
+    "do": 74,
+    "move_left": 10,
+    "place_table": 2,
+    "move_down": 33,
+    "make_wood_sword": 2,
+    "sleep": 8,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_sapling:success": 4,
+    "place_table:success": 2,
+    "collect_drink:success": 1,
+    "make_wood_sword:success": 2,
+    "wake_up:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "collect_stone:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "collect_sapling": 4,
+    "place_table": 2,
+    "collect_drink": 1,
+    "make_wood_sword": 2,
+    "wake_up": 1,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 2
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 12,
+   "length": 402,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_wood": 5,
+    "place_table": 9,
+    "make_wood_sword": 14,
+    "collect_sapling": 26,
+    "place_plant": 27,
+    "collect_drink": 31,
+    "make_wood_pickaxe": 39
+   },
+   "actions": {
+    "move_up": 89,
+    "move_left": 56,
+    "do": 30,
+    "place_table": 1,
+    "move_right": 126,
+    "make_wood_sword": 2,
+    "move_down": 96,
+    "place_plant": 1,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "place_table:success": 1,
+    "make_wood_sword:success": 2,
+    "collect_sapling:success": 1,
+    "place_plant:success": 1,
+    "collect_drink:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:budget": 1,
+    "collect_stone:dead": 1
+   },
+   "picks": {
+    "collect_wood": 4,
+    "place_table": 1,
+    "make_wood_sword": 2,
+    "collect_sapling": 1,
+    "place_plant": 1,
+    "collect_drink": 1,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 2
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 13,
+   "length": 338,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 21,
+    "collect_sapling": 76
+   },
+   "actions": {
+    "move_right": 28,
+    "move_up": 40,
+    "move_left": 21,
+    "move_down": 92,
+    "do": 157
+   },
+   "exits": {
+    "collect_drink:budget": 1,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_drink": 2
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 14,
+   "length": 44,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_sapling": 10,
+    "collect_wood": 13,
+    "collect_drink": 34
+   },
+   "actions": {
+    "do": 15,
+    "move_right": 6,
+    "move_down": 1,
+    "move_up": 13,
+    "move_left": 1,
+    "sleep": 8
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "collect_wood:success": 1,
+    "collect_drink:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "collect_wood": 1,
+    "collect_drink": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 15,
+   "length": 212,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 7,
+    "collect_wood": 16,
+    "collect_drink": 22,
+    "wake_up": 59,
+    "place_table": 78,
+    "place_plant": 87,
+    "make_wood_sword": 148,
+    "make_wood_pickaxe": 170,
+    "collect_stone": 182
+   },
+   "actions": {
+    "do": 76,
+    "move_down": 36,
+    "move_right": 25,
+    "move_up": 28,
+    "move_left": 25,
+    "sleep": 15,
+    "place_table": 3,
+    "place_plant": 1,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_sapling:success": 3,
+    "collect_wood:success": 8,
+    "collect_drink:success": 2,
+    "wake_up:success": 2,
+    "place_table:success": 3,
+    "place_plant:success": 1,
+    "make_wood_sword:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 3,
+    "collect_wood": 8,
+    "collect_drink": 2,
+    "wake_up": 2,
+    "place_table": 3,
+    "place_plant": 1,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 16,
+   "length": 58,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 5,
+    "collect_drink": 10,
+    "collect_sapling": 25,
+    "place_table": 33
+   },
+   "actions": {
+    "move_down": 14,
+    "move_right": 12,
+    "do": 15,
+    "move_up": 6,
+    "move_left": 9,
+    "place_table": 1,
+    "sleep": 1
+   },
+   "exits": {
+    "collect_wood:success": 2,
+    "collect_drink:success": 2,
+    "place_table:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 2,
+    "collect_drink": 2,
+    "place_table": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 17,
+   "length": 372,
+   "died": true,
+   "cause": "drink+energy",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_drink": 65,
+    "collect_sapling": 67,
+    "place_table": 72,
+    "make_wood_sword": 88,
+    "make_wood_pickaxe": 128,
+    "eat_cow": 151,
+    "collect_stone": 162
+   },
+   "actions": {
+    "move_right": 108,
+    "move_up": 58,
+    "do": 81,
+    "move_down": 64,
+    "move_left": 57,
+    "place_table": 2,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_drink:success": 4,
+    "collect_sapling:success": 2,
+    "place_table:success": 2,
+    "make_wood_sword:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "collect_drink": 4,
+    "collect_sapling": 2,
+    "place_table": 2,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 18,
+   "length": 413,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_drink": 34,
+    "wake_up": 47,
+    "collect_wood": 54,
+    "collect_sapling": 55,
+    "place_table": 146,
+    "make_wood_pickaxe": 147,
+    "make_wood_sword": 193
+   },
+   "actions": {
+    "move_down": 30,
+    "move_up": 51,
+    "move_left": 92,
+    "move_right": 111,
+    "do": 56,
+    "sleep": 20,
+    "place_table": 51,
+    "make_wood_pickaxe": 1,
+    "make_wood_sword": 1
+   },
+   "exits": {
+    "collect_drink:success": 3,
+    "wake_up:success": 2,
+    "collect_wood:success": 4,
+    "place_table:budget": 1,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "make_wood_sword:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_drink": 3,
+    "wake_up": 2,
+    "collect_wood": 4,
+    "place_table": 2,
+    "make_wood_pickaxe": 1,
+    "make_wood_sword": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 19,
+   "length": 374,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_wood": 15,
+    "collect_drink": 17,
+    "place_table": 26,
+    "make_wood_pickaxe": 27,
+    "collect_stone": 55,
+    "make_stone_pickaxe": 163,
+    "make_wood_sword": 164,
+    "collect_sapling": 214,
+    "place_plant": 216,
+    "collect_coal": 250
+   },
+   "actions": {
+    "move_left": 31,
+    "move_up": 53,
+    "move_down": 72,
+    "do": 74,
+    "move_right": 65,
+    "place_table": 1,
+    "make_wood_pickaxe": 73,
+    "make_stone_pickaxe": 2,
+    "make_wood_sword": 2,
+    "place_plant": 1
+   },
+   "exits": {
+    "collect_drink:success": 2,
+    "collect_wood:success": 3,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 3,
+    "make_wood_pickaxe:budget": 1,
+    "make_stone_pickaxe:success": 1,
+    "make_wood_sword:success": 2,
+    "collect_sapling:success": 1,
+    "place_plant:success": 1,
+    "collect_sapling:dead": 1
+   },
+   "picks": {
+    "collect_drink": 2,
+    "collect_wood": 3,
+    "place_table": 1,
+    "make_wood_pickaxe": 2,
+    "collect_stone": 3,
+    "make_stone_pickaxe": 1,
+    "make_wood_sword": 2,
+    "collect_sapling": 2,
+    "place_plant": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 20,
+   "length": 409,
+   "died": true,
+   "cause": "drink",
+   "unlocks": {
+    "collect_wood": 5,
+    "collect_sapling": 21,
+    "eat_cow": 142,
+    "place_table": 150,
+    "place_plant": 166,
+    "make_wood_sword": 170,
+    "collect_drink": 242,
+    "wake_up": 325
+   },
+   "actions": {
+    "move_left": 78,
+    "move_up": 78,
+    "do": 72,
+    "move_right": 74,
+    "move_down": 72,
+    "place_table": 2,
+    "place_plant": 1,
+    "make_wood_sword": 4,
+    "sleep": 28
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_sapling:success": 4,
+    "eat_cow:success": 1,
+    "place_table:success": 2,
+    "place_plant:success": 1,
+    "make_wood_sword:success": 3,
+    "collect_drink:success": 1,
+    "wake_up:success": 1,
+    "eat_cow:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "collect_sapling": 4,
+    "eat_cow": 2,
+    "place_table": 2,
+    "place_plant": 1,
+    "make_wood_sword": 3,
+    "collect_drink": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 21,
+   "length": 399,
+   "died": true,
+   "cause": "food+energy",
+   "unlocks": {
+    "collect_drink": 43,
+    "collect_sapling": 48,
+    "wake_up": 67,
+    "collect_wood": 72,
+    "place_table": 75,
+    "make_wood_pickaxe": 81
+   },
+   "actions": {
+    "move_up": 87,
+    "move_right": 103,
+    "move_down": 64,
+    "move_left": 74,
+    "do": 63,
+    "sleep": 6,
+    "place_table": 1,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_drink:success": 4,
+    "collect_sapling:success": 1,
+    "wake_up:success": 1,
+    "collect_wood:success": 3,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_drink": 4,
+    "collect_sapling": 1,
+    "wake_up": 1,
+    "collect_wood": 3,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 22,
+   "length": 519,
+   "died": true,
+   "cause": "food",
+   "unlocks": {
+    "collect_wood": 80,
+    "collect_drink": 83,
+    "place_table": 131,
+    "collect_sapling": 145,
+    "make_wood_sword": 147,
+    "eat_cow": 218,
+    "make_wood_pickaxe": 223,
+    "wake_up": 356,
+    "collect_stone": 374,
+    "collect_coal": 439
+   },
+   "actions": {
+    "move_down": 44,
+    "move_up": 99,
+    "move_left": 113,
+    "do": 157,
+    "place_table": 2,
+    "move_right": 70,
+    "make_wood_sword": 4,
+    "make_wood_pickaxe": 1,
+    "sleep": 29
+   },
+   "exits": {
+    "collect_drink:success": 1,
+    "collect_wood:success": 8,
+    "place_table:success": 2,
+    "collect_sapling:success": 4,
+    "make_wood_sword:success": 4,
+    "eat_cow:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "wake_up:success": 2,
+    "collect_stone:success": 2,
+    "collect_coal:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_drink": 1,
+    "collect_wood": 8,
+    "place_table": 2,
+    "collect_sapling": 4,
+    "make_wood_sword": 4,
+    "eat_cow": 1,
+    "make_wood_pickaxe": 1,
+    "wake_up": 2,
+    "collect_stone": 2,
+    "collect_coal": 2
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 23,
+   "length": 338,
+   "died": true,
+   "cause": "food+energy",
+   "unlocks": {
+    "collect_wood": 3,
+    "collect_sapling": 5,
+    "place_table": 8,
+    "make_wood_sword": 20,
+    "make_wood_pickaxe": 119,
+    "collect_stone": 138,
+    "collect_drink": 323
+   },
+   "actions": {
+    "move_down": 37,
+    "move_left": 50,
+    "do": 99,
+    "place_table": 1,
+    "make_wood_sword": 4,
+    "move_right": 95,
+    "move_up": 51,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_sapling:success": 2,
+    "place_table:success": 1,
+    "make_wood_sword:success": 4,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "defeat_skeleton:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "collect_sapling": 2,
+    "place_table": 1,
+    "make_wood_sword": 4,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 1,
+    "defeat_skeleton": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 24,
+   "length": 322,
+   "died": true,
+   "cause": "food",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 13,
+    "place_plant": 15,
+    "place_table": 49,
+    "wake_up": 102,
+    "make_wood_sword": 105,
+    "make_wood_pickaxe": 132,
+    "collect_drink": 229,
+    "collect_stone": 238
+   },
+   "actions": {
+    "move_down": 52,
+    "move_right": 55,
+    "do": 134,
+    "move_left": 23,
+    "place_plant": 3,
+    "place_table": 1,
+    "move_up": 43,
+    "sleep": 8,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 2
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "collect_sapling:success": 3,
+    "place_plant:success": 3,
+    "place_table:success": 1,
+    "wake_up:success": 1,
+    "make_wood_sword:success": 1,
+    "make_wood_pickaxe:success": 2,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "collect_sapling": 3,
+    "place_plant": 3,
+    "place_table": 1,
+    "wake_up": 1,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 2,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 25,
+   "length": 325,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 6,
+    "place_table": 9,
+    "collect_sapling": 15,
+    "collect_drink": 41,
+    "make_wood_sword": 67,
+    "wake_up": 145
+   },
+   "actions": {
+    "move_right": 67,
+    "move_down": 48,
+    "do": 80,
+    "place_table": 2,
+    "move_left": 39,
+    "move_up": 55,
+    "make_wood_sword": 3,
+    "sleep": 31
+   },
+   "exits": {
+    "collect_wood:success": 7,
+    "place_table:success": 2,
+    "collect_sapling:success": 4,
+    "collect_drink:success": 3,
+    "make_wood_sword:success": 3,
+    "wake_up:success": 3
+   },
+   "picks": {
+    "collect_wood": 7,
+    "place_table": 2,
+    "collect_sapling": 4,
+    "collect_drink": 3,
+    "make_wood_sword": 3,
+    "wake_up": 3
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 26,
+   "length": 348,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 6,
+    "collect_sapling": 11,
+    "wake_up": 58,
+    "place_table": 303
+   },
+   "actions": {
+    "move_left": 16,
+    "move_up": 36,
+    "do": 49,
+    "move_right": 48,
+    "sleep": 23,
+    "place_table": 151,
+    "move_down": 25
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "wake_up:success": 2,
+    "place_table:budget": 3,
+    "place_table:success": 1,
+    "eat_cow:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "wake_up": 2,
+    "place_table": 4,
+    "eat_cow": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 27,
+   "length": 315,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_sapling": 4,
+    "collect_wood": 16,
+    "place_table": 44,
+    "make_wood_sword": 103,
+    "place_plant": 104,
+    "make_wood_pickaxe": 115,
+    "eat_cow": 195
+   },
+   "actions": {
+    "do": 64,
+    "move_down": 40,
+    "move_right": 63,
+    "move_left": 48,
+    "place_table": 51,
+    "move_up": 45,
+    "make_wood_sword": 1,
+    "place_plant": 1,
+    "make_wood_pickaxe": 2
+   },
+   "exits": {
+    "collect_sapling:success": 3,
+    "collect_wood:success": 6,
+    "place_table:success": 1,
+    "place_table:budget": 1,
+    "make_wood_sword:success": 1,
+    "place_plant:success": 1,
+    "make_wood_pickaxe:success": 2,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 3,
+    "collect_wood": 6,
+    "place_table": 2,
+    "make_wood_sword": 1,
+    "place_plant": 1,
+    "make_wood_pickaxe": 2,
+    "collect_drink": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 28,
+   "length": 338,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_wood": 11,
+    "collect_sapling": 41,
+    "place_plant": 42
+   },
+   "actions": {
+    "move_down": 1,
+    "move_up": 7,
+    "move_left": 3,
+    "move_right": 10,
+    "do": 216,
+    "place_plant": 1,
+    "place_table": 100
+   },
+   "exits": {
+    "collect_wood:success": 2,
+    "collect_sapling:success": 1,
+    "place_plant:success": 1,
+    "place_table:budget": 2,
+    "collect_sapling:dead": 1
+   },
+   "picks": {
+    "collect_wood": 2,
+    "collect_sapling": 2,
+    "place_plant": 1,
+    "place_table": 2
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 29,
+   "length": 296,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_sapling": 22,
+    "collect_wood": 27,
+    "place_table": 30,
+    "wake_up": 72,
+    "make_wood_pickaxe": 75
+   },
+   "actions": {
+    "do": 66,
+    "move_right": 93,
+    "place_table": 2,
+    "move_left": 82,
+    "move_down": 27,
+    "move_up": 22,
+    "sleep": 3,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "collect_wood:success": 4,
+    "place_table:success": 2,
+    "wake_up:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "eat_cow:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "collect_wood": 4,
+    "place_table": 2,
+    "wake_up": 1,
+    "make_wood_pickaxe": 1,
+    "eat_cow": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 30,
+   "length": 104,
+   "died": true,
+   "cause": "unknown",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 18,
+    "wake_up": 46,
+    "place_table": 48,
+    "make_wood_pickaxe": 49
+   },
+   "actions": {
+    "move_up": 8,
+    "move_right": 7,
+    "do": 77,
+    "move_left": 1,
+    "sleep": 5,
+    "move_down": 4,
+    "place_table": 1,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "collect_sapling:success": 2,
+    "wake_up:success": 1,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_sapling:dead": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "collect_sapling": 3,
+    "wake_up": 1,
+    "place_table": 1,
+    "make_wood_pickaxe": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 31,
+   "length": 242,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 23,
+    "collect_wood": 30,
+    "place_plant": 65,
+    "place_table": 79,
+    "make_wood_pickaxe": 83,
+    "collect_stone": 104,
+    "make_wood_sword": 129
+   },
+   "actions": {
+    "do": 86,
+    "move_right": 34,
+    "move_down": 49,
+    "move_left": 26,
+    "place_plant": 1,
+    "move_up": 42,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "make_wood_sword": 2
+   },
+   "exits": {
+    "collect_sapling:success": 3,
+    "collect_wood:success": 4,
+    "place_plant:success": 1,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "make_wood_sword:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 3,
+    "collect_wood": 4,
+    "place_plant": 1,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 1,
+    "make_wood_sword": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 32,
+   "length": 182,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 6,
+    "collect_sapling": 7,
+    "defeat_zombie": 27,
+    "place_table": 33,
+    "wake_up": 51,
+    "collect_drink": 69,
+    "make_wood_pickaxe": 88
+   },
+   "actions": {
+    "move_left": 43,
+    "move_down": 31,
+    "do": 45,
+    "move_up": 28,
+    "move_right": 30,
+    "place_table": 2,
+    "sleep": 2,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "collect_sapling:success": 1,
+    "place_table:success": 2,
+    "wake_up:success": 1,
+    "collect_drink:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "collect_sapling": 1,
+    "place_table": 2,
+    "wake_up": 1,
+    "collect_drink": 1,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 33,
+   "length": 205,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_drink": 10,
+    "collect_wood": 14,
+    "place_table": 21,
+    "make_wood_sword": 22
+   },
+   "actions": {
+    "move_up": 22,
+    "move_down": 8,
+    "do": 169,
+    "move_right": 4,
+    "place_table": 1,
+    "make_wood_sword": 1
+   },
+   "exits": {
+    "collect_drink:success": 1,
+    "collect_wood:success": 3,
+    "place_table:success": 1,
+    "make_wood_sword:success": 1,
+    "collect_sapling:dead": 1
+   },
+   "picks": {
+    "collect_drink": 1,
+    "collect_wood": 3,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "collect_sapling": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 34,
+   "length": 102,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_sapling": 2,
+    "collect_wood": 9,
+    "collect_drink": 30,
+    "place_table": 43,
+    "make_wood_sword": 44,
+    "make_wood_pickaxe": 48
+   },
+   "actions": {
+    "do": 24,
+    "move_left": 21,
+    "move_down": 14,
+    "move_up": 17,
+    "move_right": 22,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 2
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "collect_wood:success": 5,
+    "collect_drink:success": 3,
+    "place_table:success": 1,
+    "make_wood_sword:success": 1,
+    "make_wood_pickaxe:success": 2,
+    "eat_cow:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "collect_wood": 5,
+    "collect_drink": 3,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 2,
+    "eat_cow": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 35,
+   "length": 316,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 7,
+    "place_table": 12,
+    "make_wood_sword": 35,
+    "collect_sapling": 55,
+    "make_wood_pickaxe": 76,
+    "wake_up": 101,
+    "collect_stone": 137,
+    "collect_drink": 193
+   },
+   "actions": {
+    "move_right": 44,
+    "move_up": 52,
+    "do": 90,
+    "place_table": 53,
+    "make_wood_sword": 4,
+    "move_down": 36,
+    "move_left": 27,
+    "make_wood_pickaxe": 6,
+    "sleep": 4
+   },
+   "exits": {
+    "collect_wood:success": 8,
+    "place_table:success": 3,
+    "make_wood_sword:success": 1,
+    "collect_sapling:success": 2,
+    "make_wood_pickaxe:success": 6,
+    "wake_up:success": 1,
+    "collect_stone:success": 1,
+    "collect_drink:success": 1,
+    "place_table:budget": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 8,
+    "place_table": 4,
+    "make_wood_sword": 1,
+    "collect_sapling": 2,
+    "make_wood_pickaxe": 6,
+    "wake_up": 2,
+    "collect_stone": 1,
+    "collect_drink": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 36,
+   "length": 257,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_drink": 27,
+    "collect_sapling": 34,
+    "place_plant": 35,
+    "collect_wood": 113,
+    "place_table": 150,
+    "make_wood_sword": 159,
+    "wake_up": 218
+   },
+   "actions": {
+    "move_up": 40,
+    "move_left": 18,
+    "move_right": 17,
+    "move_down": 22,
+    "do": 137,
+    "place_plant": 3,
+    "place_table": 2,
+    "make_wood_sword": 1,
+    "sleep": 17
+   },
+   "exits": {
+    "collect_drink:success": 1,
+    "collect_sapling:success": 4,
+    "place_plant:success": 3,
+    "collect_wood:success": 6,
+    "place_table:success": 2,
+    "make_wood_sword:success": 1,
+    "wake_up:success": 1,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_drink": 1,
+    "collect_sapling": 4,
+    "place_plant": 3,
+    "collect_wood": 7,
+    "place_table": 2,
+    "make_wood_sword": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 37,
+   "length": 492,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 9,
+    "collect_sapling": 62,
+    "collect_drink": 72,
+    "wake_up": 114,
+    "place_plant": 115,
+    "place_table": 120,
+    "make_wood_sword": 121,
+    "make_wood_pickaxe": 124,
+    "eat_cow": 192,
+    "collect_stone": 451
+   },
+   "actions": {
+    "move_left": 42,
+    "move_up": 116,
+    "do": 99,
+    "move_right": 45,
+    "move_down": 50,
+    "sleep": 28,
+    "place_plant": 100,
+    "place_table": 1,
+    "make_wood_sword": 7,
+    "make_wood_pickaxe": 4
+   },
+   "exits": {
+    "collect_wood:success": 9,
+    "collect_sapling:success": 3,
+    "collect_drink:success": 3,
+    "wake_up:success": 2,
+    "place_plant:success": 1,
+    "place_table:success": 1,
+    "make_wood_sword:success": 4,
+    "make_wood_pickaxe:success": 4,
+    "place_plant:budget": 1,
+    "collect_stone:success": 1,
+    "make_wood_sword:dead": 1
+   },
+   "picks": {
+    "collect_wood": 9,
+    "collect_sapling": 3,
+    "collect_drink": 3,
+    "wake_up": 2,
+    "place_plant": 2,
+    "place_table": 1,
+    "make_wood_sword": 5,
+    "make_wood_pickaxe": 4,
+    "collect_stone": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 38,
+   "length": 40,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 35,
+    "collect_drink": 38
+   },
+   "actions": {
+    "do": 8,
+    "move_right": 7,
+    "move_down": 6,
+    "move_left": 8,
+    "move_up": 11
+   },
+   "exits": {
+    "collect_wood:success": 1,
+    "collect_drink:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 1,
+    "collect_drink": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 0,
+   "episode": 39,
+   "length": 203,
+   "died": true,
+   "cause": "drink",
+   "unlocks": {
+    "collect_sapling": 6,
+    "collect_wood": 23,
+    "place_table": 106,
+    "make_wood_pickaxe": 107,
+    "collect_stone": 163
+   },
+   "actions": {
+    "move_left": 51,
+    "move_down": 40,
+    "do": 40,
+    "move_right": 39,
+    "move_up": 30,
+    "place_table": 2,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 4,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 0,
+   "length": 186,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 3,
+    "collect_sapling": 5,
+    "place_table": 35
+   },
+   "actions": {
+    "move_right": 5,
+    "do": 27,
+    "move_up": 7,
+    "place_table": 101,
+    "sleep": 38,
+    "move_down": 5,
+    "move_left": 3
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "place_table:success": 1,
+    "place_table:budget": 2,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 4,
+    "place_table": 3,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 1,
+   "length": 332,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 7,
+    "collect_sapling": 8,
+    "defeat_zombie": 27,
+    "place_table": 51,
+    "make_wood_sword": 52,
+    "place_plant": 174,
+    "make_wood_pickaxe": 184,
+    "collect_stone": 193,
+    "collect_coal": 247,
+    "eat_cow": 263,
+    "collect_drink": 265,
+    "place_furnace": 282
+   },
+   "actions": {
+    "move_left": 59,
+    "do": 70,
+    "move_down": 30,
+    "move_right": 29,
+    "move_up": 33,
+    "place_table": 1,
+    "make_wood_sword": 3,
+    "place_plant": 102,
+    "make_wood_pickaxe": 4,
+    "place_furnace": 1
+   },
+   "exits": {
+    "collect_wood:success": 9,
+    "place_table:success": 1,
+    "make_wood_sword:success": 3,
+    "place_plant:budget": 1,
+    "place_plant:success": 2,
+    "make_wood_pickaxe:success": 4,
+    "collect_stone:success": 2,
+    "collect_sapling:success": 4,
+    "collect_coal:success": 1,
+    "collect_drink:success": 1,
+    "place_furnace:success": 1,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_wood": 9,
+    "place_table": 1,
+    "make_wood_sword": 3,
+    "place_plant": 3,
+    "make_wood_pickaxe": 4,
+    "collect_stone": 2,
+    "collect_sapling": 4,
+    "collect_coal": 1,
+    "collect_drink": 2,
+    "place_furnace": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 2,
+   "length": 37,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 5,
+    "collect_sapling": 22
+   },
+   "actions": {
+    "move_left": 5,
+    "move_up": 1,
+    "do": 19,
+    "place_table": 12
+   },
+   "exits": {
+    "collect_wood:success": 2,
+    "collect_sapling:success": 1,
+    "place_table:dead": 1
+   },
+   "picks": {
+    "collect_wood": 2,
+    "collect_sapling": 1,
+    "place_table": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 3,
+   "length": 302,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 4,
+    "place_table": 7,
+    "collect_sapling": 21,
+    "make_wood_sword": 56,
+    "collect_drink": 67,
+    "wake_up": 232
+   },
+   "actions": {
+    "move_right": 92,
+    "move_up": 33,
+    "do": 49,
+    "place_table": 1,
+    "move_left": 20,
+    "move_down": 88,
+    "make_wood_sword": 1,
+    "sleep": 18
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "place_table:success": 1,
+    "collect_sapling:success": 2,
+    "make_wood_sword:success": 1,
+    "collect_drink:success": 2,
+    "make_wood_sword:budget": 1,
+    "wake_up:success": 1,
+    "make_wood_sword:dead": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "place_table": 1,
+    "collect_sapling": 2,
+    "make_wood_sword": 3,
+    "collect_drink": 2,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 4,
+   "length": 435,
+   "died": true,
+   "cause": "drink",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_drink": 21,
+    "wake_up": 175,
+    "eat_cow": 344,
+    "collect_sapling": 348
+   },
+   "actions": {
+    "move_right": 25,
+    "move_up": 31,
+    "do": 32,
+    "move_left": 16,
+    "place_table": 300,
+    "move_down": 17,
+    "sleep": 14
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "collect_drink:success": 4,
+    "place_table:budget": 6,
+    "wake_up:success": 1,
+    "collect_sapling:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "collect_drink": 4,
+    "place_table": 6,
+    "wake_up": 2,
+    "collect_sapling": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 5,
+   "length": 334,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_sapling": 6,
+    "collect_wood": 24,
+    "place_table": 27,
+    "collect_drink": 41,
+    "place_plant": 43,
+    "wake_up": 268
+   },
+   "actions": {
+    "move_left": 180,
+    "move_up": 53,
+    "move_down": 19,
+    "do": 21,
+    "place_table": 1,
+    "move_right": 20,
+    "place_plant": 1,
+    "sleep": 39
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "place_table:success": 1,
+    "collect_drink:success": 1,
+    "place_plant:success": 1,
+    "collect_sapling:success": 1,
+    "make_wood_sword:budget": 1,
+    "wake_up:success": 1,
+    "make_wood_sword:dead": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "place_table": 1,
+    "collect_drink": 1,
+    "place_plant": 1,
+    "collect_sapling": 1,
+    "make_wood_sword": 2,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 6,
+   "length": 283,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 3,
+    "collect_sapling": 5,
+    "collect_drink": 22,
+    "place_table": 26,
+    "make_wood_pickaxe": 27,
+    "wake_up": 45,
+    "make_wood_sword": 47,
+    "collect_coal": 128,
+    "collect_stone": 166,
+    "make_stone_pickaxe": 177
+   },
+   "actions": {
+    "move_left": 35,
+    "do": 63,
+    "move_up": 63,
+    "move_down": 74,
+    "move_right": 36,
+    "place_table": 1,
+    "make_wood_pickaxe": 3,
+    "sleep": 4,
+    "make_wood_sword": 3,
+    "make_stone_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_sapling:success": 2,
+    "collect_drink:success": 1,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 3,
+    "wake_up:success": 1,
+    "make_wood_sword:success": 3,
+    "collect_coal:success": 2,
+    "make_stone_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "collect_iron:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "collect_sapling": 2,
+    "collect_drink": 1,
+    "place_table": 1,
+    "make_wood_pickaxe": 3,
+    "wake_up": 1,
+    "make_wood_sword": 3,
+    "collect_coal": 2,
+    "make_stone_pickaxe": 1,
+    "collect_stone": 1,
+    "collect_iron": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 7,
+   "length": 367,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 28,
+    "collect_drink": 44,
+    "collect_wood": 48,
+    "place_table": 52,
+    "place_plant": 91,
+    "make_wood_sword": 94,
+    "wake_up": 131,
+    "make_wood_pickaxe": 278,
+    "collect_stone": 338
+   },
+   "actions": {
+    "do": 73,
+    "move_right": 40,
+    "move_up": 51,
+    "move_down": 24,
+    "move_left": 27,
+    "place_table": 1,
+    "place_plant": 130,
+    "make_wood_sword": 2,
+    "sleep": 18,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_sapling:success": 4,
+    "collect_drink:success": 5,
+    "collect_wood:success": 5,
+    "place_table:success": 1,
+    "place_plant:success": 2,
+    "make_wood_sword:success": 2,
+    "wake_up:success": 1,
+    "place_plant:budget": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 4,
+    "collect_drink": 5,
+    "collect_wood": 5,
+    "place_table": 1,
+    "place_plant": 3,
+    "make_wood_sword": 2,
+    "wake_up": 1,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 8,
+   "length": 246,
+   "died": true,
+   "cause": "lava",
+   "unlocks": {
+    "collect_wood": 10,
+    "collect_drink": 12,
+    "collect_sapling": 17,
+    "place_table": 18,
+    "make_wood_pickaxe": 139,
+    "collect_stone": 148,
+    "make_wood_sword": 171
+   },
+   "actions": {
+    "move_right": 36,
+    "move_down": 24,
+    "do": 132,
+    "move_up": 32,
+    "place_table": 1,
+    "move_left": 17,
+    "make_wood_pickaxe": 3,
+    "make_wood_sword": 1
+   },
+   "exits": {
+    "collect_drink:success": 2,
+    "collect_sapling:success": 5,
+    "place_table:success": 1,
+    "collect_wood:success": 3,
+    "make_wood_pickaxe:success": 3,
+    "collect_stone:success": 1,
+    "make_wood_sword:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_drink": 2,
+    "collect_sapling": 5,
+    "place_table": 1,
+    "collect_wood": 3,
+    "make_wood_pickaxe": 3,
+    "collect_stone": 1,
+    "make_wood_sword": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 9,
+   "length": 445,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 3,
+    "collect_sapling": 4,
+    "collect_drink": 75,
+    "place_table": 77,
+    "make_wood_sword": 108,
+    "make_wood_pickaxe": 220,
+    "place_plant": 238,
+    "wake_up": 338,
+    "collect_stone": 351
+   },
+   "actions": {
+    "move_up": 54,
+    "move_right": 43,
+    "do": 181,
+    "move_down": 43,
+    "move_left": 46,
+    "place_table": 2,
+    "make_wood_sword": 5,
+    "make_wood_pickaxe": 2,
+    "place_plant": 1,
+    "sleep": 68
+   },
+   "exits": {
+    "collect_wood:success": 9,
+    "collect_sapling:success": 6,
+    "collect_drink:success": 2,
+    "place_table:success": 2,
+    "make_wood_sword:success": 5,
+    "make_wood_pickaxe:success": 2,
+    "place_plant:success": 1,
+    "wake_up:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 9,
+    "collect_sapling": 6,
+    "collect_drink": 2,
+    "place_table": 2,
+    "make_wood_sword": 5,
+    "make_wood_pickaxe": 2,
+    "place_plant": 1,
+    "wake_up": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 10,
+   "length": 304,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 6,
+    "place_table": 10,
+    "make_wood_sword": 17,
+    "make_wood_pickaxe": 27,
+    "wake_up": 50,
+    "collect_drink": 72,
+    "collect_sapling": 93,
+    "collect_stone": 211
+   },
+   "actions": {
+    "move_left": 52,
+    "move_down": 53,
+    "do": 65,
+    "place_table": 1,
+    "move_up": 54,
+    "move_right": 41,
+    "make_wood_sword": 29,
+    "make_wood_pickaxe": 1,
+    "sleep": 8
+   },
+   "exits": {
+    "collect_wood:success": 9,
+    "place_table:success": 1,
+    "make_wood_sword:success": 6,
+    "make_wood_pickaxe:success": 1,
+    "wake_up:success": 1,
+    "collect_drink:success": 4,
+    "collect_sapling:success": 3,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 9,
+    "place_table": 1,
+    "make_wood_sword": 6,
+    "make_wood_pickaxe": 1,
+    "wake_up": 1,
+    "collect_drink": 4,
+    "collect_sapling": 3,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 11,
+   "length": 50,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 18,
+    "collect_drink": 28,
+    "place_table": 33,
+    "make_wood_sword": 34,
+    "collect_sapling": 49
+   },
+   "actions": {
+    "move_right": 10,
+    "move_up": 21,
+    "do": 14,
+    "move_left": 2,
+    "move_down": 1,
+    "place_table": 1,
+    "make_wood_sword": 1
+   },
+   "exits": {
+    "collect_drink:success": 1,
+    "collect_wood:success": 1,
+    "place_table:success": 1,
+    "make_wood_sword:success": 1,
+    "collect_sapling:success": 1
+   },
+   "picks": {
+    "collect_drink": 1,
+    "collect_wood": 1,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "collect_sapling": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 12,
+   "length": 342,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 0,
+    "collect_wood": 9,
+    "collect_drink": 34,
+    "place_table": 52,
+    "make_wood_sword": 302
+   },
+   "actions": {
+    "do": 173,
+    "move_left": 39,
+    "move_up": 32,
+    "move_down": 35,
+    "move_right": 39,
+    "place_table": 2,
+    "make_wood_sword": 1,
+    "sleep": 21
+   },
+   "exits": {
+    "collect_sapling:success": 7,
+    "collect_wood:success": 4,
+    "collect_drink:success": 4,
+    "place_table:success": 2,
+    "make_wood_pickaxe:precondition": 1,
+    "make_wood_sword:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 7,
+    "collect_wood": 4,
+    "collect_drink": 4,
+    "place_table": 2,
+    "make_wood_pickaxe": 1,
+    "make_wood_sword": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 13,
+   "length": 186,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 11,
+    "collect_wood": 16,
+    "defeat_zombie": 29,
+    "place_plant": 51
+   },
+   "actions": {
+    "move_up": 4,
+    "do": 42,
+    "move_right": 4,
+    "move_left": 1,
+    "place_plant": 135
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "collect_wood:success": 1,
+    "place_plant:success": 1,
+    "place_plant:budget": 1,
+    "place_plant:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "collect_wood": 1,
+    "place_plant": 3
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 14,
+   "length": 359,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_sapling": 2,
+    "collect_wood": 11,
+    "place_table": 14
+   },
+   "actions": {
+    "move_up": 7,
+    "do": 299,
+    "move_left": 6,
+    "move_right": 9,
+    "place_table": 1,
+    "sleep": 34,
+    "move_down": 3
+   },
+   "exits": {
+    "collect_sapling:success": 1,
+    "collect_wood:success": 2,
+    "place_table:success": 1,
+    "collect_drink:budget": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 1,
+    "collect_wood": 2,
+    "place_table": 1,
+    "collect_drink": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 15,
+   "length": 266,
+   "died": true,
+   "cause": "food",
+   "unlocks": {
+    "collect_wood": 6,
+    "place_table": 10,
+    "collect_drink": 16,
+    "make_wood_sword": 20,
+    "make_wood_pickaxe": 27,
+    "collect_sapling": 87,
+    "place_plant": 143
+   },
+   "actions": {
+    "move_left": 34,
+    "move_up": 45,
+    "do": 102,
+    "place_table": 1,
+    "move_down": 48,
+    "make_wood_sword": 3,
+    "make_wood_pickaxe": 3,
+    "move_right": 24,
+    "place_plant": 6
+   },
+   "exits": {
+    "collect_wood:success": 7,
+    "place_table:success": 1,
+    "collect_drink:success": 5,
+    "make_wood_sword:success": 3,
+    "make_wood_pickaxe:success": 3,
+    "collect_sapling:success": 2,
+    "place_plant:success": 3,
+    "collect_stone:dead": 1
+   },
+   "picks": {
+    "collect_wood": 7,
+    "place_table": 1,
+    "collect_drink": 5,
+    "make_wood_sword": 3,
+    "make_wood_pickaxe": 3,
+    "collect_sapling": 2,
+    "place_plant": 3,
+    "collect_stone": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 16,
+   "length": 269,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 16,
+    "collect_drink": 61,
+    "collect_wood": 76,
+    "place_table": 122,
+    "make_wood_pickaxe": 123,
+    "place_plant": 141,
+    "make_wood_sword": 145,
+    "collect_stone": 150,
+    "collect_coal": 216
+   },
+   "actions": {
+    "move_up": 38,
+    "do": 110,
+    "move_left": 15,
+    "move_down": 47,
+    "move_right": 51,
+    "place_table": 1,
+    "make_wood_pickaxe": 2,
+    "place_plant": 2,
+    "make_wood_sword": 3
+   },
+   "exits": {
+    "collect_sapling:success": 5,
+    "collect_drink:success": 3,
+    "collect_wood:success": 5,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 2,
+    "place_plant:success": 1,
+    "make_wood_sword:success": 1,
+    "collect_coal:success": 1,
+    "make_wood_sword:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 5,
+    "collect_drink": 3,
+    "collect_wood": 5,
+    "place_table": 1,
+    "make_wood_pickaxe": 2,
+    "place_plant": 1,
+    "make_wood_sword": 2,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 17,
+   "length": 284,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 7,
+    "place_table": 12,
+    "make_wood_sword": 16,
+    "make_wood_pickaxe": 24,
+    "collect_sapling": 48,
+    "collect_stone": 58,
+    "collect_coal": 60,
+    "collect_drink": 78,
+    "eat_cow": 200
+   },
+   "actions": {
+    "move_right": 50,
+    "move_down": 49,
+    "do": 82,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1,
+    "move_left": 48,
+    "move_up": 52
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "place_table:success": 1,
+    "make_wood_sword:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:success": 1,
+    "collect_drink:success": 2,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 2,
+    "collect_drink": 2
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 18,
+   "length": 338,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_sapling": 6,
+    "collect_wood": 12,
+    "collect_drink": 30,
+    "place_table": 55,
+    "make_wood_sword": 56,
+    "make_wood_pickaxe": 118
+   },
+   "actions": {
+    "do": 31,
+    "move_up": 16,
+    "move_left": 26,
+    "move_right": 29,
+    "move_down": 32,
+    "place_table": 1,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 1,
+    "place_plant": 200
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "collect_wood:success": 7,
+    "collect_drink:success": 2,
+    "place_table:success": 1,
+    "make_wood_sword:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "place_plant:budget": 2,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "collect_wood": 7,
+    "collect_drink": 2,
+    "place_table": 1,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 1,
+    "place_plant": 2,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 19,
+   "length": 390,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 4,
+    "place_table": 7,
+    "make_wood_pickaxe": 15,
+    "collect_sapling": 28,
+    "collect_stone": 41,
+    "collect_coal": 43,
+    "make_wood_sword": 57,
+    "make_stone_pickaxe": 67,
+    "wake_up": 91,
+    "collect_iron": 147
+   },
+   "actions": {
+    "move_right": 54,
+    "move_up": 75,
+    "do": 71,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "move_down": 66,
+    "move_left": 56,
+    "make_wood_sword": 2,
+    "make_stone_pickaxe": 3,
+    "sleep": 61
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:success": 2,
+    "make_wood_sword:success": 2,
+    "collect_sapling:success": 2,
+    "make_stone_pickaxe:success": 2,
+    "wake_up:success": 2,
+    "collect_iron:success": 2,
+    "collect_stone:success": 2,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 2,
+    "make_wood_sword": 2,
+    "collect_sapling": 2,
+    "make_stone_pickaxe": 2,
+    "wake_up": 2,
+    "collect_iron": 2,
+    "collect_stone": 2,
+    "collect_drink": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 20,
+   "length": 338,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 26,
+    "place_table": 33,
+    "collect_drink": 48,
+    "make_wood_pickaxe": 71,
+    "make_wood_sword": 116,
+    "collect_stone": 152,
+    "collect_coal": 158,
+    "wake_up": 215,
+    "make_stone_pickaxe": 240
+   },
+   "actions": {
+    "move_left": 23,
+    "move_up": 45,
+    "move_right": 32,
+    "do": 43,
+    "place_table": 1,
+    "move_down": 147,
+    "make_wood_pickaxe": 3,
+    "make_wood_sword": 2,
+    "sleep": 41,
+    "make_stone_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 8,
+    "place_table:success": 1,
+    "collect_drink:success": 5,
+    "make_wood_pickaxe:success": 3,
+    "make_wood_sword:success": 2,
+    "collect_coal:success": 1,
+    "wake_up:success": 1,
+    "make_stone_pickaxe:success": 1,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_wood": 9,
+    "place_table": 1,
+    "collect_drink": 5,
+    "make_wood_pickaxe": 3,
+    "make_wood_sword": 2,
+    "collect_coal": 1,
+    "wake_up": 1,
+    "make_stone_pickaxe": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 21,
+   "length": 348,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_sapling": 34,
+    "collect_wood": 60,
+    "wake_up": 178,
+    "place_table": 179,
+    "collect_drink": 191,
+    "place_plant": 194,
+    "make_wood_sword": 301,
+    "make_wood_pickaxe": 339
+   },
+   "actions": {
+    "do": 133,
+    "move_up": 54,
+    "move_right": 22,
+    "move_left": 32,
+    "move_down": 65,
+    "sleep": 36,
+    "place_table": 1,
+    "place_plant": 2,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 2
+   },
+   "exits": {
+    "collect_sapling:success": 9,
+    "collect_wood:success": 4,
+    "wake_up:success": 1,
+    "place_table:success": 1,
+    "collect_drink:success": 3,
+    "place_plant:success": 2,
+    "make_wood_sword:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 9,
+    "collect_wood": 4,
+    "wake_up": 1,
+    "place_table": 1,
+    "collect_drink": 4,
+    "place_plant": 2,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 22,
+   "length": 395,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_sapling": 2,
+    "collect_wood": 8,
+    "collect_drink": 12,
+    "place_table": 16,
+    "make_wood_sword": 27,
+    "wake_up": 89,
+    "place_plant": 140
+   },
+   "actions": {
+    "do": 263,
+    "move_right": 30,
+    "move_up": 32,
+    "move_down": 24,
+    "place_table": 2,
+    "move_left": 20,
+    "make_wood_sword": 5,
+    "sleep": 15,
+    "place_plant": 4
+   },
+   "exits": {
+    "collect_sapling:success": 11,
+    "collect_wood:success": 9,
+    "collect_drink:success": 6,
+    "place_table:success": 2,
+    "make_wood_sword:success": 5,
+    "wake_up:success": 1,
+    "place_plant:success": 4,
+    "collect_sapling:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 12,
+    "collect_wood": 9,
+    "collect_drink": 6,
+    "place_table": 2,
+    "make_wood_sword": 5,
+    "wake_up": 1,
+    "place_plant": 4
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 23,
+   "length": 338,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_wood": 32,
+    "collect_drink": 107,
+    "collect_sapling": 204,
+    "place_table": 333,
+    "make_wood_pickaxe": 334
+   },
+   "actions": {
+    "move_left": 60,
+    "move_up": 91,
+    "move_right": 53,
+    "move_down": 84,
+    "do": 48,
+    "place_table": 1,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 1,
+    "eat_cow:budget": 1,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_wood": 2,
+    "eat_cow": 1,
+    "place_table": 1,
+    "make_wood_pickaxe": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 24,
+   "length": 363,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_drink": 71,
+    "collect_wood": 74,
+    "collect_sapling": 75,
+    "wake_up": 111,
+    "place_table": 126,
+    "make_wood_sword": 127,
+    "make_wood_pickaxe": 142,
+    "collect_coal": 148,
+    "collect_stone": 187
+   },
+   "actions": {
+    "move_right": 126,
+    "move_up": 61,
+    "move_down": 65,
+    "move_left": 53,
+    "do": 35,
+    "sleep": 11,
+    "place_table": 1,
+    "make_wood_sword": 7,
+    "make_wood_pickaxe": 1,
+    "place_plant": 3
+   },
+   "exits": {
+    "collect_drink:success": 2,
+    "collect_wood:success": 7,
+    "collect_sapling:success": 2,
+    "wake_up:success": 1,
+    "place_table:success": 1,
+    "make_wood_sword:success": 3,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:success": 3,
+    "collect_stone:success": 1,
+    "make_wood_sword:budget": 1,
+    "place_plant:dead": 1
+   },
+   "picks": {
+    "collect_drink": 2,
+    "collect_wood": 7,
+    "collect_sapling": 2,
+    "wake_up": 1,
+    "place_table": 1,
+    "make_wood_sword": 4,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 3,
+    "collect_stone": 1,
+    "place_plant": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 25,
+   "length": 322,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 10,
+    "collect_sapling": 11,
+    "place_table": 15,
+    "make_wood_pickaxe": 71,
+    "collect_drink": 100,
+    "collect_stone": 251
+   },
+   "actions": {
+    "move_left": 100,
+    "move_down": 34,
+    "move_right": 116,
+    "do": 30,
+    "place_table": 2,
+    "move_up": 39,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 7,
+    "collect_sapling:success": 2,
+    "place_table:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_drink:success": 2,
+    "make_wood_pickaxe:budget": 1,
+    "collect_stone:success": 1,
+    "collect_stone:dead": 1
+   },
+   "picks": {
+    "collect_wood": 7,
+    "collect_sapling": 2,
+    "place_table": 2,
+    "make_wood_pickaxe": 2,
+    "collect_drink": 2,
+    "collect_stone": 2
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 26,
+   "length": 402,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_sapling": 1,
+    "collect_wood": 7,
+    "collect_drink": 13,
+    "place_table": 34,
+    "make_wood_sword": 87,
+    "place_plant": 115,
+    "make_wood_pickaxe": 149,
+    "collect_coal": 307,
+    "collect_stone": 343
+   },
+   "actions": {
+    "move_up": 45,
+    "do": 117,
+    "move_right": 55,
+    "move_down": 69,
+    "move_left": 48,
+    "place_table": 52,
+    "make_wood_sword": 11,
+    "place_plant": 2,
+    "make_wood_pickaxe": 3
+   },
+   "exits": {
+    "collect_sapling:success": 9,
+    "collect_wood:success": 16,
+    "collect_drink:success": 6,
+    "place_table:success": 2,
+    "place_table:budget": 1,
+    "make_wood_sword:success": 10,
+    "place_plant:success": 1,
+    "make_wood_pickaxe:success": 3,
+    "collect_coal:success": 1,
+    "collect_stone:success": 1,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 9,
+    "collect_wood": 16,
+    "collect_drink": 7,
+    "place_table": 3,
+    "make_wood_sword": 10,
+    "place_plant": 1,
+    "make_wood_pickaxe": 3,
+    "collect_coal": 1,
+    "collect_stone": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 27,
+   "length": 251,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 5,
+    "collect_sapling": 186,
+    "collect_drink": 229
+   },
+   "actions": {
+    "move_right": 70,
+    "move_up": 57,
+    "do": 28,
+    "move_left": 15,
+    "move_down": 60,
+    "place_table": 21
+   },
+   "exits": {
+    "collect_wood:success": 2,
+    "collect_drink:success": 1,
+    "place_table:dead": 1
+   },
+   "picks": {
+    "collect_wood": 2,
+    "collect_drink": 1,
+    "place_table": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 28,
+   "length": 362,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_wood": 6,
+    "collect_drink": 11,
+    "collect_sapling": 18,
+    "place_plant": 19,
+    "place_table": 162,
+    "make_wood_sword": 164
+   },
+   "actions": {
+    "move_down": 171,
+    "do": 67,
+    "move_right": 35,
+    "move_left": 36,
+    "place_plant": 1,
+    "move_up": 47,
+    "place_table": 1,
+    "make_wood_sword": 4
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_drink:success": 2,
+    "collect_sapling:success": 4,
+    "place_plant:success": 1,
+    "place_table:success": 1,
+    "make_wood_sword:success": 4,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_wood": 7,
+    "collect_drink": 2,
+    "collect_sapling": 4,
+    "place_plant": 1,
+    "place_table": 1,
+    "make_wood_sword": 4
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 29,
+   "length": 41,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 7,
+    "collect_drink": 26
+   },
+   "actions": {
+    "move_left": 9,
+    "move_up": 14,
+    "do": 3,
+    "move_right": 1,
+    "place_table": 14
+   },
+   "exits": {
+    "collect_wood:success": 2,
+    "collect_drink:success": 1,
+    "place_table:dead": 1
+   },
+   "picks": {
+    "collect_wood": 2,
+    "collect_drink": 1,
+    "place_table": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 30,
+   "length": 302,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 3,
+    "collect_wood": 15,
+    "place_table": 23,
+    "make_wood_sword": 24,
+    "make_wood_pickaxe": 57,
+    "wake_up": 71,
+    "collect_drink": 92,
+    "collect_stone": 191
+   },
+   "actions": {
+    "do": 38,
+    "move_left": 51,
+    "move_up": 59,
+    "move_right": 49,
+    "place_table": 1,
+    "make_wood_sword": 8,
+    "move_down": 55,
+    "make_wood_pickaxe": 2,
+    "sleep": 39
+   },
+   "exits": {
+    "collect_sapling:success": 6,
+    "collect_wood:success": 12,
+    "place_table:success": 1,
+    "make_wood_sword:success": 8,
+    "make_wood_pickaxe:success": 2,
+    "wake_up:success": 2,
+    "collect_drink:success": 2,
+    "collect_stone:success": 1,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 6,
+    "collect_wood": 13,
+    "place_table": 1,
+    "make_wood_sword": 8,
+    "make_wood_pickaxe": 2,
+    "wake_up": 2,
+    "collect_drink": 2,
+    "collect_stone": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 31,
+   "length": 402,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_wood": 3,
+    "place_table": 21,
+    "collect_sapling": 30,
+    "make_wood_sword": 37,
+    "collect_drink": 47,
+    "make_wood_pickaxe": 219,
+    "place_plant": 228
+   },
+   "actions": {
+    "move_right": 16,
+    "do": 161,
+    "move_down": 24,
+    "move_left": 22,
+    "move_up": 19,
+    "place_table": 151,
+    "make_wood_sword": 5,
+    "make_wood_pickaxe": 2,
+    "place_plant": 2
+   },
+   "exits": {
+    "collect_wood:success": 10,
+    "place_table:success": 1,
+    "collect_sapling:success": 2,
+    "make_wood_sword:success": 5,
+    "collect_drink:success": 2,
+    "place_table:budget": 3,
+    "make_wood_pickaxe:success": 2,
+    "place_plant:success": 2,
+    "collect_sapling:dead": 1
+   },
+   "picks": {
+    "collect_wood": 10,
+    "place_table": 4,
+    "collect_sapling": 3,
+    "make_wood_sword": 5,
+    "collect_drink": 2,
+    "make_wood_pickaxe": 2,
+    "place_plant": 2
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 32,
+   "length": 266,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 7,
+    "collect_sapling": 24,
+    "place_table": 35,
+    "make_wood_sword": 67,
+    "make_wood_pickaxe": 68,
+    "collect_coal": 78,
+    "collect_drink": 151,
+    "collect_stone": 214
+   },
+   "actions": {
+    "move_left": 27,
+    "move_down": 80,
+    "do": 36,
+    "move_up": 42,
+    "move_right": 29,
+    "place_table": 1,
+    "make_wood_sword": 3,
+    "make_wood_pickaxe": 2,
+    "place_plant": 46
+   },
+   "exits": {
+    "collect_wood:success": 7,
+    "collect_sapling:success": 1,
+    "place_table:success": 1,
+    "make_wood_sword:success": 3,
+    "make_wood_pickaxe:success": 2,
+    "collect_coal:success": 1,
+    "collect_drink:success": 1,
+    "collect_stone:success": 2,
+    "place_plant:dead": 1
+   },
+   "picks": {
+    "collect_wood": 7,
+    "collect_sapling": 1,
+    "place_table": 1,
+    "make_wood_sword": 3,
+    "make_wood_pickaxe": 2,
+    "collect_coal": 1,
+    "collect_drink": 1,
+    "collect_stone": 2,
+    "place_plant": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 33,
+   "length": 362,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_wood": 7,
+    "collect_sapling": 24,
+    "place_table": 25,
+    "make_wood_sword": 53,
+    "make_wood_pickaxe": 54,
+    "collect_drink": 67,
+    "collect_coal": 175
+   },
+   "actions": {
+    "move_left": 34,
+    "move_up": 28,
+    "do": 42,
+    "move_down": 54,
+    "move_right": 200,
+    "place_table": 1,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_sapling:success": 6,
+    "place_table:success": 1,
+    "make_wood_sword:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_drink:success": 1,
+    "collect_coal:success": 1,
+    "make_wood_pickaxe:budget": 1,
+    "make_wood_pickaxe:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "collect_sapling": 6,
+    "place_table": 1,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 3,
+    "collect_drink": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 34,
+   "length": 354,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_drink": 18,
+    "collect_wood": 23,
+    "place_table": 41,
+    "make_wood_sword": 42,
+    "collect_sapling": 65,
+    "make_wood_pickaxe": 91,
+    "wake_up": 138,
+    "place_plant": 219,
+    "collect_stone": 288,
+    "collect_coal": 334
+   },
+   "actions": {
+    "move_up": 38,
+    "move_left": 54,
+    "move_right": 36,
+    "do": 152,
+    "move_down": 41,
+    "place_table": 2,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 2,
+    "sleep": 26,
+    "place_plant": 1
+   },
+   "exits": {
+    "collect_drink:success": 3,
+    "collect_wood:success": 8,
+    "place_table:success": 2,
+    "make_wood_sword:success": 2,
+    "collect_sapling:success": 6,
+    "make_wood_pickaxe:success": 2,
+    "wake_up:success": 1,
+    "place_plant:success": 1,
+    "collect_coal:success": 1,
+    "make_stone_pickaxe:dead": 1
+   },
+   "picks": {
+    "collect_drink": 3,
+    "collect_wood": 8,
+    "place_table": 2,
+    "make_wood_sword": 2,
+    "collect_sapling": 6,
+    "make_wood_pickaxe": 2,
+    "wake_up": 1,
+    "place_plant": 1,
+    "collect_coal": 1,
+    "make_stone_pickaxe": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 35,
+   "length": 246,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 0,
+    "collect_wood": 18
+   },
+   "actions": {
+    "do": 13,
+    "move_down": 69,
+    "move_right": 47,
+    "move_left": 48,
+    "move_up": 69
+   },
+   "exits": {
+    "collect_sapling:success": 1,
+    "collect_wood:success": 2,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 1,
+    "collect_wood": 3
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 36,
+   "length": 320,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 8,
+    "place_table": 40,
+    "make_wood_sword": 41,
+    "make_wood_pickaxe": 42,
+    "wake_up": 57,
+    "collect_drink": 75,
+    "place_plant": 97,
+    "collect_stone": 109
+   },
+   "actions": {
+    "move_left": 75,
+    "do": 46,
+    "move_up": 68,
+    "move_right": 47,
+    "place_table": 1,
+    "make_wood_sword": 4,
+    "make_wood_pickaxe": 9,
+    "sleep": 8,
+    "move_down": 52,
+    "place_plant": 1,
+    "make_stone_pickaxe": 9
+   },
+   "exits": {
+    "collect_wood:success": 11,
+    "collect_sapling:success": 3,
+    "place_table:success": 1,
+    "make_wood_sword:success": 4,
+    "make_wood_pickaxe:success": 4,
+    "wake_up:success": 1,
+    "collect_drink:success": 1,
+    "place_plant:success": 1,
+    "collect_stone:success": 1,
+    "make_wood_pickaxe:budget": 1,
+    "make_stone_pickaxe:dead": 1
+   },
+   "picks": {
+    "collect_wood": 11,
+    "collect_sapling": 3,
+    "place_table": 1,
+    "make_wood_sword": 4,
+    "make_wood_pickaxe": 5,
+    "wake_up": 1,
+    "collect_drink": 1,
+    "place_plant": 1,
+    "collect_stone": 1,
+    "make_stone_pickaxe": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 37,
+   "length": 393,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 5,
+    "collect_sapling": 14,
+    "place_table": 53,
+    "make_wood_pickaxe": 77,
+    "collect_drink": 168,
+    "collect_stone": 181,
+    "wake_up": 308,
+    "make_wood_sword": 314,
+    "collect_coal": 357
+   },
+   "actions": {
+    "move_left": 63,
+    "move_up": 73,
+    "do": 88,
+    "move_right": 26,
+    "move_down": 70,
+    "place_table": 2,
+    "make_wood_pickaxe": 3,
+    "sleep": 66,
+    "make_wood_sword": 2
+   },
+   "exits": {
+    "collect_wood:success": 8,
+    "collect_sapling:success": 9,
+    "place_table:success": 2,
+    "make_wood_pickaxe:success": 3,
+    "collect_drink:success": 2,
+    "collect_stone:success": 2,
+    "wake_up:success": 1,
+    "make_wood_sword:success": 2,
+    "collect_coal:success": 1,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_wood": 8,
+    "collect_sapling": 9,
+    "place_table": 2,
+    "make_wood_pickaxe": 3,
+    "collect_drink": 3,
+    "collect_stone": 2,
+    "wake_up": 1,
+    "make_wood_sword": 2,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 38,
+   "length": 338,
+   "died": true,
+   "cause": "food+drink+energy",
+   "unlocks": {
+    "collect_wood": 6,
+    "place_table": 9,
+    "collect_sapling": 30,
+    "collect_drink": 35,
+    "make_wood_sword": 49,
+    "make_wood_pickaxe": 60,
+    "collect_stone": 92,
+    "make_stone_pickaxe": 99
+   },
+   "actions": {
+    "move_left": 39,
+    "move_up": 87,
+    "move_right": 52,
+    "do": 84,
+    "place_table": 1,
+    "make_wood_sword": 2,
+    "move_down": 71,
+    "make_wood_pickaxe": 1,
+    "make_stone_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "place_table:success": 1,
+    "collect_sapling:success": 6,
+    "collect_drink:success": 3,
+    "make_wood_sword:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "make_stone_pickaxe:success": 1,
+    "eat_cow:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "place_table": 1,
+    "collect_sapling": 6,
+    "collect_drink": 3,
+    "make_wood_sword": 2,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 1,
+    "make_stone_pickaxe": 1,
+    "eat_cow": 1
+   }
+  },
+  {
+   "seed": 1,
+   "episode": 39,
+   "length": 238,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 19,
+    "collect_drink": 25,
+    "place_table": 36,
+    "collect_sapling": 49,
+    "make_wood_sword": 51,
+    "make_wood_pickaxe": 62,
+    "collect_stone": 70,
+    "collect_coal": 105,
+    "eat_cow": 114,
+    "make_stone_pickaxe": 157
+   },
+   "actions": {
+    "move_up": 55,
+    "move_right": 32,
+    "move_down": 24,
+    "move_left": 40,
+    "do": 82,
+    "place_table": 1,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 2,
+    "make_stone_pickaxe": 1
+   },
+   "exits": {
+    "collect_drink:success": 2,
+    "collect_wood:success": 4,
+    "place_table:success": 1,
+    "collect_sapling:success": 4,
+    "make_wood_sword:success": 1,
+    "make_wood_pickaxe:success": 2,
+    "collect_stone:success": 1,
+    "collect_coal:success": 1,
+    "make_stone_pickaxe:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_drink": 2,
+    "collect_wood": 4,
+    "place_table": 1,
+    "collect_sapling": 4,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 2,
+    "collect_stone": 1,
+    "collect_coal": 2,
+    "make_stone_pickaxe": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 0,
+   "length": 431,
+   "died": true,
+   "cause": "food",
+   "unlocks": {
+    "collect_wood": 4,
+    "place_table": 9,
+    "collect_drink": 16,
+    "collect_sapling": 19,
+    "make_wood_sword": 20,
+    "place_plant": 24,
+    "make_wood_pickaxe": 26,
+    "collect_stone": 35
+   },
+   "actions": {
+    "move_left": 270,
+    "move_down": 35,
+    "do": 57,
+    "place_table": 1,
+    "move_right": 28,
+    "move_up": 20,
+    "make_wood_sword": 1,
+    "place_plant": 1,
+    "make_wood_pickaxe": 1,
+    "sleep": 17
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "place_table:success": 1,
+    "collect_drink:success": 3,
+    "collect_sapling:success": 2,
+    "make_wood_sword:success": 1,
+    "place_plant:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 2,
+    "collect_stone:budget": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 4,
+    "place_table": 1,
+    "collect_drink": 3,
+    "collect_sapling": 2,
+    "make_wood_sword": 1,
+    "place_plant": 1,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 3,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 1,
+   "length": 33,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 7,
+    "collect_sapling": 9,
+    "place_table": 12,
+    "make_wood_sword": 16,
+    "place_plant": 17
+   },
+   "actions": {
+    "move_right": 8,
+    "move_up": 4,
+    "do": 13,
+    "place_table": 1,
+    "make_wood_sword": 2,
+    "place_plant": 1,
+    "move_left": 1,
+    "move_down": 3
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "place_table:success": 1,
+    "make_wood_sword:success": 2,
+    "place_plant:success": 1,
+    "make_wood_pickaxe:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "place_table": 1,
+    "make_wood_sword": 2,
+    "place_plant": 1,
+    "make_wood_pickaxe": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 2,
+   "length": 298,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_drink": 35,
+    "wake_up": 48,
+    "collect_sapling": 76,
+    "place_plant": 77,
+    "collect_wood": 121,
+    "eat_cow": 153,
+    "place_table": 167,
+    "make_wood_pickaxe": 168,
+    "collect_stone": 186,
+    "collect_coal": 194
+   },
+   "actions": {
+    "move_up": 30,
+    "move_left": 63,
+    "move_down": 39,
+    "move_right": 27,
+    "do": 81,
+    "sleep": 19,
+    "place_plant": 2,
+    "place_table": 1,
+    "make_wood_pickaxe": 36
+   },
+   "exits": {
+    "collect_drink:success": 4,
+    "wake_up:success": 3,
+    "collect_sapling:success": 3,
+    "place_plant:success": 2,
+    "collect_wood:success": 2,
+    "eat_cow:success": 1,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:success": 1,
+    "collect_stone:success": 2,
+    "make_wood_pickaxe:dead": 1
+   },
+   "picks": {
+    "collect_drink": 4,
+    "wake_up": 3,
+    "collect_sapling": 3,
+    "place_plant": 2,
+    "collect_wood": 2,
+    "eat_cow": 1,
+    "place_table": 1,
+    "make_wood_pickaxe": 2,
+    "collect_coal": 1,
+    "collect_stone": 2
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 3,
+   "length": 355,
+   "died": true,
+   "cause": "lava",
+   "unlocks": {
+    "collect_wood": 29,
+    "collect_drink": 32,
+    "wake_up": 45,
+    "collect_sapling": 55,
+    "place_plant": 56,
+    "place_table": 70,
+    "make_wood_sword": 182,
+    "make_wood_pickaxe": 183,
+    "collect_stone": 282,
+    "make_stone_pickaxe": 330
+   },
+   "actions": {
+    "move_left": 53,
+    "move_down": 27,
+    "do": 74,
+    "sleep": 41,
+    "move_right": 81,
+    "move_up": 21,
+    "place_plant": 3,
+    "place_table": 52,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1,
+    "make_stone_pickaxe": 1
+   },
+   "exits": {
+    "collect_drink:success": 3,
+    "wake_up:success": 4,
+    "collect_sapling:success": 3,
+    "place_plant:success": 3,
+    "collect_wood:success": 3,
+    "place_table:success": 2,
+    "place_table:budget": 1,
+    "make_wood_sword:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "make_stone_pickaxe:success": 1,
+    "defeat_zombie:dead": 1
+   },
+   "picks": {
+    "collect_drink": 3,
+    "wake_up": 4,
+    "collect_sapling": 3,
+    "place_plant": 3,
+    "collect_wood": 3,
+    "place_table": 3,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 1,
+    "make_stone_pickaxe": 1,
+    "defeat_zombie": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 4,
+   "length": 315,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 5,
+    "collect_sapling": 21,
+    "place_plant": 22,
+    "wake_up": 96,
+    "collect_drink": 128,
+    "place_table": 170,
+    "make_wood_sword": 171,
+    "make_wood_pickaxe": 298,
+    "collect_stone": 306
+   },
+   "actions": {
+    "move_left": 26,
+    "move_down": 18,
+    "do": 47,
+    "place_plant": 7,
+    "place_table": 151,
+    "sleep": 41,
+    "move_up": 15,
+    "move_right": 8,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "collect_sapling:success": 3,
+    "place_plant:success": 2,
+    "place_table:budget": 3,
+    "wake_up:success": 4,
+    "collect_drink:success": 1,
+    "place_table:success": 1,
+    "make_wood_sword:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "collect_sapling": 3,
+    "place_plant": 2,
+    "place_table": 4,
+    "wake_up": 5,
+    "collect_drink": 1,
+    "make_wood_sword": 1,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 5,
+   "length": 355,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 11,
+    "place_plant": 20,
+    "place_table": 23,
+    "wake_up": 56,
+    "make_wood_pickaxe": 101,
+    "collect_stone": 153
+   },
+   "actions": {
+    "move_right": 16,
+    "move_down": 34,
+    "do": 78,
+    "move_up": 9,
+    "place_plant": 22,
+    "place_table": 1,
+    "move_left": 175,
+    "sleep": 18,
+    "make_wood_pickaxe": 2
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "collect_sapling:success": 5,
+    "place_plant:success": 5,
+    "place_table:success": 1,
+    "wake_up:success": 2,
+    "make_wood_pickaxe:success": 2,
+    "collect_stone:success": 3,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "collect_sapling": 5,
+    "place_plant": 5,
+    "place_table": 1,
+    "wake_up": 2,
+    "make_wood_pickaxe": 2,
+    "collect_stone": 3
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 6,
+   "length": 129,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "eat_cow": 20,
+    "collect_sapling": 34,
+    "place_plant": 35,
+    "wake_up": 50,
+    "collect_wood": 52
+   },
+   "actions": {
+    "do": 60,
+    "move_up": 13,
+    "place_plant": 1,
+    "move_left": 18,
+    "sleep": 29,
+    "move_right": 7,
+    "move_down": 1
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "place_plant:success": 1,
+    "wake_up:success": 1,
+    "collect_wood:success": 2,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "place_plant": 1,
+    "wake_up": 2,
+    "collect_wood": 2
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 7,
+   "length": 394,
+   "died": true,
+   "cause": "drink+energy",
+   "unlocks": {
+    "collect_wood": 10,
+    "collect_drink": 12,
+    "collect_sapling": 22,
+    "place_plant": 34,
+    "wake_up": 112,
+    "place_table": 113,
+    "eat_cow": 287
+   },
+   "actions": {
+    "move_left": 166,
+    "move_down": 67,
+    "move_right": 44,
+    "move_up": 57,
+    "do": 47,
+    "place_plant": 3,
+    "sleep": 9,
+    "place_table": 1
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "collect_drink:success": 4,
+    "collect_sapling:success": 2,
+    "place_plant:success": 1,
+    "wake_up:success": 1,
+    "place_table:success": 1,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "collect_drink": 4,
+    "collect_sapling": 2,
+    "place_plant": 1,
+    "wake_up": 1,
+    "place_table": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 8,
+   "length": 105,
+   "died": true,
+   "cause": "unknown",
+   "unlocks": {
+    "collect_sapling": 1,
+    "collect_wood": 6,
+    "place_plant": 19,
+    "place_table": 46,
+    "wake_up": 59,
+    "eat_cow": 80
+   },
+   "actions": {
+    "do": 45,
+    "move_down": 6,
+    "move_right": 4,
+    "move_up": 3,
+    "place_plant": 5,
+    "move_left": 2,
+    "place_table": 23,
+    "sleep": 17
+   },
+   "exits": {
+    "collect_sapling:success": 4,
+    "collect_wood:success": 2,
+    "place_plant:success": 3,
+    "place_table:success": 1,
+    "wake_up:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 4,
+    "collect_wood": 2,
+    "place_plant": 3,
+    "place_table": 1,
+    "wake_up": 2
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 9,
+   "length": 437,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 10,
+    "collect_sapling": 22,
+    "place_plant": 23,
+    "collect_drink": 79,
+    "wake_up": 109,
+    "place_table": 110,
+    "make_wood_pickaxe": 111,
+    "collect_stone": 243,
+    "collect_coal": 254
+   },
+   "actions": {
+    "move_right": 70,
+    "move_up": 71,
+    "move_left": 55,
+    "do": 73,
+    "place_plant": 1,
+    "move_down": 92,
+    "sleep": 23,
+    "place_table": 2,
+    "make_wood_pickaxe": 1,
+    "place_furnace": 49
+   },
+   "exits": {
+    "collect_wood:success": 2,
+    "collect_sapling:success": 1,
+    "place_plant:success": 1,
+    "collect_drink:success": 2,
+    "wake_up:success": 2,
+    "place_table:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:success": 2,
+    "place_furnace:budget": 1,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "collect_sapling": 1,
+    "place_plant": 1,
+    "collect_drink": 2,
+    "wake_up": 2,
+    "place_table": 2,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 2,
+    "place_furnace": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 10,
+   "length": 249,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_drink": 6,
+    "collect_wood": 28,
+    "collect_sapling": 45,
+    "wake_up": 59,
+    "place_table": 60,
+    "eat_cow": 248
+   },
+   "actions": {
+    "move_up": 60,
+    "do": 77,
+    "move_right": 49,
+    "sleep": 8,
+    "move_down": 28,
+    "place_table": 1,
+    "move_left": 26
+   },
+   "exits": {
+    "collect_drink:success": 1,
+    "collect_wood:success": 1,
+    "collect_sapling:success": 1,
+    "wake_up:success": 1,
+    "place_table:success": 1,
+    "eat_cow:success": 1
+   },
+   "picks": {
+    "collect_drink": 1,
+    "collect_wood": 1,
+    "collect_sapling": 1,
+    "wake_up": 1,
+    "place_table": 1,
+    "eat_cow": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 11,
+   "length": 335,
+   "died": true,
+   "cause": "food",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 13,
+    "place_plant": 18,
+    "wake_up": 94,
+    "place_table": 99,
+    "collect_drink": 111,
+    "make_wood_pickaxe": 122,
+    "collect_stone": 151,
+    "collect_coal": 201
+   },
+   "actions": {
+    "move_left": 59,
+    "do": 76,
+    "move_down": 33,
+    "place_plant": 1,
+    "place_table": 52,
+    "sleep": 28,
+    "move_right": 40,
+    "move_up": 45,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "collect_sapling:success": 1,
+    "place_plant:success": 1,
+    "place_table:budget": 1,
+    "wake_up:success": 3,
+    "place_table:success": 2,
+    "collect_drink:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "collect_sapling": 1,
+    "place_plant": 1,
+    "place_table": 3,
+    "wake_up": 3,
+    "collect_drink": 1,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 2
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 12,
+   "length": 41,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_drink": 31,
+    "collect_sapling": 35
+   },
+   "actions": {
+    "move_left": 11,
+    "do": 5,
+    "move_up": 15,
+    "move_right": 8,
+    "sleep": 2
+   },
+   "exits": {
+    "collect_wood:success": 2,
+    "collect_drink:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 2,
+    "collect_drink": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 13,
+   "length": 233,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_drink": 6,
+    "collect_sapling": 13,
+    "place_plant": 14,
+    "collect_wood": 26
+   },
+   "actions": {
+    "move_up": 7,
+    "move_right": 38,
+    "do": 66,
+    "move_left": 107,
+    "place_plant": 1,
+    "move_down": 14
+   },
+   "exits": {
+    "collect_drink:success": 1,
+    "collect_sapling:success": 1,
+    "place_plant:success": 1,
+    "defeat_zombie:dead": 1
+   },
+   "picks": {
+    "collect_drink": 1,
+    "collect_sapling": 1,
+    "place_plant": 1,
+    "defeat_zombie": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 14,
+   "length": 127,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_drink": 22,
+    "collect_wood": 24,
+    "collect_sapling": 32,
+    "wake_up": 45,
+    "place_table": 46,
+    "place_plant": 75,
+    "make_wood_sword": 76
+   },
+   "actions": {
+    "move_up": 21,
+    "move_right": 3,
+    "move_down": 11,
+    "do": 61,
+    "move_left": 12,
+    "sleep": 16,
+    "place_table": 1,
+    "place_plant": 1,
+    "make_wood_sword": 1
+   },
+   "exits": {
+    "collect_drink:success": 2,
+    "collect_wood:success": 2,
+    "collect_sapling:success": 4,
+    "wake_up:success": 2,
+    "place_table:success": 1,
+    "place_plant:success": 1,
+    "make_wood_sword:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_drink": 2,
+    "collect_wood": 2,
+    "collect_sapling": 4,
+    "wake_up": 3,
+    "place_table": 1,
+    "place_plant": 1,
+    "make_wood_sword": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 15,
+   "length": 102,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_drink": 21,
+    "collect_sapling": 38,
+    "collect_wood": 40,
+    "wake_up": 53,
+    "place_plant": 72,
+    "place_table": 84
+   },
+   "actions": {
+    "move_up": 17,
+    "move_right": 5,
+    "move_left": 11,
+    "do": 22,
+    "move_down": 10,
+    "sleep": 18,
+    "place_plant": 18,
+    "place_table": 1
+   },
+   "exits": {
+    "collect_drink:success": 1,
+    "collect_sapling:success": 2,
+    "collect_wood:success": 2,
+    "wake_up:success": 1,
+    "place_plant:success": 1,
+    "place_table:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_drink": 1,
+    "collect_sapling": 2,
+    "collect_wood": 2,
+    "wake_up": 2,
+    "place_plant": 1,
+    "place_table": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 16,
+   "length": 331,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 9,
+    "place_plant": 14,
+    "wake_up": 149,
+    "place_table": 319
+   },
+   "actions": {
+    "move_right": 5,
+    "move_up": 9,
+    "do": 17,
+    "move_left": 28,
+    "place_plant": 1,
+    "place_table": 239,
+    "sleep": 26,
+    "move_down": 6
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "collect_sapling:success": 2,
+    "place_plant:success": 1,
+    "place_table:budget": 4,
+    "wake_up:success": 3,
+    "place_table:success": 1,
+    "collect_sapling:dead": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "collect_sapling": 3,
+    "place_plant": 1,
+    "place_table": 5,
+    "wake_up": 3
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 17,
+   "length": 433,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_drink": 49,
+    "wake_up": 62,
+    "collect_sapling": 68,
+    "collect_wood": 73,
+    "place_plant": 85,
+    "place_table": 333,
+    "make_wood_pickaxe": 336
+   },
+   "actions": {
+    "move_right": 23,
+    "move_up": 43,
+    "move_left": 29,
+    "move_down": 15,
+    "do": 35,
+    "sleep": 38,
+    "place_plant": 48,
+    "place_table": 201,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_drink:success": 3,
+    "wake_up:success": 3,
+    "collect_sapling:success": 3,
+    "collect_wood:success": 5,
+    "place_plant:success": 2,
+    "place_table:budget": 4,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "place_plant:dead": 1
+   },
+   "picks": {
+    "collect_drink": 3,
+    "wake_up": 3,
+    "collect_sapling": 3,
+    "collect_wood": 5,
+    "place_plant": 3,
+    "place_table": 5,
+    "make_wood_pickaxe": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 18,
+   "length": 397,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 9,
+    "place_table": 13,
+    "collect_drink": 59,
+    "wake_up": 72,
+    "make_wood_pickaxe": 119,
+    "collect_stone": 177,
+    "collect_sapling": 248,
+    "collect_coal": 314
+   },
+   "actions": {
+    "move_left": 42,
+    "move_down": 64,
+    "do": 57,
+    "place_table": 2,
+    "move_up": 73,
+    "move_right": 60,
+    "sleep": 16,
+    "make_wood_pickaxe": 1,
+    "place_plant": 82
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "place_table:success": 2,
+    "collect_drink:success": 4,
+    "wake_up:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 3,
+    "collect_coal:success": 1,
+    "place_plant:dead": 1
+   },
+   "picks": {
+    "collect_wood": 4,
+    "place_table": 2,
+    "collect_drink": 4,
+    "wake_up": 2,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 3,
+    "collect_coal": 1,
+    "place_plant": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 19,
+   "length": 402,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 61,
+    "collect_drink": 78,
+    "wake_up": 102
+   },
+   "actions": {
+    "move_left": 191,
+    "move_up": 8,
+    "do": 124,
+    "move_down": 58,
+    "sleep": 18,
+    "move_right": 3
+   },
+   "exits": {
+    "collect_drink:success": 1,
+    "wake_up:success": 1,
+    "defeat_skeleton:dead": 1
+   },
+   "picks": {
+    "collect_drink": 1,
+    "wake_up": 1,
+    "defeat_skeleton": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 20,
+   "length": 413,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_sapling": 6,
+    "collect_drink": 13,
+    "collect_wood": 154,
+    "place_plant": 156
+   },
+   "actions": {
+    "do": 354,
+    "move_down": 10,
+    "move_right": 6,
+    "move_left": 15,
+    "move_up": 19,
+    "place_plant": 1,
+    "sleep": 8
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "collect_drink:success": 3,
+    "collect_wood:success": 2,
+    "place_plant:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "collect_drink": 3,
+    "collect_wood": 2,
+    "place_plant": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 21,
+   "length": 195,
+   "died": true,
+   "cause": "unknown",
+   "unlocks": {
+    "collect_wood": 7,
+    "wake_up": 146,
+    "collect_drink": 149,
+    "collect_sapling": 192
+   },
+   "actions": {
+    "move_left": 41,
+    "move_up": 27,
+    "move_down": 35,
+    "do": 52,
+    "move_right": 19,
+    "sleep": 21
+   },
+   "exits": {
+    "collect_wood:success": 2,
+    "wake_up:success": 1,
+    "collect_drink:success": 1,
+    "collect_sapling:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 2,
+    "wake_up": 2,
+    "collect_drink": 1,
+    "collect_sapling": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 22,
+   "length": 268,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 13,
+    "collect_drink": 24,
+    "wake_up": 66,
+    "place_table": 67,
+    "make_wood_pickaxe": 133,
+    "collect_stone": 157
+   },
+   "actions": {
+    "move_left": 35,
+    "move_up": 36,
+    "do": 94,
+    "move_right": 34,
+    "move_down": 19,
+    "sleep": 20,
+    "place_table": 2,
+    "make_wood_pickaxe": 1,
+    "make_stone_pickaxe": 27
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_sapling:success": 3,
+    "collect_drink:success": 1,
+    "wake_up:success": 2,
+    "place_table:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_stone:success": 1,
+    "make_stone_pickaxe:budget": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "collect_sapling": 3,
+    "collect_drink": 1,
+    "wake_up": 3,
+    "place_table": 2,
+    "make_wood_pickaxe": 1,
+    "collect_stone": 1,
+    "make_stone_pickaxe": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 23,
+   "length": 391,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 6,
+    "collect_sapling": 89,
+    "place_plant": 125,
+    "collect_drink": 231,
+    "wake_up": 385
+   },
+   "actions": {
+    "move_left": 18,
+    "do": 112,
+    "move_down": 6,
+    "move_right": 17,
+    "move_up": 10,
+    "place_plant": 101,
+    "place_table": 50,
+    "sleep": 77
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "collect_sapling:success": 3,
+    "place_plant:success": 1,
+    "place_plant:budget": 1,
+    "collect_drink:success": 1,
+    "place_table:budget": 1,
+    "wake_up:success": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "collect_sapling": 3,
+    "place_plant": 2,
+    "collect_drink": 1,
+    "place_table": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 24,
+   "length": 365,
+   "died": true,
+   "cause": "food",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_sapling": 23,
+    "place_plant": 24,
+    "wake_up": 57,
+    "place_table": 63,
+    "make_wood_pickaxe": 64,
+    "collect_stone": 91,
+    "collect_drink": 321
+   },
+   "actions": {
+    "move_right": 51,
+    "move_up": 41,
+    "do": 88,
+    "place_plant": 2,
+    "sleep": 18,
+    "move_left": 137,
+    "place_table": 1,
+    "make_wood_pickaxe": 3,
+    "move_down": 24
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "collect_sapling:success": 1,
+    "place_plant:success": 2,
+    "wake_up:success": 3,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 3,
+    "collect_stone:success": 1,
+    "defeat_zombie:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "collect_sapling": 1,
+    "place_plant": 2,
+    "wake_up": 3,
+    "place_table": 1,
+    "make_wood_pickaxe": 3,
+    "collect_stone": 1,
+    "defeat_zombie": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 25,
+   "length": 421,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_sapling": 7,
+    "collect_drink": 35,
+    "wake_up": 48,
+    "collect_wood": 54,
+    "place_table": 57,
+    "place_plant": 202
+   },
+   "actions": {
+    "do": 21,
+    "move_up": 37,
+    "move_left": 83,
+    "move_right": 4,
+    "move_down": 13,
+    "sleep": 61,
+    "place_table": 1,
+    "place_plant": 201
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "collect_drink:success": 1,
+    "wake_up:success": 3,
+    "collect_wood:success": 3,
+    "place_table:success": 1,
+    "place_plant:budget": 2,
+    "place_plant:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "collect_drink": 1,
+    "wake_up": 4,
+    "collect_wood": 3,
+    "place_table": 1,
+    "place_plant": 3
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 26,
+   "length": 371,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 5,
+    "place_table": 9,
+    "make_wood_pickaxe": 16,
+    "collect_drink": 23,
+    "collect_sapling": 30,
+    "collect_stone": 32,
+    "collect_coal": 68,
+    "wake_up": 131
+   },
+   "actions": {
+    "move_up": 87,
+    "move_right": 73,
+    "do": 152,
+    "place_table": 2,
+    "move_left": 27,
+    "make_wood_pickaxe": 2,
+    "move_down": 23,
+    "sleep": 5
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "place_table:success": 2,
+    "make_wood_pickaxe:success": 2,
+    "collect_drink:success": 1,
+    "collect_stone:success": 4,
+    "collect_coal:success": 2,
+    "wake_up:success": 1,
+    "collect_sapling:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "place_table": 2,
+    "make_wood_pickaxe": 2,
+    "collect_drink": 1,
+    "collect_stone": 4,
+    "collect_coal": 3,
+    "wake_up": 1,
+    "collect_sapling": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 27,
+   "length": 331,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 8,
+    "collect_wood": 13,
+    "place_plant": 14,
+    "wake_up": 53,
+    "place_table": 127,
+    "collect_drink": 236
+   },
+   "actions": {
+    "do": 127,
+    "move_right": 25,
+    "move_down": 18,
+    "place_plant": 54,
+    "move_up": 15,
+    "move_left": 46,
+    "sleep": 45,
+    "place_table": 1
+   },
+   "exits": {
+    "collect_sapling:success": 5,
+    "collect_wood:success": 3,
+    "place_plant:success": 3,
+    "wake_up:success": 3,
+    "place_table:success": 1,
+    "collect_drink:success": 1,
+    "defeat_zombie:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 5,
+    "collect_wood": 3,
+    "place_plant": 3,
+    "wake_up": 3,
+    "place_table": 1,
+    "collect_drink": 1,
+    "defeat_zombie": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 28,
+   "length": 396,
+   "died": true,
+   "cause": "food",
+   "unlocks": {
+    "collect_wood": 4,
+    "collect_drink": 28,
+    "wake_up": 62,
+    "collect_sapling": 225,
+    "place_table": 226,
+    "place_plant": 370
+   },
+   "actions": {
+    "move_down": 33,
+    "move_right": 20,
+    "do": 266,
+    "move_up": 21,
+    "move_left": 29,
+    "sleep": 25,
+    "place_table": 1,
+    "place_plant": 1
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "collect_drink:success": 3,
+    "wake_up:success": 2,
+    "collect_sapling:success": 2,
+    "place_table:success": 1,
+    "place_plant:success": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "collect_drink": 3,
+    "wake_up": 2,
+    "collect_sapling": 2,
+    "place_table": 1,
+    "place_plant": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 29,
+   "length": 315,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 5,
+    "place_table": 12
+   },
+   "actions": {
+    "move_up": 6,
+    "move_left": 6,
+    "do": 302,
+    "place_table": 1
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "place_table:success": 1,
+    "collect_wood:budget": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 4,
+    "place_table": 1,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 30,
+   "length": 327,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_drink": 71,
+    "collect_sapling": 206
+   },
+   "actions": {
+    "move_left": 116,
+    "move_right": 74,
+    "move_up": 11,
+    "do": 119,
+    "move_down": 7
+   },
+   "exits": {
+    "defeat_zombie:dead": 1
+   },
+   "picks": {
+    "defeat_zombie": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 31,
+   "length": 377,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 12,
+    "collect_sapling": 20,
+    "place_table": 23,
+    "wake_up": 49,
+    "make_wood_pickaxe": 54,
+    "collect_stone": 137,
+    "place_plant": 140,
+    "collect_coal": 312
+   },
+   "actions": {
+    "move_up": 35,
+    "move_left": 35,
+    "move_down": 29,
+    "move_right": 81,
+    "do": 156,
+    "place_table": 1,
+    "sleep": 37,
+    "make_wood_pickaxe": 1,
+    "place_plant": 2
+   },
+   "exits": {
+    "collect_wood:success": 5,
+    "place_table:success": 1,
+    "wake_up:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_sapling:success": 2,
+    "collect_stone:success": 2,
+    "place_plant:success": 1,
+    "collect_coal:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 5,
+    "place_table": 1,
+    "wake_up": 3,
+    "make_wood_pickaxe": 1,
+    "collect_sapling": 2,
+    "collect_stone": 2,
+    "place_plant": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 32,
+   "length": 371,
+   "died": true,
+   "cause": "drink",
+   "unlocks": {
+    "collect_wood": 55,
+    "wake_up": 69,
+    "collect_drink": 121,
+    "eat_cow": 152,
+    "collect_sapling": 215,
+    "place_table": 221,
+    "make_wood_pickaxe": 237,
+    "place_plant": 238,
+    "collect_stone": 284
+   },
+   "actions": {
+    "move_left": 83,
+    "move_up": 67,
+    "move_down": 58,
+    "move_right": 56,
+    "do": 71,
+    "sleep": 30,
+    "place_table": 3,
+    "make_wood_pickaxe": 2,
+    "place_plant": 1
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "wake_up:success": 4,
+    "collect_drink:success": 4,
+    "collect_sapling:success": 1,
+    "place_table:success": 2,
+    "make_wood_pickaxe:success": 2,
+    "place_plant:success": 1,
+    "collect_stone:success": 1,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "wake_up": 4,
+    "collect_drink": 4,
+    "collect_sapling": 1,
+    "place_table": 2,
+    "make_wood_pickaxe": 2,
+    "place_plant": 1,
+    "collect_stone": 1,
+    "collect_coal": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 33,
+   "length": 420,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_sapling": 13,
+    "collect_wood": 20,
+    "place_table": 24,
+    "collect_drink": 57,
+    "make_wood_sword": 78,
+    "wake_up": 102,
+    "place_plant": 104
+   },
+   "actions": {
+    "move_up": 34,
+    "do": 27,
+    "move_down": 26,
+    "move_right": 23,
+    "place_table": 2,
+    "move_left": 51,
+    "make_wood_sword": 1,
+    "sleep": 55,
+    "place_plant": 201
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "collect_wood:success": 4,
+    "place_table:success": 2,
+    "collect_drink:success": 3,
+    "make_wood_sword:success": 1,
+    "wake_up:success": 2,
+    "place_plant:success": 1,
+    "place_plant:budget": 2,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "collect_wood": 4,
+    "place_table": 2,
+    "collect_drink": 3,
+    "make_wood_sword": 1,
+    "wake_up": 3,
+    "place_plant": 3
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 34,
+   "length": 352,
+   "died": true,
+   "cause": "food+drink",
+   "unlocks": {
+    "collect_wood": 10,
+    "place_table": 16,
+    "make_wood_pickaxe": 17,
+    "collect_coal": 19,
+    "collect_sapling": 118,
+    "place_plant": 121,
+    "wake_up": 156
+   },
+   "actions": {
+    "move_up": 13,
+    "move_right": 12,
+    "do": 295,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "place_plant": 1,
+    "sleep": 10,
+    "move_left": 16,
+    "move_down": 3
+   },
+   "exits": {
+    "collect_wood:success": 3,
+    "place_table:success": 1,
+    "make_wood_pickaxe:success": 1,
+    "collect_sapling:success": 2,
+    "place_plant:success": 1,
+    "wake_up:success": 1,
+    "collect_coal:success": 1,
+    "collect_drink:dead": 1
+   },
+   "picks": {
+    "collect_wood": 3,
+    "place_table": 1,
+    "make_wood_pickaxe": 1,
+    "collect_sapling": 2,
+    "place_plant": 1,
+    "wake_up": 1,
+    "collect_coal": 1,
+    "collect_drink": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 35,
+   "length": 314,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "collect_wood": 6,
+    "place_table": 12,
+    "collect_sapling": 43,
+    "make_wood_pickaxe": 47,
+    "collect_stone": 60,
+    "collect_coal": 77,
+    "wake_up": 226,
+    "place_plant": 227
+   },
+   "actions": {
+    "do": 109,
+    "move_left": 61,
+    "move_up": 39,
+    "place_table": 1,
+    "move_right": 13,
+    "move_down": 48,
+    "make_wood_pickaxe": 1,
+    "sleep": 41,
+    "place_plant": 1
+   },
+   "exits": {
+    "collect_wood:success": 4,
+    "place_table:success": 1,
+    "collect_sapling:success": 3,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:success": 1,
+    "collect_stone:success": 1,
+    "wake_up:success": 1,
+    "place_plant:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_wood": 4,
+    "place_table": 1,
+    "collect_sapling": 3,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 1,
+    "collect_stone": 1,
+    "wake_up": 2,
+    "place_plant": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 36,
+   "length": 294,
+   "died": true,
+   "cause": "drink",
+   "unlocks": {
+    "collect_sapling": 3,
+    "eat_cow": 31,
+    "wake_up": 44,
+    "collect_wood": 270
+   },
+   "actions": {
+    "do": 124,
+    "move_left": 50,
+    "move_down": 13,
+    "move_right": 29,
+    "move_up": 31,
+    "sleep": 47
+   },
+   "exits": {
+    "eat_cow:success": 2,
+    "wake_up:success": 3,
+    "collect_sapling:success": 2,
+    "collect_wood:success": 3,
+    "collect_wood:dead": 1
+   },
+   "picks": {
+    "eat_cow": 2,
+    "wake_up": 3,
+    "collect_sapling": 2,
+    "collect_wood": 4
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 37,
+   "length": 38,
+   "died": true,
+   "cause": "zombie",
+   "unlocks": {
+    "eat_cow": 8,
+    "collect_wood": 13,
+    "collect_drink": 23
+   },
+   "actions": {
+    "do": 10,
+    "move_down": 6,
+    "move_right": 8,
+    "move_left": 1,
+    "move_up": 11,
+    "sleep": 2
+   },
+   "exits": {
+    "eat_cow:success": 1,
+    "collect_wood:success": 2,
+    "collect_drink:success": 2,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "eat_cow": 1,
+    "collect_wood": 2,
+    "collect_drink": 2,
+    "wake_up": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 38,
+   "length": 272,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_sapling": 3,
+    "place_plant": 4,
+    "collect_wood": 10,
+    "place_table": 18,
+    "eat_cow": 175,
+    "wake_up": 232,
+    "make_wood_sword": 268
+   },
+   "actions": {
+    "do": 110,
+    "place_plant": 4,
+    "move_up": 23,
+    "move_right": 33,
+    "move_down": 22,
+    "place_table": 2,
+    "move_left": 45,
+    "sleep": 32,
+    "make_wood_sword": 1
+   },
+   "exits": {
+    "collect_sapling:success": 2,
+    "place_plant:success": 2,
+    "collect_wood:success": 5,
+    "place_table:success": 2,
+    "eat_cow:success": 1,
+    "wake_up:success": 1,
+    "make_wood_sword:success": 1,
+    "wake_up:dead": 1
+   },
+   "picks": {
+    "collect_sapling": 2,
+    "place_plant": 2,
+    "collect_wood": 5,
+    "place_table": 2,
+    "eat_cow": 1,
+    "wake_up": 2,
+    "make_wood_sword": 1
+   }
+  },
+  {
+   "seed": 2,
+   "episode": 39,
+   "length": 282,
+   "died": true,
+   "cause": "arrow",
+   "unlocks": {
+    "collect_wood": 21,
+    "collect_sapling": 29,
+    "wake_up": 51,
+    "place_table": 53,
+    "make_wood_sword": 76,
+    "place_plant": 99,
+    "make_wood_pickaxe": 103,
+    "eat_cow": 138,
+    "collect_stone": 146,
+    "collect_coal": 151
+   },
+   "actions": {
+    "move_left": 43,
+    "move_up": 38,
+    "move_right": 30,
+    "move_down": 12,
+    "do": 112,
+    "sleep": 40,
+    "place_table": 2,
+    "make_wood_sword": 1,
+    "place_plant": 3,
+    "make_wood_pickaxe": 1
+   },
+   "exits": {
+    "collect_wood:success": 6,
+    "wake_up:success": 4,
+    "place_table:success": 2,
+    "collect_sapling:success": 2,
+    "make_wood_sword:success": 1,
+    "place_plant:success": 2,
+    "make_wood_pickaxe:success": 1,
+    "collect_coal:success": 4,
+    "collect_coal:dead": 1
+   },
+   "picks": {
+    "collect_wood": 6,
+    "wake_up": 4,
+    "place_table": 2,
+    "collect_sapling": 2,
+    "make_wood_sword": 1,
+    "place_plant": 2,
+    "make_wood_pickaxe": 1,
+    "collect_coal": 5
+   }
+  }
+ ],
+ "reference": {},
+ "session_union": {}
+}
