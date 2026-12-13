@@ -179,7 +179,7 @@ The agents are also ahead of children, per life and per session.
   the workers, 1M for the manager), against 1M for DQN and a few thousand for
   a person. On learning speed the humans win by a wide margin.
 - **Behaviour.** A higher score is not human-like play ([finding
-  6](07-findings.md)). The fully learned agent dies in every episode and
+  7](07-findings.md)). The fully learned agent dies in every episode and
   almost never fights a skeleton.
 - **Few training runs.** There are 3 training seeds per agent, and only 2
   adult-length sessions per seed. The session lead over adults is the weakest
@@ -202,4 +202,5 @@ Method and full tables, including children:
   human-initialised (orange) against randomly initialised (blue) arms.
 - All comparisons are medians and quartiles over at least 40 episodes × 3
   seeds, with verdict criteria fixed on the corresponding GitHub issue
-  before the runs.
+  before the runs. The leads in the TL;DR are the exception: differences of
+  means with 95% bootstrap intervals.

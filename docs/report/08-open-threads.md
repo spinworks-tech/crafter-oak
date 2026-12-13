@@ -48,11 +48,11 @@ workers. If the tech-tree decomposition is what carries the agent
   is partly episode length (about 650 vs 220 steps), and empowerment
   sums over states seen; the comparison should be length-controlled
   before the number is quoted.
-- **A survival term**: finding 7 shows a per-episode achievement count
+- **A survival term**: finding 8 shows a per-episode achievement count
   gives no reason to stay alive. The question is the smallest term that
   produces human-like survival without becoming exploitable shaping.
 - **The unexplained child gap**: neither cloned level reproduces the
-  children's lower depth or shorter lives (finding 8). The cause,
+  children's lower depth or shorter lives (finding 9). The cause,
   whether perception, planning horizon or motor control, is not in the
   choice stream; the goal utterances (experiment 3) are the next place
   to look.

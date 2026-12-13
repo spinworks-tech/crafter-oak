@@ -17,7 +17,8 @@ weaker learned level. (Chapters 3-5.)
 **2. Humans learn from far less experience.** Adults reach 12 achievements
 over a session of about 5,000 steps. The learned workers needed 4.8M steps,
 about 1,000 times as much, plus human data, and the agent built from them
-reaches 12 per life. (Chapter 4.)
+reaches 12 per life. With both levels learned the total is 5.8M steps.
+(Chapters 4, 5.)
 
 ## On human priors (Q2)
 
@@ -39,45 +40,51 @@ with no RL at all. (Chapter 5.)
 
 ![Achievements per life vs opening distance to adults, every agent](../media/charts/humanness_vs_score.png)
 
-*Figure: findings 4, 5 and 9 in one plot. Higher is a better score; further
+*Figure: findings 4, 5 and 10 in one plot. Higher is a better score; further
 right is an opening more like the adults' (the humans themselves sit at about
 0.32). The top-right corner, human-like and high-scoring together, is empty.
 The nearest points are the fixed human order and RL with the penalty.*
 
+**6. Once both levels are learned, human data no longer raises the score.**
+Workers initialised from human play lead by 2.5 achievements under the
+hand-written manager. Under a learned manager the two worker sets are level
+(difference −0.3, 95% interval −1.7 to +1.1). (Chapter 5, #16.)
+
 ## On behaviour (Q3)
 
-**6. Matching the score does not mean matching the behaviour.** DQN scores
+**7. Matching the score does not mean matching the behaviour.** DQN scores
 above adults per life yet sleeps where they do not, dies of thirst
 where they die fighting, presses recipes that cannot work, and revisits
 ground at twice their rate. Scripted OaK scores far above them and still
 never idles. Information gain, from trying things with unknown outcomes, is
 the score on which humans stay ahead of every agent. (Chapters 2-3.)
 
-**7. The learned manager's failures follow from its reward.** With no penalty
+**8. The learned manager's failures follow from its reward.** With no penalty
 for dying, it lets itself die once nothing more can be scored. A skill that
 costs something before it first pays off (`defeat_zombie`) is dropped for
-good. (Chapter 5.)
+good. Over learned workers the manager likewise almost never chooses
+`defeat_skeleton`. (Chapter 5.)
 
 ## On children vs adults (Q4)
 
-**8. Children choose goals like adults; the difference is in carrying them
+**9. Children choose goals like adults; the difference is in carrying them
 out, and idling is the part that can be reproduced.** A model of adult choices
 predicts children as well as a model of their own. Imitating each group's
 button presses, idling included, reproduces the idle gap between them, but not
 the children's shallower and shorter lives, which remain unexplained.
 (Chapter 6.)
 
-**9. Rewarding variety produces the adult opening with no human data.** A
+**10. Rewarding variety produces the adult opening with no human data.** A
 manager rewarded for state entropy opens the way adults most often do. All
 three exploration rewards also cut the score from 15 to 7-9, because the agent
 repeats whatever inflates the measure. (Chapter 6.)
 
-**10. The shapes of the paper's exploration curves come from the scores, not
+**11. The shapes of the paper's exploration curves come from the scores, not
 the explorers.** They appear even for an agent that has stopped learning.
 (Chapter 6.)
 
 ## On method
 
-**11. The rules for judging each experiment were fixed before it ran,** and
+**12. The rules for judging each experiment were fixed before it ran,** and
 posted on its issue. Some expected results did not survive them, for example
 that a manager imitating children would play like a child. (All chapters.)

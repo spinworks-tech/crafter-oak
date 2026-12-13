@@ -1,8 +1,9 @@
-# crafter-oak
+# crafter-oak: options agents against human players in Crafter
 
-Options agents (the "O" of Sutton's Options and Knowledge, OaK) in a
-simplified [Crafter](https://github.com/alyd/simple-crafter), built on top of
-the human gameplay dataset from
+An agent built from *options* (the "O" of Options and Knowledge, OaK, in
+Sutton's Alberta Plan), evaluated in a
+[simplified Crafter](https://github.com/alyd/simple-crafter) against the human
+and DQN data of
 
 > Lidayan, Du, Kosoy, Rufova, Abbeel, Gopnik. *Intrinsically motivated humans
 > and agents in open-world exploration.* PNAS 123(45), 2026.
@@ -10,20 +11,71 @@ the human gameplay dataset from
 > [arXiv](https://arxiv.org/abs/2503.23631) ·
 > [data](https://github.com/alyd/humans_in_crafter_data) (MIT)
 
-Sibling project of [gta1-gym](https://github.com/spinworks-tech/gta1-gym),
-where the same options architecture (sub-policies with their own goals and
-termination tests, a manager that picks among them) delivered the first GTA 1
-mission. Crafter hands us for free what we had to reverse-engineer out of
-PlayStation RAM there: achievements are explicit events, inventory and the
-semantic map are the state, and the tech tree is known. This repo asks what
-the options approach does with a game that simple, and with 49 humans' play
-to learn from and compare against.
+The agent has two levels. A **manager** chooses a goal, such as "make a
+pickaxe". A **worker**, one per goal, presses the buttons until it succeeds or
+fails.
 
-The research questions live in the
-[wiki](https://github.com/spinworks-tech/crafter-oak/wiki): can an OaK agent
-beat the paper's DQN agents and the humans; what human priors buy over a blank
-slate; how learned behaviour compares with human behaviour; and whether an
-agent can be made to explore like an adult or like a child.
+![The manager picks an option; the option's worker presses buttons until it succeeds or fails](docs/media/charts/oak_architecture.png)
+
+**Full write-up: [docs/report](docs/report/README.md)** (methods, numbers,
+limitations).
+
+## Main result
+
+**With both levels learned, the agent unlocks more achievements than DQN and
+than adults. The comparison is not on equal terms.**
+
+A *lead* is our agent's mean number of achievements minus the other player's.
+Each dot below is a lead and its bar is a 95% interval, the range the true lead
+plausibly lies in. A bar entirely to the right of zero means our agent is ahead.
+
+![Every lead over DQN and over adults, with intervals; all lie right of zero](docs/media/charts/leads.png)
+
+| mean achievements | per life | per adult-length session (4,392 steps) |
+|---|---|---|
+| both levels learned, no human data | **9.6** | **14.0** |
+| both levels learned, workers initialised from human data | 9.3 | 13.8 |
+| DQN, extrinsic reward | 6.7 | 10.8 |
+| adults | 5.8 | 12.1 |
+
+A *life* is one game until death. A *session* counts each achievement once over
+as many steps as a typical adult played, across restarts.
+
+Why this is not a like-for-like win:
+
+- The 16 skills, their success tests, start conditions and allowed buttons
+  were chosen by hand. The workers trained from start states produced by the
+  hand-written manager.
+- The agent reads a symbolic screen; DQN learns from pixels.
+- It used 5.8M training steps (DQN: 1M). People learn from far less.
+- It dies in every evaluation life and almost never fights a skeleton.
+- There are 3 training seeds, and only 2 sessions per seed. The session lead
+  over adults is the weakest result.
+
+## Other findings
+
+![Achievements per life: every agent and human group, median and quartiles](docs/media/charts/q1_achievements.png)
+
+- **Hand-written levels set the ceiling.** With both levels written by hand the
+  agent gets 16 achievements per life (median). Learning only the manager gives
+  15, in DQN's step budget. Learning only the workers gives 12.
+- **Start states matter for workers.** Workers trained from a fixed test
+  position give 7; trained from where the manager calls them, 10; with a
+  summary of the remembered map as well, 12.
+- **Human data helps early, not at the end.** It speeds skills that consist of
+  finding something and gets a learned manager to 10 achievements about 40%
+  sooner. Once both levels are learned it no longer raises the score, and
+  forcing the agent to keep following it costs score.
+- **Scoring like a human is not behaving like one.** DQN and the options agents
+  sleep, die and explore differently from people.
+- **Children and adults choose goals alike.** They differ in how they carry
+  them out; the part that cloning reproduces is time spent idle.
+
+Not done: the agent does not discover its own skills, has no learned model of
+its options and does not plan. Those are the larger parts of OaK still missing.
+See [open problems](docs/report/08-open-threads.md). Dated results are in
+[docs/progress.md](docs/progress.md) and the research questions in the
+[wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Research-Questions).
 
 ## The dataset
 
@@ -82,72 +134,13 @@ crafteroak/manager.py scripted tech-tree manager over the workers
 crafteroak/recorder.py env wrapper that saves our episodes in the dataset's npz format
 crafteroak/metrics.py the paper's entropy, information gain and empowerment, per participant
 crafteroak/profiles.py behaviour profiles per group: unlock order, time, space, death cause
+crafteroak/learned.py worker networks: observations, cloning, PPO
+crafteroak/learned_manager.py manager network and semi-MDP PPO
 learning/             one folder per evaluated run, with its table and failure modes
+learning/significance.py  leads over DQN and humans, with bootstrap intervals
+docs/report/          the technical report
 docs/progress.md      dated log of results so far
-scripts/              download_data.sh
+scripts/              data download, charts and GIFs for the report
 tests/                plain-python tests, no pytest
 wiki/                 source of the GitHub wiki pages
 ```
-
-## Status
-
-Achievements per life, median [q1, q3], 40 episodes × 3 seeds:
-
-| agent | achievements |
-|---|---|
-| scripted OaK (hand-written workers, tech-tree manager, no reward) | 16 [15, 16] |
-| learned manager over scripted workers, 1M PPO steps on achievement reward | 15 [14, 15] (flat) / 15 [14, 16] (with survival rules) |
-| learned OaK, behaviour-cloned + PPO workers, manager start states + map summary | 12 [9, 13] |
-| learned OaK, behaviour-cloned + PPO workers, manager start states | 10 [8, 12] |
-| learned OaK, PPO-from-scratch workers, manager start states + map summary | 8 [6, 11] |
-| DQN extrinsic, 1M steps (from the dataset) | 7 [6, 8] |
-| learned OaK, behaviour-cloned + PPO workers trained from the fixture (#6) | 7 [5, 9] |
-| adults, per episode / whole session | 5 [4, 7] / 12 [11, 14] |
-| learned OaK, PPO-from-scratch workers trained from the fixture (#6) | 6 [4, 7] |
-
-- **Q1 benchmark:** done for scripted OaK, learned workers and a learned
-  manager. The options structure with scripted workers beats everything. A
-  manager learned from achievement reward in the DQN's 1M steps gets within
-  0.5-1.3 achievements of the hand-ordered one
-  ([learning/learned_manager](learning/learned_manager/README.md)). With
-  learned workers trained from the states where the manager calls them, the
-  agent gets 10 achievements per life, above DQN, and 12 once the workers
-  also get a compact summary of the remembered map. Trained from a fixed
-  fixture, the same workers get 7
-  ([start states](learning/bc_workers/README.md#start-states-from-the-manager-12-fix-1-2026-12-12),
-  [map summary](learning/bc_workers/README.md#map-memory-as-a-summary-12-fix-2-2026-12-13)).
-- **Q2 human priors:** method 1 done. Cloning workers from human play speeds
-  6 of 16 workers, raises 2 ceilings (eat_cow, defeat_zombie), lowers none,
-  and adds one achievement per life
-  ([learning/bc_workers](learning/bc_workers/README.md)). A remembered map
-  given as a flat input made workers worse. Method 2, the human unlock
-  order as the manager's goal order, costs 1.1-1.3 achievements per life
-  and does no better than uniform. It makes the opening more human, but it
-  is no use as a fixed policy ([learning/prior](learning/prior/README.md)).
-  As the learned manager's starting policy (a manager cloned on human
-  choices), it reaches 10 achievements 40% sooner with the same final
-  score; held close with a KL term, it keeps a half-human opening and
-  costs 1.6 achievements. Alone, the cloned manager scores like DQN with
-  the most human opening of any agent
-  ([learning/learned_manager](learning/learned_manager/README.md#human-prior-as-the-initial-policy-15-2026-12-10)).
-  Method 3 is open.
-- **Q3 behaviour:** profiles and eight human-vs-agent divergences for every
-  group ([wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Behaviour-Profiles)).
-- **Q4 adult vs child:** given the same state, children choose the options
-  adults would. They differ in execution, mostly by idling more. Cloning the
-  manager and the workers per group carries the idling over (agents idle 37%
-  vs 43% of steps; humans 38% vs 44%), but not the children's lower depth or
-  shorter lives ([manager](learning/learned_manager/README.md#adult-like-vs-child-like-managers-9-q4-experiment-1-2026-12-11),
-  [workers](learning/bc_workers/README.md#per-group-workers-9-q4-experiment-1-2026-12-11)).
-  Rewarded by state entropy instead of achievements, with no human data,
-  the manager opens like adults (wood, table, sword or pickaxe), but far
-  more consistently than any person. No exploration objective separates
-  children from adults. The paper's curve shapes (entropy plateaus,
-  empowerment grows) come from the scores themselves: an
-  achievement-trained agent shows them too
-  ([objectives](learning/learned_manager/README.md#the-managers-objective-9-q4-experiment-2-2026-12-11)).
-- **Next:** the
-  children's goal utterances as manager labels (#9, experiment 3), and Q2
-  method 3.
-
-Dated results are in [docs/progress.md](docs/progress.md); the plan is in the wiki.
