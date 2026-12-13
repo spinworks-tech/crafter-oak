@@ -399,7 +399,69 @@ def oak_architecture():
     save(fig, 'oak_architecture.png')
 
 
+# -- 9. TL;DR: what a "lead" is, and every lead with its interval ---------------
+# learning/significance.md (mean achievements, 95% bootstrap intervals).
+
+def lead_explained():
+    fig, ax = plt.subplots(figsize=(7.6, 2.9))
+    rows = [('our agent\n(learned workers, human data)', 10.7, OAK),
+            ('DQN', 6.7, BASE),
+            ('adults', 5.8, HUMAN)]
+    for y, (label, v, c) in zip((2, 1, 0), rows):
+        ax.barh(y, v, height=0.55, color=c)
+        ax.text(v - 0.15, y, f'{v}', va='center', ha='right', color=INK, fontsize=9, fontweight='bold')
+    ax.plot([10.7, 10.7], [-0.35, 1.72], color=INK2, linewidth=0.9, linestyle=(0, (3, 3)))
+    for y, other in ((1, 6.7), (0, 5.8)):
+        ax.annotate('', xy=(10.7, y), xytext=(other, y),
+                    arrowprops=dict(arrowstyle='<->', color=INK, linewidth=1.2, shrinkA=0, shrinkB=0))
+        ax.text(11.0, y, f'lead = 10.7 − {other} = {10.7 - other:.1f}', va='center', fontsize=9)
+    ax.set_yticks([2, 1, 0], [r[0] for r in rows])
+    ax.set_xlim(0, 15.5)
+    ax.set_ylim(-0.5, 2.45)
+    ax.set_xlabel('average achievements per life')
+    ax.set_title('A "lead" is one average minus another', loc='left', fontsize=11)
+    style(ax)
+    save(fig, 'lead_explained.png')
+
+
+def leads():
+    agents = ['learned workers,\nhuman data', 'learned workers,\nfrom scratch',
+              'learned manager', 'nothing learned\n(reference)']
+    data = {  # comparator: (per life, per session) as (lead, low, high) per agent
+        'DQN': ([(4.0, 2.8, 5.2), (1.5, 0.2, 2.8), (7.0, 5.9, 8.1), (8.3, 7.4, 9.2)],
+                [(4.0, 3.2, 4.8), (3.2, 1.8, 4.4), (5.1, 4.6, 5.7), (5.2, 4.8, 5.8)]),
+        'adults': ([(4.9, 3.7, 6.1), (2.4, 1.0, 3.7), (7.9, 6.8, 9.0), (9.2, 8.2, 10.2)],
+                   [(2.6, 1.6, 3.7), (1.9, 0.3, 3.3), (3.8, 2.9, 4.7), (3.9, 3.1, 4.8)]),
+    }
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.9), sharex=True, sharey=True)
+    y = [3, 2, 1, 0]
+    for ax, (name, (life, sess)) in zip(axes, data.items()):
+        for series, dy, fill in ((life, 0.17, OAK), (sess, -0.17, 'white')):
+            for yy, (d, lo, hi) in zip(y, series):
+                ax.plot([lo, hi], [yy + dy] * 2, color=OAK, linewidth=2)
+                ax.plot([d], [yy + dy], 'o', markersize=6.5, color=OAK, markerfacecolor=fill,
+                        markeredgewidth=1.5)
+                ax.text(hi + 0.2, yy + dy, f'+{d}', va='center', fontsize=7.5)
+        ax.axvline(0, color=INK, linewidth=1.2)
+        ax.set_title(f'lead over {name}', loc='left', fontsize=9.5)
+        style(ax)
+    axes[0].set_yticks(y, agents)
+    axes[0].set_xlim(-2.5, 11.8)
+    axes[0].set_ylim(-0.6, 3.6)
+    fig.supxlabel('← they are ahead      0 = no difference      our agent is ahead →   (achievements)',
+                  fontsize=8.5, color=INK2)
+    handles = [plt.Line2D([], [], marker='o', linestyle='', markersize=7, color=OAK,
+                          markerfacecolor=f, markeredgewidth=1.5, label=l)
+               for l, f in (('per life', OAK), ('per session (equal steps)', 'white'))]
+    fig.legend(handles=handles, loc='upper right', ncol=2, frameon=False, fontsize=8, labelcolor=INK2)
+    fig.suptitle('How far ahead, with 95% intervals', x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    save(fig, 'leads.png')
+
+
 if __name__ == '__main__':
+    lead_explained()
+    leads()
     oak_architecture()
     q1_achievements()
     exploration_metrics()

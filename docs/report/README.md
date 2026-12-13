@@ -122,10 +122,23 @@ run has at least one of its two levels written by hand with knowledge of the
 game's rules. An agent with both levels learned has not been run, so there is
 no evidence either way on whether the OaK architecture beats them unaided.
 
-Mean achievements, with the difference and its 95% interval. An interval that
-excludes zero is a statistically clear difference.
+**How to read the comparison.** A *lead* is our agent's average number of
+achievements minus the other player's average. A positive lead means our
+agent is ahead.
 
-| agent | what is hand-written | per life | minus DQN (6.7) | minus adults (5.8) |
+![Our agent averages 10.7, DQN 6.7 and adults 5.8; the leads are the gaps](../media/charts/lead_explained.png)
+
+Averages from a limited number of games are uncertain, so each lead comes with
+a 95% interval, the range the true lead plausibly lies in. In the chart below,
+each dot is a lead and its bar is that interval. A bar that stays to the right
+of the zero line means our agent is clearly ahead.
+
+![Every lead over DQN and over adults, with intervals; all lie right of zero](../media/charts/leads.png)
+
+The same numbers as tables. *Per life* is one game until death. *Per session*
+is explained above the second table.
+
+| agent | what is hand-written | per life | lead over DQN (6.7) | lead over adults (5.8) |
 |---|---|---|---|---|
 | learned workers, from human data | manager | 10.7 | +4.0 [+2.8, +5.2] | +4.9 [+3.7, +6.1] |
 | learned workers, from scratch | manager | 8.2 | +1.5 [+0.2, +2.8] | +2.4 [+1.0, +3.7] |
@@ -136,7 +149,7 @@ Humans restart several times in a session, so one life understates them. Over
 the same number of steps as a typical adult session (about 4,400), counting
 each achievement once:
 
-| agent | what is hand-written | per session | minus DQN (10.8) | minus adults (12.1) |
+| agent | what is hand-written | per session | lead over DQN (10.8) | lead over adults (12.1) |
 |---|---|---|---|---|
 | learned workers, from human data | manager | 14.7 | +4.0 [+3.2, +4.8] | +2.6 [+1.6, +3.7] |
 | learned workers, from scratch | manager | 14.0 | +3.2 [+1.8, +4.4] | +1.9 [+0.3, +3.3] |

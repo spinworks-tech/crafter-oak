@@ -102,8 +102,8 @@ def main() -> None:
 
     ref_life = {'DQN': per_life(dqn_final), 'adults': per_life(logs['adult']), 'children': per_life(logs['child'])}
     print('## Per life\n')
-    print('| agent | mean [per training seed] | minus DQN (' + f"{mean(ref_life['DQN']):.1f}) | minus adults "
-          f"({mean(ref_life['adults']):.1f}) | minus children ({mean(ref_life['children']):.1f}) |")
+    print('| agent | mean [per training seed] | lead over DQN (' + f"{mean(ref_life['DQN']):.1f}) | lead over adults "
+          f"({mean(ref_life['adults']):.1f}) | lead over children ({mean(ref_life['children']):.1f}) |")
     print('|---|---|---|---|---|')
     for k, v in agents.items():
         a = per_life(v)
@@ -115,7 +115,7 @@ def main() -> None:
         refs = {'DQN': sessions(logs['rewagent'], budget, one=True),
                 name: [np.array([len(set().union(*(u for u, _ in lives)))]) for lives in logs[g].values()]}
         print(f'\n## Per session, {budget:,.0f} steps (median of {name})\n')
-        print(f"| agent | mean | minus DQN ({mean(refs['DQN']):.1f}) | minus {name} ({mean(refs[name]):.1f}) |")
+        print(f"| agent | mean | lead over DQN ({mean(refs['DQN']):.1f}) | lead over {name} ({mean(refs[name]):.1f}) |")
         print('|---|---|---|---|')
         for k, v in agents.items():
             a = sessions(v, budget)
