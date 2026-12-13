@@ -8,12 +8,33 @@ failure analysis live with the run in `learning/`; this page is the summary.
 
 | question | status | headline |
 |---|---|---|
-| Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 12 (BC + RL, trained from manager starts with a map summary; 10 without the map, 7 with #6's fixture-trained workers) / 8 (scratch); adults 5 per episode, 12 per session; best DQN 7 |
+| Q1 benchmark | scripted OaK, learned workers and learned manager rows filled | scripted OaK 16 achievements per life; learned manager over scripted workers 15 (1M steps, reward only); learned workers 12 (BC + RL, trained from manager starts with a map summary; 10 without the map, 7 with #6's fixture-trained workers) / 8 (scratch); both levels learned 10 (BC + RL workers) / 11 (scratch), mean 9.3 / 9.6 (#16); adults 5 per episode, 12 per session; best DQN 7 |
 | Q2 human priors | method 1 done (#6, #11); method 2 as a fixed prior (#7) and as the learned manager's start (#15); method 3 open | worker cloning speeds 6 of 16 workers, raises 2 ceilings, lowers none, +1 achievement per life; the human unlock order as a fixed goal order costs 1.1-1.3 per life; a manager cloned on human choices gets a learned manager to 10 achievements 40% sooner, same final score, and keeping it close (KL) costs 1.6 |
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
-Done: #1-#8, #10-#12, #15. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+Done: #1-#8, #10-#12, #15, #16. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-13 — Both levels learned ([#16](https://github.com/spinworks-tech/crafter-oak/issues/16))
+
+**Built.** `learned.swap_workers`; `train.py --workers DIR` trains the flat PPO
+manager over learned workers; [`significance.py`](../learning/significance.py)
+for differences with hierarchical bootstrap intervals, per life and per
+equal-step session.
+
+**Numbers.** 1M manager steps, 3 seeds, 40 lives each; mean achievements.
+
+| | BC + RL workers | scratch workers |
+|---|---|---|
+| per life (DQN 6.7, adults 5.8) | 9.3 (median 10 [7, 12]) | 9.6 (median 11 [8, 12]) |
+| per 4,392-step session (adults 12.1) | 13.8 | 14.0 |
+
+**Learned.** Both sets beat DQN and adults by the rule posted before the runs.
+With the manager learned, human-cloned workers no longer lead (−0.3 [−1.7,
++1.1]). Every life ends in death; skeletons are all but never chosen.
+
+**Next.** Discover the options instead of taking them from the achievement
+counters.
 
 ## 2026-12-13 — Learned workers with a map summary ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12), fix 2)
 

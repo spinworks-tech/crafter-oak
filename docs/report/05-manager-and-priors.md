@@ -6,8 +6,9 @@
 [← learned workers](04-learned-workers.md) · [children vs adults →](06-children-vs-adults.md)*
 
 Chapter 4 changed the workers and kept the manager. This chapter does the
-reverse: every agent here uses the **hand-written workers**, and only the
-manager changes. There are three experiments:
+reverse: the manager changes, over the **hand-written workers**, in three
+experiments, and the last section then puts a learned manager over the learned
+workers.
 
 1. use the order in which humans do things as a fixed rule (#7);
 2. learn the manager from reward alone (#8);
@@ -139,3 +140,30 @@ Three results:
 
 Imitation reproduces adult behaviour well enough to ask what it reproduces
 for each age group separately: [chapter 6](06-children-vs-adults.md).
+
+## Both levels learned (#16, 12-13)
+
+The learned manager of #8 (flat: no hand-written rules) was trained again, for
+1M steps, choosing among the learned workers of chapter 4. Neither policy is
+hand-written. The rules for judging it were posted on
+[#16](https://github.com/spinworks-tech/crafter-oak/issues/16) before the runs.
+
+| manager over learned workers | workers from human data | workers from scratch |
+|---|---|---|
+| hand-written manager | 10.7 | 8.2 |
+| learned on hand-written workers, moved over unchanged | 8.8 | 7.2 |
+| **trained on these workers (#16)** | **9.3** | **9.6** |
+| entropy / information gain / empowerment (#16) | 4.66 / 0.27 / 483 | 4.98 / 0.27 / 572 |
+
+(Mean achievements per life; DQN 6.7, adults 5.8.)
+
+- **It beats DQN and the adults** by the rule, per life and per equal-step
+  session (front page).
+- **Human data no longer helps the score.** Under the hand-written manager the
+  workers cloned from humans were ahead by 2.5; with a learned manager the two
+  worker sets are level (difference −0.3, interval −1.7 to +1.1).
+- **Training the manager on its own workers matters** mostly for the scratch
+  set (7.2 → 9.6).
+- **It learns a narrow game.** It almost never chooses `defeat_skeleton`, the
+  scratch variant also almost never `eat_cow`, and all 120 lives end in death.
+

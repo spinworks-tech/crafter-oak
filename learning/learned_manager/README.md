@@ -531,3 +531,25 @@ adult length is the mean.
 - **Rewarding exploration costs depth.** Every objective cuts achievements
   (15 → 7-9), and loops on whatever inflates its count: inventory states,
   drinks, sleep.
+
+## Both levels learned (#16, 2026-12-13)
+
+The flat arm of #8, same PPO settings and budget, trained over the learned
+workers (`rl_near_mstart`; worker seed = manager seed). Rules were posted on
+[#16](https://github.com/spinworks-tech/crafter-oak/issues/16) first.
+
+```
+for init in bc scratch; do for s in 0 1 2; do
+  CUDA_VISIBLE_DEVICES= .venv/bin/python learning/learned_manager/train.py --arm flat --seed $s \
+      --workers runs/imitation/rl_near_mstart/$init --out runs/manager_oak$init
+done; done
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/manager/eval_manager.py --manager runs/manager_oakbc \
+    --learned runs/imitation/rl_near_mstart/bc --arm flat --name oakboth_bc --record runs/rec \
+    --chunks 2 --no-reference --out learning/learned_manager/results_bothbc.json
+CUDA_VISIBLE_DEVICES= .venv/bin/python learning/significance.py > learning/significance.md
+```
+
+The `_zeroshot` results put the #8 nets (trained on scripted workers) over the
+learned ones without retraining. Numbers and verdicts:
+[`../significance.md`](../significance.md).
+

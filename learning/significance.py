@@ -31,6 +31,10 @@ AGENTS = {  # label: per-episode results (scripted manager or scripted workers f
     'learned workers (BC + RL, map summary), hand-written manager': RES / 'bc_workers/results/mgr_near_bc.json',
     'learned workers (scratch, map summary), hand-written manager': RES / 'bc_workers/results/mgr_near_scratch.json',
     'learned manager (RL only), hand-written workers': RES / 'learned_manager/results_flat.json',
+    'both learned (#16): workers from human data': RES / 'learned_manager/results_bothbc.json',
+    'both learned (#16): workers from scratch': RES / 'learned_manager/results_bothscratch.json',
+    'both learned, manager not retrained (diagnostic): human data': RES / 'learned_manager/results_bothbc_zeroshot.json',
+    'both learned, manager not retrained (diagnostic): scratch': RES / 'learned_manager/results_bothscratch_zeroshot.json',
     'both hand-written (reference)': RES / 'manager/results.json',
 }
 

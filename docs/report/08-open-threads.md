@@ -15,12 +15,14 @@ zombies (49 against 90) and iron (45 against 120). Stronger workers would
 also sharpen the children-adults depth test, which still uses imitation-only
 workers trained on the fixture, too weak for a difference to show.
 
-## Both levels learned at once
+## Skills that nobody designed
 
-The learned manager has only run over hand-written workers, and the learned
-workers only under the hand-written manager (chapter 7, finding 1). An agent
-with both learned is the first Q1 row that would contain no hand-written game
-strategy.
+Both levels can now be learned (chapter 5), but the 16 options themselves, their
+success tests and their start conditions are hand-picked from the game's
+achievement counters. Discovering them is the largest step missing from the OaK
+loop, along with learned option models and planning. A first test is to segment
+the human recordings without the achievement labels and see how many of the 16
+skills come back.
 
 ## Q4 experiment 3: the goal utterances ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9))
 

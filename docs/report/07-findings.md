@@ -7,14 +7,12 @@ comes from.
 
 ## On the benchmark (Q1)
 
-**1. The two-level structure with game knowledge is far ahead of flat DQN;
-each level can be learned, though not yet both at once.** Both levels
-hand-written: 16 achievements per life, against DQN's 7. Learned manager,
-hand-written workers: 15, in DQN's budget. Hand-written manager, learned
-workers: 12 with human initialisation and 8 without, provided they are
-trained from the states the manager calls them in and given a compact
-summary of the remembered map (10 and 8 without the map, 6-7 and 5-6 from a
-fixed fixture). (Chapters 3-5.)
+**1. The two-level structure with hand-picked skills is ahead of flat DQN,
+including when both levels are learned.** Both levels hand-written: 16
+achievements per life, against DQN's 7. Learned manager, hand-written workers:
+15 (median; mean 13.7), in DQN's budget. Both learned: 9.3 with human data and
+9.6 without (means; DQN 6.7), on 5.8 times DQN's steps. The workers are the
+weaker learned level. (Chapters 3-5.)
 
 **2. Humans learn from far less experience.** Adults reach 12 achievements
 over a session of about 5,000 steps. The learned workers needed 4.8M steps,

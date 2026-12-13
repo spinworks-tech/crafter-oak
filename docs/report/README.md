@@ -19,11 +19,13 @@ Four questions are addressed.
   achievements per life, against 7 for DQN and 5 for adults. Learning the
   manager alone (hand-written workers kept) gives 15 within DQN's training
   budget. Learning the workers alone (hand-written manager kept) gives 12,
-  above DQN but with 4.8 times DQN's environment steps plus human data. An
-  agent with both levels learned has not been run.
+  above DQN but with 4.8 times DQN's environment steps plus human data. With
+  both levels learned it averages about 9.5, still above DQN and adults, on
+  5.8 times DQN's steps.
 - **Human data.** It speeds learning of skills that consist of finding and
   approaching something, and of the manager's early progress. It makes the
-  agent's opening moves human-like. Where the agent is made to keep
+  agent's opening moves human-like. Once both levels are learned, it no
+  longer raises the score. Where the agent is made to keep
   following it against what the reward favours, the score drops.
 - **Behaviour.** Matching the humans' score does not make an agent behave
   like them.
@@ -80,6 +82,7 @@ levels are learned rather than hand-written.
 | **learned manager (flat)** | PPO-trained network over the 16 scripted workers (1M env steps, reward = new achievements, no shaping) | hand-written | goal selection | none |
 | **learned OaK, BC + RL workers** | hand-written tech-tree rules | per-worker networks, behaviour-cloned from the human segments ending in each achievement, then fine-tuned with PPO from manager-visited start states | execution | 136k human state–action pairs initialise the workers |
 | **learned OaK, scratch workers** | hand-written tech-tree rules | per-worker networks, PPO from random initialisation, same budget and masks | execution | none |
+| **both levels learned** | PPO-trained network over the learned workers (1M env steps) | the learned workers above, BC + RL or scratch | goal selection and execution | only in the BC + RL variant |
 | **DQN extrinsic** | none; a single flat policy maps pixels to actions, trained 1M steps on achievement reward (the paper's agent, final checkpoint) | — | everything | none |
 | **DQN NovelD / APT** | as above, with an added intrinsic bonus: novelty (NovelD) or state-space coverage (APT) | — | everything | none |
 | **random** | uniform random actions | — | nothing | none |
@@ -88,9 +91,9 @@ levels are learned rather than hand-written.
 "Scripted" therefore means hand-written: both the 16 skills and the rules
 that order them encode full knowledge of the game, and that row measures
 what the options structure plus game knowledge is worth, not what an agent
-can learn. Each of the other aqua rows replaces exactly one of the two
-hand-written levels with a learned one, and the drop in score measures what
-the hand-written version of that level contributed.
+can learn. The other aqua rows replace one or both hand-written levels with
+learned ones, and the drop in score measures what the hand-written version
+contributed.
 The human rows are per life; over a whole session of roughly 5,000 steps
 (several lives), adults reach 12 achievements and children 10.
 
@@ -107,7 +110,7 @@ chapters 5 and 6 was done before it.
 | 2 | [Groundwork: loader, metrics, recorder, behaviour profiles](02-groundwork.md) | 12-04 → 12-08 | #3 #4 #5 | a common measurement pipeline for humans and agents (Q3) |
 | 3 | [Scripted OaK: workers and the tech-tree manager](03-scripted-oak.md) | 12-08 | #1 #2 | the value of options plus game knowledge (Q1) |
 | 4 | [Learned workers: behaviour cloning vs from scratch](04-learned-workers.md) | 12-09, 12-12, 12-13 | #6 #11 #12 | the value of human data at the worker level (Q2 method 1) |
-| 5 | [The manager: human order as prior, and learning it from reward](05-manager-and-priors.md) | 12-10 | #7 #8 #15 | the value of human data at the manager level (Q1, Q2 method 2) |
+| 5 | [The manager: human order as prior, and learning it from reward](05-manager-and-priors.md) | 12-10, 12-13 | #7 #8 #15 #16 | the value of human data at the manager level; both levels learned (Q1, Q2 method 2) |
 | 6 | [Children vs adults: per-group cloning and the manager's objective](06-children-vs-adults.md) | 12-11 | #9 | the source of the adult-child difference (Q4) |
 | 7 | [Findings](07-findings.md) | — | — | cross-cutting conclusions |
 | 8 | [Open problems](08-open-threads.md) | — | #12 #9 | what remains unanswered |
@@ -116,17 +119,18 @@ chapters 5 and 6 was done before it.
 
 Status on 2026-12-13.
 
-**Not yet as a learned agent.** The options agent scores significantly more
-achievements than both DQN and the humans, but every version that has been
-run has at least one of its two levels written by hand with knowledge of the
-game's rules. An agent with both levels learned has not been run, so there is
-no evidence either way on whether the OaK architecture beats them unaided.
+**Yes on score, under our test conditions; not on equal terms.** An agent
+whose manager and workers are both learned, with no human data, averages 9.6
+achievements per life against 6.7 for DQN and 5.8 for adults. Given the same
+number of steps as an adult session, it collects 14.0 against adults' 12.1.
+Both differences pass the rule fixed before the run ([#16](https://github.com/spinworks-tech/crafter-oak/issues/16)): the 95%
+interval is above zero and every training seed is above the comparator.
 
 **How to read the comparison.** A *lead* is our agent's average number of
 achievements minus the other player's average. A positive lead means our
 agent is ahead.
 
-![Our agent averages 10.7, DQN 6.7 and adults 5.8; the leads are the gaps](../media/charts/lead_explained.png)
+![Our agent averages 9.6, DQN 6.7 and adults 5.8; the leads are the gaps](../media/charts/lead_explained.png)
 
 Averages from a limited number of games are uncertain, so each lead comes with
 a 95% interval, the range the true lead plausibly lies in. In the chart below,
@@ -140,6 +144,8 @@ is explained above the second table.
 
 | agent | what is hand-written | per life | lead over DQN (6.7) | lead over adults (5.8) |
 |---|---|---|---|---|
+| **both levels learned, from human data** | neither policy | 9.3 | +2.6 [+1.1, +3.9] | +3.5 [+2.0, +4.9] |
+| **both levels learned, no human data** | neither policy | 9.6 | +2.9 [+1.9, +3.9] | +3.8 [+2.7, +4.8] |
 | learned workers, from human data | manager | 10.7 | +4.0 [+2.8, +5.2] | +4.9 [+3.7, +6.1] |
 | learned workers, from scratch | manager | 8.2 | +1.5 [+0.2, +2.8] | +2.4 [+1.0, +3.7] |
 | learned manager | workers | 13.7 | +7.0 [+5.9, +8.1] | +7.9 [+6.8, +9.0] |
@@ -151,32 +157,33 @@ each achievement once:
 
 | agent | what is hand-written | per session | lead over DQN (10.8) | lead over adults (12.1) |
 |---|---|---|---|---|
+| **both levels learned, from human data** | neither policy | 13.8 | +3.1 [+2.2, +4.0] | +1.7 [+0.7, +2.9] |
+| **both levels learned, no human data** | neither policy | 14.0 | +3.2 [+1.9, +4.3] | +1.9 [+0.4, +3.2] |
 | learned workers, from human data | manager | 14.7 | +4.0 [+3.2, +4.8] | +2.6 [+1.6, +3.7] |
-| learned workers, from scratch | manager | 14.0 | +3.2 [+1.8, +4.4] | +1.9 [+0.3, +3.3] |
-| learned manager | workers | 15.9 | +5.1 [+4.6, +5.7] | +3.8 [+2.9, +4.7] |
+| learned workers, from scratch | manager | 14.0 | +3.2 [+1.8, +4.4] | +1.9 [+0.4, +3.2] |
+| learned manager | workers | 15.9 | +5.1 [+4.5, +5.7] | +3.8 [+2.9, +4.7] |
+| reference, nothing learned | both | 16.0 | +5.2 [+4.8, +5.8] | +3.9 [+3.1, +4.7] |
 
 The agents are also ahead of children, per life and per session.
 
 **Why this is not a like-for-like win:**
 
-- **Game knowledge.** The hand-written level encodes the rules. The humans had
-  no instructions, and DQN was given none. Even the "learned workers" were
-  given one sub-goal and reward per achievement, restrictions on which buttons
-  each may press, and training start states produced by the hand-written
+- **The skills were designed by hand.** "Neither policy" means no decision
+  rule was hand-written. People still chose the 16 skills, the test for each
+  one's success, when each may start and which buttons it may press. The
+  workers were also trained from start states produced by the hand-written
   manager.
 - **Input.** Our agents read the screen as a grid of named objects plus the
   inventory. DQN learns from pixels.
-- **Experience.** The learned workers used 4.8M training steps, against 1M for
-  DQN and a few thousand for a person. On learning speed the humans win by a
-  wide margin.
+- **Experience.** The fully learned agent used 5.8M training steps (4.8M for
+  the workers, 1M for the manager), against 1M for DQN and a few thousand for
+  a person. On learning speed the humans win by a wide margin.
 - **Behaviour.** A higher score is not human-like play ([finding
-  6](07-findings.md)).
-- **Few training runs.** The learned agents have 3 training seeds each. All
-  seeds are above the DQN and adult means, but intervals from 3 seeds are
-  rough.
-
-**What would settle it:** run the learned manager over the learned workers,
-and compare that agent in the same way.
+  6](07-findings.md)). The fully learned agent dies in every episode and
+  almost never fights a skeleton.
+- **Few training runs.** There are 3 training seeds per agent, and only 2
+  adult-length sessions per seed. The session lead over adults is the weakest
+  result here.
 
 Method and full tables, including children:
 [learning/significance.md](../../learning/significance.md), produced by
