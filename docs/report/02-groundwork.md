@@ -21,13 +21,23 @@ Crafter's and checks that every array matches.
 
 ## The paper's metrics, ported and verified (#4)
 
+The paper scores exploration three ways, all computed from the states an
+agent visits and the actions it takes in them:
+
+- **entropy**: how varied the visited states are;
+- **information gain**: how much is learned by trying actions whose outcome
+  was not yet known;
+- **empowerment**: how strongly the choice of action determines what
+  happens next.
+
 [`crafteroak/metrics.py`](../../crafteroak/metrics.py) reimplements
 entropy, information gain and empowerment on the loader, verified to be
 identical to the reference code on sample episodes, with one deliberate
 exception: the shipped `empowerment.py` passes Blahut–Arimoto the
 transposed channel and near-zero rows for untried actions, where the
 paper's text specifies uniform; the implementation here follows the text.
-Every ordering the paper states reproduces on these numbers:
+Every ranking between groups that the paper reports reproduces on these
+numbers (medians):
 
 | group | entropy | information gain | empowerment |
 |---|---|---|---|
@@ -39,26 +49,28 @@ Every ordering the paper states reproduces on these numbers:
 | adults | **4.96** | **0.41** | **269** |
 
 Adults lead on all three scores; children match adults on information
-gain; APT is the weakest agent on all three. The only score on which
-humans are far ahead of every agent is information gain, which rewards
-trying actions whose outcome is not yet known. This gap recurs in every
-later chapter.
+gain; APT is the weakest agent on all three. Information gain is the score
+on which the humans are furthest ahead, and, unlike the other two, no agent
+built in later chapters closes the gap completely.
 
 ![The three exploration scores per group, side by side](../media/charts/exploration_metrics.png)
 
 *Figure: the table above as a chart, with scripted OaK (chapter 3) added.
-On entropy and empowerment an agent can match or exceed adults; no agent
-of any kind approaches the humans' information gain.*
+On entropy and empowerment scripted OaK matches or exceeds adults; on
+information gain it stays with the other agents.*
 
 ## Behaviour profiles (#5)
 
-[`crafteroak/profiles.py`](../../crafteroak/profiles.py) computes, for any
+Scores say how much an agent does, not how. [`crafteroak/profiles.py`](../../crafteroak/profiles.py) computes, for any
 group: unlock order, time allocation (idle, asleep, moving, acting,
 crafting), spatial behaviour (revisits, share of map seen), and cause of
 death. Death classification was validated against an instrumented
 environment: 600 of 600 random-play deaths were correctly attributed,
 which required three fixes (for example, an arrow deletes itself on the
 frame it kills, so the cause is only visible one frame earlier).
+
+In the table, *DQN extrinsic* is the paper's agent rewarded only for
+achievements, and *vitals* means death from hunger, thirst or exhaustion.
 
 | | adults | children | DQN extrinsic | random |
 |---|---|---|---|---|
@@ -75,7 +87,8 @@ sleep; the agents (blue) sleep, rarely idle, and spend a fifth of their
 presses on recipes that cannot fire. Scripted OaK (aqua, chapter 3)
 diverges in its own way: zero idle, 20% asleep.*
 
-The six largest divergences, each with a suspected cause:
+The six largest differences between DQN and the humans, each with its
+suspected cause in parentheses:
 
 1. **Opening** (reward): DQN opens with sapling and plant, the cheapest
    unlocks; humans open with wood, table, tools.
@@ -90,8 +103,14 @@ The six largest divergences, each with a suspected cause:
    yet covers less of the map, despite the humans idling 40% of the time.
 6. **Idling** (budget): the signature of real-time human play.
 
-Every agent built in the following chapters receives a row in these
-tables.
+Agents built in later chapters are profiled with the same measures.
+
+One further measure is used from chapter 3 on: the **opening distance**, how
+far an agent's first three achievements are from the adults'. It is the
+*total variation* (TV) between the two groups' distributions of openings: 0
+means the same openings in the same proportions, 1 means none in common.
+Two random halves of the adults differ by 0.31, so that is as close as an
+agent can meaningfully get.
 
 ![Adult opening vs agent opening](../media/opening_adult_vs_oak.gif)
 

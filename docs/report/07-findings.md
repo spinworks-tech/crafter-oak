@@ -2,88 +2,83 @@
 
 *[← children vs adults](06-children-vs-adults.md) · [open problems →](08-open-threads.md)*
 
-The cross-cutting conclusions, each with the chapter it derives from.
+The conclusions, grouped by the question they answer, each with the chapter it
+comes from.
 
 ## On the benchmark (Q1)
 
-**1. The option structure contributes more than the learning algorithm.**
-Hand-written options: 16 achievements per life. A manager learned from
-achievement reward alone over those options: 15, in DQN's exact budget,
-against DQN's 7. With the workers learned as well, the agent reaches 10
-(8 with workers learned from scratch) once the workers are trained from
-the states the manager calls them in; trained from a fixed fixture it
-reaches only 6-7, the human-per-life level. Each hand-written level
-replaced by a learned one costs what that level encoded. (Chapters 3-5.)
+**1. The two-level structure with game knowledge is far ahead of flat DQN;
+each level can be learned, though not yet both at once.** Both levels
+hand-written: 16 achievements per life, against DQN's 7. Learned manager,
+hand-written workers: 15, in DQN's budget. Hand-written manager, learned
+workers: 10 with human initialisation and 8 without, provided they are
+trained from the states the manager calls them in (6-7 and 5-6 from a fixed
+fixture). (Chapters 3-5.)
 
-**2. Humans remain far more sample-efficient.** Adults reach 12
-achievements in a session of about 5,000 steps. The best learned agent
-spends 4.8M worker steps plus 1M manager steps to approach the scripted
-row: roughly three orders of magnitude more experience. (Chapter 4.)
+**2. Humans learn from far less experience.** Adults reach 12 achievements
+over a session of about 5,000 steps. The learned workers needed 4.8M steps,
+about 1,000 times as much, plus human data, and the agent built from them
+reaches 10 per life. (Chapter 4.)
 
 ## On human priors (Q2)
 
-**3. Human data helps search, not manipulation.** It accelerates every
-skill that consists of locating and approaching a target, contributes
-nothing to crafting, and lowered no ceiling: human shallowness acts as a
-weak prior, not a wrong one. (Chapter 4.)
+**3. For workers, human data helps with finding things, not with
+crafting.** It speeds up skills that consist of locating and approaching a
+target, adds nothing to crafting, and made no worker worse, although humans
+themselves rarely got deep into the game. (Chapter 4.)
 
-**4. The injection method matters more than the prior.** The same human
-unlock order, used as a fixed policy, costs 1.3 achievements and is
-indistinguishable from a uniform order; used as the learned manager's
-initialisation, it removes about 40% of the steps to 10 achievements in
-every seed at no final cost. (Chapter 5.)
+**4. For the manager, how human data is used decides whether it helps.**
+Followed as a fixed order, human choices cost 1.3 achievements and are no
+better than a random order. Used as the starting point for RL, they save about
+40% of the steps to 10 achievements and cost nothing at the end.
+(Chapter 5.)
 
-**5. Human-likeness and return conflict, at a measurable cost.**
-Unconstrained RL removes the human opening in every arm tested. Retaining
-it with a KL term costs 1.6 achievements. The most human-like agent in
-the report is the plain behaviour-cloned manager: DQN's score with no
-environment steps. (Chapter 5.)
+**5. Behaving like a human and scoring highly pull apart.** Left alone, RL
+erases the human opening. Holding on to it costs 1.6 achievements. The most
+human-like agent is the manager that only imitates: it scores as much as DQN
+with no RL at all. (Chapter 5.)
 
 ![Achievements per life vs opening distance to adults, every agent](../media/charts/humanness_vs_score.png)
 
-*Figure: findings 4, 5 and 9 in one plot. Score (vertical) against
-opening distance to adults (horizontal; the humans sit at about 0.32 by
-construction). High scorers sit left, human-like openings sit low; the
-upper-right region, human-like play at a scripted-level score, is empty.
-The KL arm and the adult-prior order are the closest points so far.*
+*Figure: findings 4, 5 and 9 in one plot. Higher is a better score; further
+right is an opening more like the adults' (the humans themselves sit at about
+0.32). The top-right corner, human-like and high-scoring together, is empty.
+The nearest points are the fixed human order and RL with the penalty.*
 
 ## On behaviour (Q3)
 
-**6. Equal score does not imply equal behaviour.** Agents that match or
-exceed humans on achievements still sleep where humans do not, die of
-thirst where humans die fighting, press impossible recipes, revisit cells
-at twice the human rate, and never idle. The one score on which humans
-exceed every agent is information gain: trying actions whose outcome is
-unknown. (Chapter 2, and each later agent's profile.)
+**6. Matching the score does not mean matching the behaviour.** DQN scores
+above adults per life yet sleeps where they do not, dies of thirst
+where they die fighting, presses recipes that cannot work, and revisits
+ground at twice their rate. Scripted OaK scores far above them and still
+never idles. Information gain, from trying things with unknown outcomes, is
+the score on which humans stay ahead of every agent. (Chapters 2-3.)
 
-**7. Failure modes follow the reward specification.** With no death
-penalty, the manager dies promptly once nothing further can be scored. An
-option whose cost precedes its first payoff (`defeat_zombie`) is pruned
-permanently. Both failures were visible in the death statistics before
-they were explained. (Chapter 5.)
+**7. The learned manager's failures follow from its reward.** With no penalty
+for dying, it lets itself die once nothing more can be scored. A skill that
+costs something before it first pays off (`defeat_zombie`) is dropped for
+good. (Chapter 5.)
 
 ## On children vs adults (Q4)
 
-**8. Children choose like adults; the groups differ in execution, and
-the transferable component of that difference is idling.** An adult clone
-predicts children's choices as well as a child clone with matched data.
-Cloning workers with the idles kept reproduces the human idle gap to
-within measurement error, but not the children's lower depth or shorter
-lives, which neither cloned level explains. (Chapter 6.)
+**8. Children choose goals like adults; the difference is in carrying them
+out, and idling is the part that can be reproduced.** A model of adult choices
+predicts children as well as a model of their own. Imitating each group's
+button presses, idling included, reproduces the idle gap between them, but not
+the children's shallower and shorter lives, which remain unexplained.
+(Chapter 6.)
 
-**9. An entropy objective produces the adult opening with no human
-data.** Every exploration objective also reduces the score from 15 to
-7-9 by looping on what inflates its own measure. (Chapter 6.)
+**9. Rewarding variety produces the adult opening with no human data.** A
+manager rewarded for state entropy opens the way adults most often do. All
+three exploration rewards also cut the score from 15 to 7-9, because the agent
+repeats whatever inflates the measure. (Chapter 6.)
 
-**10. The paper's curve shapes describe the scores, not the explorers.**
-Entropy plateauing while empowerment grows reproduces under a frozen
-policy. (Chapter 6.)
+**10. The shapes of the paper's exploration curves come from the scores, not
+the explorers.** They appear even for an agent that has stopped learning.
+(Chapter 6.)
 
 ## On method
 
-**11. Verdict criteria were fixed before each run.** Every experiment's
-pass/fail rules were posted on its issue before training started.
-Several plausible narratives did not survive this (edit distance rating
-the most rigid agent as the most human; a "child-like" clone that was
-not); the pre-registration is what allows the claims above to be stated
-without qualification. (All chapters.)
+**11. The rules for judging each experiment were fixed before it ran,** and
+posted on its issue. Some expected results did not survive them, for example
+that a manager imitating children would play like a child. (All chapters.)

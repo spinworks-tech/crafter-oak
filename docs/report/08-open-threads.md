@@ -6,18 +6,22 @@ What remains unanswered, in approximate order of expected leverage.
 
 ## Workers that hold up under the manager ([#12](https://github.com/spinworks-tech/crafter-oak/issues/12))
 
-The largest known gap, now half closed. The first fix is done (12-12):
-retraining the workers from the states where the manager calls them
-lifts the whole agent from 7 to 10 achievements per life and stone
-pickaxes from 9% to 32% of lives (chapter 4). The second fix remains: a
-map encoding that does not degrade the policy. Chapter 4 showed that a
-flat one-hot window makes every worker worse; the candidates are a
-convolutional encoder or direction-and-distance features per material.
-The workers still furthest from scripted all need the map: iron (34 vs
-120 of 120), skeletons (40 vs 116) and zombies (42 vs 90). This is also
-a prerequisite for a sharper Q4 depth test: the per-group workers are
-still BC-only and fixture-trained, capped too low for adult-child depth
-differences to appear.
+The largest known gap, now half closed. Training from the manager's own start
+states (chapter 4) lifted the agent from 7 to 10 achievements per life. What
+remains is giving the workers a memory of the map in a form that helps: the
+first attempt made them worse. Candidates are a convolutional network over the
+map, or the direction and distance to each material. The workers furthest
+behind the scripted ones all need it: iron (34 against 120 successes of 120),
+skeletons (40 against 116) and zombies (42 against 90). Stronger workers
+would also sharpen the children-adults depth test, which currently uses
+imitation-only workers too weak for a difference to show.
+
+## Both levels learned at once
+
+The learned manager has only run over hand-written workers, and the learned
+workers only under the hand-written manager (chapter 7, finding 1). An agent
+with both learned is the first Q1 row that would contain no hand-written game
+strategy.
 
 ## Q4 experiment 3: the goal utterances ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9))
 

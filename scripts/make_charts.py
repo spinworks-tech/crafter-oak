@@ -231,8 +231,8 @@ def humanness_vs_score():
     pts = [  # label, TV to adults, ach/life, class, label offset
         ('adults (split half)', 0.32, 5, HUMAN, (-8, 5)),
         ('children', 0.33, 4, HUMAN, (-8, -13)),
-        ('DQN extrinsic', 0.89, 7, BASE, (6, -13)),
-        ('scripted OaK', 0.55, 16, OAK, (6, 4)),
+        ('DQN extrinsic', 0.96, 7, BASE, (6, -13)),
+        ('scripted OaK', 0.82, 16, OAK, (6, 4)),
         ('scripted + adult-prior order', 0.42, 13.4, OAK, (6, 4)),
         ('learned manager, scratch', 0.95, 15, OAK, (6, 6)),
         ('learned manager, from clone', 0.93, 15, OAK, (6, -14)),
@@ -287,7 +287,79 @@ def idle_transfer():
     save(fig, 'idle_transfer.png')
 
 
+# -- 8. Architecture diagram (chapter 1, front page) ---------------------------
+
+def oak_architecture():
+    from matplotlib.patches import FancyBboxPatch
+
+    fig, ax = plt.subplots(figsize=(8.4, 6.4))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 76)
+    ax.axis('off')
+
+    def box(x, y, w, h, edge, fill='white'):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0,rounding_size=1.2',
+                                    linewidth=1.6, edgecolor=edge, facecolor=fill))
+
+    def text(x, y, t, size=8.5, color=INK, ha='center', weight='normal'):
+        ax.text(x, y, t, fontsize=size, color=color, ha=ha, va='center', fontweight=weight)
+
+    def arrow(x0, y0, x1, y1):
+        ax.annotate('', xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle='-|>', color=INK2, linewidth=1.3))
+
+    # manager
+    box(4, 61, 92, 14, OAK)
+    text(50, 72, 'MANAGER: decides what to do next', 11, weight='bold')
+    text(50, 68, 'picks one of the 16 options, and may interrupt it (hungry, thirsty, zombie)')
+    text(50, 63.8, 'versions: hand-written tech-tree rules  |  trained by RL (PPO)  |  cloned from adults',
+         8, INK2)
+
+    arrow(34, 61, 34, 52)
+    text(32.5, 56.5, 'starts one option', ha='right')
+    arrow(66, 52, 66, 61)
+    text(67.5, 56.5, 'option ended: success or failure', ha='left')
+
+    # workers
+    box(4, 33, 92, 19, OAK)
+    text(50, 49, 'WORKER: decides which button to press', 11, weight='bold')
+    names = ['collect_wood', 'place_table', 'make_wood_pickaxe', 'eat_cow', '... 16 in all']
+    x = 7
+    for n, w in zip(names, (16, 15, 23, 13, 15)):
+        box(x, 41.8, w, 4.4, AXIS)
+        text(x + w / 2, 44, n, 8)
+        x += w + 1.2
+    text(50, 39, 'one option per achievement = a policy (what to press) + a termination rule (when to stop)')
+    text(50, 35.6, 'versions: hand-written  |  cloned from humans, then PPO  |  PPO from scratch', 8, INK2)
+
+    arrow(34, 33, 34, 24)
+    text(32.5, 28.5, 'one button press per step', ha='right')
+    arrow(66, 24, 66, 33)
+    text(67.5, 28.5, 'what is on screen', ha='left')
+
+    # environment
+    box(4, 15, 92, 9, AXIS, '#f6f6f6')
+    text(50, 21.3, 'CRAFTER', 11, weight='bold')
+    text(50, 17.6, '9×7 view of the map, inventory, achievement counters '
+                   '(a counter rising = that option succeeded)', 8)
+
+    # one life
+    text(4, 10.6, 'Example: part of one life. Each block is one option, lasting many button presses.',
+         8.5, INK, 'left')
+    blocks = [('collect_wood', 19), ('place_table', 15), ('make_wood_pickaxe', 22),
+              ('collect_drink\n(thirsty)', 17), ('collect_stone', 17)]
+    x = 4
+    for i, (n, w) in enumerate(blocks):
+        box(x, 2.5, w, 5.6, OAK, '#e3f7f2')
+        text(x + w / 2, 5.3, n, 7.5)
+        x += w + 0.5
+    arrow(4, 0.6, 96, 0.6)
+    text(97, 0.6, 'time', 8, INK2, 'left')
+    save(fig, 'oak_architecture.png')
+
+
 if __name__ == '__main__':
+    oak_architecture()
     q1_achievements()
     exploration_metrics()
     behaviour_profile()

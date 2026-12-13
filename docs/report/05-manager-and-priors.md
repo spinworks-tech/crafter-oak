@@ -5,24 +5,29 @@
 [#15](https://github.com/spinworks-tech/crafter-oak/issues/15) ·
 [← learned workers](04-learned-workers.md) · [children vs adults →](06-children-vs-adults.md)*
 
-Three experiments on the manager level: the human unlock order as a fixed
-policy (#7), a manager learned from reward alone (#8), and the human
-order as that learner's initialisation (#15).
+Chapter 4 changed the workers and kept the manager. This chapter does the
+reverse: every agent here uses the **hand-written workers**, and only the
+manager changes. There are three experiments:
+
+1. use the order in which humans do things as a fixed rule (#7);
+2. learn the manager from reward alone (#8);
+3. start that learning from the human choices (#15).
 
 ## The human order as a fixed policy (#7)
 
-[`crafteroak/prior.py`](../../crafteroak/prior.py) estimates
-`P(next achievement | unlocked set)` from every human life's first
-unlocks (held-out −1.37 nats per unlock against −2.55 for uniform). It
-replaces the scripted manager's tech-tree order; every other rule is
-unchanged.
+[`crafteroak/prior.py`](../../crafteroak/prior.py) estimates, from every
+human life, which achievement people go for next given what they already
+have. On lives held out from the estimate it predicts far better than
+guessing (log-likelihood −1.37 per step against −2.55). This human order
+replaces the scripted manager's tech-tree order; its other rules (eating,
+fighting, sleeping) are unchanged.
 
-The result: a good model of people and a bad policy. It costs 1.3
-achievements per life with scripted workers and is statistically
-indistinguishable from sampling goals uniformly. The mechanism: humans
-never reached the late tunnel goals, so the prior cannot encode that the
-dangerous goals (iron, skeletons) belong last, and the same arrow deaths
-now cost 2.3-2.5 unfinished safe goals.
+The result is a good model of people and a bad way to play. It costs 1.3
+achievements per life and does no better than picking goals at random. The
+reason: humans almost never reached the goals deep in the tunnels, so their
+order cannot say that the dangerous ones (iron, skeletons) should come last.
+The agent goes for them early, and when an arrow kills it there, 2.3-2.5 safe
+goals are still undone.
 
 ![Tunnel death under the prior](../media/prior_tunnel_death.gif)
 
@@ -31,9 +36,8 @@ adult-prior life. Left, the adult-prior agent pursues a skeleton early
 and is killed by its arrow; the closing caption lists the safe goals left
 undone. Right, the tech-tree agent at the same steps.*
 
-What the prior does change is the opening: total variation of the first
-three unlocks to adults falls from 0.82 to 0.42 (adults to each other:
-0.31).
+What it does change is the opening: the distance to the adults' first three
+achievements (TV, chapter 2) falls from 0.82 to 0.42.
 
 ![Opening under the human prior](../media/prior_opening.gif)
 
@@ -41,18 +45,21 @@ three unlocks to adults falls from 0.82 to 0.42 (adults to each other:
 accumulates the opening as the TV measure sees it. Left, the tech-tree
 order; right, goals sampled from the adult unlock order.*
 
-One methodological point from this run: mean edit distance favours a
-fixed modal order over a population that varies as humans do. Orders must
-be compared by their distributions (TV), or a fixed agent measures as
-more human than the humans.
+This run also settled how to compare orders. An earlier measure, the average
+difference between pairs of lives (edit distance), rates an agent that always
+plays the most common opening as closer to adults than adults are to each
+other. Comparing the whole *spread* of openings, as TV does, avoids this.
 
 ## A manager learned from reward alone (#8)
 
-[`crafteroak/learned_manager.py`](../../crafteroak/learned_manager.py)
-implements a masked actor-critic MLP over 94 features that selects among
-the 16 scripted workers, trained with semi-MDP PPO. The reward is the
-number of new achievements, with no shaping and no death penalty.
-Training budget: 1M environment steps, equal to the DQN budget.
+[`crafteroak/learned_manager.py`](../../crafteroak/learned_manager.py) is a
+small neural network that chooses among the 16 workers, trained with RL. The
+only reward is one point per new achievement: no hints and no penalty for
+dying. Training uses 1M environment steps, the same budget as DQN.
+
+Two variants were trained. In **flat**, the network makes every choice. In
+**rules kept**, the hand-written survival rules (eat, drink, sleep, fight)
+stay in charge and the network chooses only the goals.
 
 | manager | achievements / life | died |
 |---|---|---|
@@ -61,20 +68,20 @@ Training budget: 1M environment steps, equal to the DQN budget.
 | learned, flat | 15 [14, 15] | 110/120 |
 | DQN extrinsic, same budget | 7 [6, 8] | |
 
-Given the options, reward alone brings a manager within 0.5-1.3
-achievements of the hand-ordered tree: double DQN's score in DQN's
-budget, though not a like-for-like comparison, since the workers carry
-the game knowledge. Two failure modes are informative:
+Given the workers, reward alone brings a manager within 0.5-1.3
+achievements (on average) of the hand-written one. That is double DQN's score
+in DQN's budget, but not a like-for-like comparison, since the workers carry
+the game knowledge. Two failures of the flat manager are informative:
 
-- **The flat manager never learns `defeat_zombie`.** Early hunts without
-  preemption kill the agent; the option is abandoned within 100k steps in
-  every seed and never retried. An option whose cost precedes its first
-  payoff is pruned permanently.
-- **Without a death penalty, the agent dies shortly after its last
-  reachable unlock**: 66 of its 110 deaths occur with 15 unlocked, 59
-  with vitals at zero. The return is correct that nothing further is
-  lost. A human-like agent needs a reason to stay alive that a
-  per-episode count does not provide.
+- **It never learns to fight zombies.** Early attempts, made without breaking
+  off to eat or drink, kill the agent. Within 100k steps every training run
+  stops choosing `defeat_zombie` and never tries it again: an option that
+  costs something before it first pays off gets dropped for good.
+- **It stops keeping itself alive once there is nothing left to score.** 66 of
+  its 110 deaths come with 15 achievements unlocked, and 59 with a vital
+  (food, drink or energy) at zero. By the reward, nothing is lost. A
+  human-like agent needs a reason to stay alive that counting achievements
+  does not give.
 
 ![Learned manager climbing](../media/learned_manager_climb.gif)
 
@@ -88,22 +95,23 @@ then plant: the cheapest pair, which no human plays first.*
 since anything was gained; the agent stops eating and sleeping and runs
 its vitals to zero.*
 
-The learned opening is also less human than the scripted one (TV 0.95):
-the return discovers the cheap sapling-plant pair.
+Its opening is also further from the adults' (TV 0.95): RL discovers that
+taking a sapling and planting it are two quick points.
 
 ## The human order as the learner's initialisation (#15)
 
-The same prior, injected softly: the manager network is cloned on 8,800
-adult option choices (held-out −1.06 nats, 67% accuracy, against −2.00
-for the bare choice frequencies), and the PPO of #8 is run from that
-initialisation.
+Here the human data is a starting point that learning may move away from. The
+manager network is first trained to imitate 8,800 adult goal choices (it
+predicts 67% of held-out choices), and the RL of #8 is then run from there. A
+last variant adds a penalty for drifting away from the imitated choices (a KL
+term, weight 0.1).
 
 | arm | steps to 10 achievements (per seed) | final / life | opening TV to adults |
 |---|---|---|---|
 | scratch (#8 flat) | 183k, 171k, 191k | 15 [14, 15] | 0.95 |
-| cloned, no RL | — | 7 [4, 9] | **0.34** |
-| PPO from cloned | **110k, 68k, 147k** | 15 [14, 15] | 0.93 |
-| from cloned + KL 0.1 | 104k, 184k, 116k | 14 [11, 15] | 0.63 |
+| imitation only, no RL | — | 7 [4, 9] | **0.34** |
+| imitation, then RL | **110k, 68k, 147k** | 15 [14, 15] | 0.93 |
+| imitation, then RL with the penalty | 104k, 184k, 116k | 14 [11, 15] | 0.63 |
 
 ![The cloned manager's opening](../media/clone_opening.gif)
 
@@ -114,19 +122,20 @@ plant. The caption line accumulates each side's first three unlocks.*
 
 Three results:
 
-1. **The prior accelerates the early phase by about 40% in every seed**
-   (steps to 10 achievements) and does not affect the late phase or the
-   final score. It encodes the cheap repeated choices; the late game,
-   where scratch spends its budget, is territory humans rarely reached.
-2. **Unconstrained RL removes the prior.** The final policy's opening is
-   as far from adults as scratch's, and `defeat_zombie` drops out the
-   same way. Retaining the prior with a KL term keeps the opening at
-   TV 0.63 at a cost of 1.6 achievements: the same conflict between human
-   choices and the return as in #7, now with its cost measured.
-3. **The clone alone is the most human-like agent in this report**: DQN's
-   score (7) with no environment training, an opening as close to adults
-   as adults are to each other (0.34 vs 0.31), and information gain 0.35
-   against the humans' 0.41.
+1. **The human start speeds early learning.** It reaches 10 achievements in
+   about 40% fewer steps, in every run, but ends at the same score. Humans
+   show the early, repeated choices; they rarely reached the late game, where
+   the learner spends most of its budget.
+2. **Without the penalty, RL erases the human behaviour.** The final opening
+   is as far from the adults' as when starting from nothing, and
+   `defeat_zombie` is dropped in the same way. The penalty keeps the opening
+   closer (TV 0.63) at a cost of 1.6 achievements: the conflict between human
+   choices and reward seen in #7, now with a price.
+3. **Imitation alone gives the most human-like agent in this report.** With no
+   RL at all it scores as much as DQN (7), its openings are nearly as close to
+   the adults' as two halves of the adults are to each other (0.34 against
+   0.31), and it reaches information gain 0.35 (humans
+   0.41).
 
-With adult cloning characterised, the next chapter applies the same
-procedure per group: [chapter 6](06-children-vs-adults.md).
+Imitation reproduces adult behaviour well enough to ask what it reproduces
+for each age group separately: [chapter 6](06-children-vs-adults.md).

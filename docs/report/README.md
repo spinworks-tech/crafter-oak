@@ -1,32 +1,49 @@
 # OaK in Crafter: options agents and human priors on the Lidayan et al. benchmark
 
 A technical report on the work in this repository between 2026-12-04 and
-2026-12-12. Chapters are ordered chronologically, which here coincides with
-logical order: each piece of work is a prerequisite for the next. The
-numbers in the chapters are final. The running log they come from is
+2026-12-12. The running log behind it is
 [docs/progress.md](../progress.md); full tables accompany each run under
 [learning/](../../learning/).
 
 ## Abstract
 
-Lidayan et al. (PNAS 2026) compared adults, children and three DQN agents
-in a simplified Crafter environment and found that humans out-explore the
-agents. This report addresses two questions on their benchmark: how an
-options agent performs there (OaK, after Sutton's *Options and Knowledge*
-architecture from the Alberta Plan: temporally extended skills with
-termination conditions, selected by a manager; chapter 1 defines the term),
-and what the released human recordings contribute as a prior. Results to
-date: hand-written options reach the environment's ceiling of 16
-achievements per life, against 7 for DQN and 5 for adults; a manager
-trained by reinforcement learning alone over those options reaches 15
-within DQN's training budget; with the skills learned as well, the agent
-reaches 10 once its workers are trained from the states the manager calls
-them in, still above DQN. Human data accelerates learning on tasks that
-consist of locating and approaching a target, makes the opening sequence
-human-like, and reduces score whenever it is retained against the return.
-Finally, the children in the dataset select goals the same way the adults
-do; the groups differ in execution, and the largest transferable component
-of that difference is idling.
+Lidayan et al. (PNAS 2026) had adults, children and three DQN agents
+explore a simplified version of the survival game Crafter, and found that
+humans out-explore the agents. This report puts an *options* agent on the
+same benchmark. Its skills ("get wood", "make a pickaxe") are separate
+sub-policies called workers, and a manager decides which one runs, after
+the OaK (*Options and Knowledge*) architecture in Sutton's Alberta Plan.
+Four questions are addressed.
+
+- **Score.** With both levels hand-written, the agent reaches 16
+  achievements per life, against 7 for DQN and 5 for adults. Learning the
+  manager alone (hand-written workers kept) gives 15 within DQN's training
+  budget. Learning the workers alone (hand-written manager kept) gives 10,
+  above DQN but with 4.8 times DQN's environment steps plus human data. An
+  agent with both levels learned has not been run.
+- **Human data.** It speeds learning of skills that consist of finding and
+  approaching something, and of the manager's early progress. It makes the
+  agent's opening moves human-like. Where the agent is made to keep
+  following it against what the reward favours, the score drops.
+- **Behaviour.** Matching the humans' score does not make an agent behave
+  like them.
+- **Children vs adults.** In this data the two groups choose goals the same
+  way and differ in how they carry them out. The largest part of that
+  difference that cloning reproduces is time spent idle.
+
+## How the agent is built
+
+![The manager picks an option; the option's worker presses buttons until it succeeds or fails](../media/charts/oak_architecture.png)
+
+*Figure: the two levels of the agent. The example strip at the bottom is
+illustrative, not a recorded episode.*
+
+The **manager** works on a slow timescale: it chooses a goal and waits. A
+**worker** works on the fast one: it presses one button per step until its
+goal is reached or it gives up, and control returns to the manager. A
+worker together with its stopping rule is an *option*. Each level can be
+hand-written or learned independently of the other, and most experiments in
+this report change one level while holding the other fixed.
 
 ## Research questions
 
@@ -48,7 +65,7 @@ for calling it answered, is on the
 
 *Figure: the benchmark comparison (Q1). Achievements per life for every agent
 and human group, median with quartiles. Aqua: this project's agents. Blue: the paper's baselines.
-Orange: humans. Chapters 3-5 construct the aqua rows from top to bottom.*
+Orange: humans. Chapters 3-5 build the aqua agents.*
 
 ## The methods in the figure
 
@@ -71,12 +88,18 @@ levels are learned rather than hand-written.
 "Scripted" therefore means hand-written: both the 16 skills and the rules
 that order them encode full knowledge of the game, and that row measures
 what the options structure plus game knowledge is worth, not what an agent
-can learn. Each aqua row below it replaces one hand-written level with a
-learned one, and the drop in score measures what that level contributed.
+can learn. Each of the other aqua rows replaces exactly one of the two
+hand-written levels with a learned one, and the drop in score measures what
+the hand-written version of that level contributed.
 The human rows are per life; over a whole session of roughly 5,000 steps
 (several lives), adults reach 12 achievements and children 10.
 
 ## Chapters
+
+Read them in order: each builds on the one before. The order is also
+chronological with one exception. The worker retraining of 12-12 (#12) is
+reported in chapter 4, next to the workers it fixes, although the work in
+chapters 5 and 6 was done before it.
 
 | # | chapter | period | issues | question |
 |---|---|---|---|---|

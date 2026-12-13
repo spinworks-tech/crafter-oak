@@ -5,21 +5,24 @@ experiments 1 and 2 ·
 [← the manager](05-manager-and-priors.md) · [findings →](07-findings.md)*
 
 The paper's human result is that adults out-explore children. Q4 asks
-whether an agent can be steered to either profile, and, through the
-attempt, where the difference between the groups lies. The options
-architecture separates goal selection (manager) from execution (workers),
-and the two levels give different answers.
+whether an agent can be made to behave like either group, and, through the
+attempt, where the difference between them lies. The two-level agent helps,
+because choosing goals (manager) and carrying them out (workers) can be
+copied from each group separately. Experiment 1a does this for the manager,
+1b for the workers. Experiment 2 asks instead whether rewarding the manager
+for exploring produces either group.
 
-## Experiment 1a: the manager cloned per group
+## Experiment 1a: do children choose different goals?
 
-The #15 procedure applied to the 3,586 children's choices. If children
-selected goals differently, a child-cloned manager should play shallower,
-die sooner, and open differently. It does not: the child clone loses only
-0.5 achievements per life (CI [−1.2, 0.1]; the human gap is −1.6), opens
-like an adult, and reproduces 1 of 6 human gaps. The sharpest test is
-cross-scoring: an adult clone predicts held-out children's choices at
-least as well as a child clone does (−1.03 vs −1.05 nats per choice, with
-matched data).
+A manager was trained to imitate the 3,586 children's goal choices, as #15
+did for adults. If children chose differently, this child manager should get
+less far, die sooner and open differently. It does none of these clearly: it
+gets 0.5 achievements per life fewer than the adult manager (95% interval
+−1.2 to 0.1; between the humans the gap is −1.6), it opens like an adult, and
+of the six measures on which children and adults significantly differ it
+reproduces one. The most direct test: a manager trained on *adults* predicts
+children's choices at least as well as a manager trained on children does
+(log-likelihood per choice −1.03 against −1.05, with equal amounts of data).
 
 Children therefore choose like adults. Their different mix of choices
 derives from the states they reach, not from different preferences.
@@ -34,15 +37,17 @@ diverge; they do not.*
 RL is also indifferent to the group: PPO from the child clone reaches the
 same final score at the same speed as from the adult clone.
 
-## Experiment 1b: the workers cloned per group
+## Experiment 1b: do children carry goals out differently?
 
-The difference must then be in execution. In the human logs, children
-take 1.25× the steps per wood, but only 1.10× counting active steps;
-most of the slowdown is idling. Workers were cloned per group with the
-idles kept (the worker may press `noop`), adults subsampled to the
-children's data size:
+The difference must then be in execution. In the human logs, children take
+1.25 times as many steps as adults to collect a piece of wood, but only 1.10
+times counting just the steps with a button pressed: much of the slowness is
+idling. Workers were therefore imitated per group with idling kept (the
+worker may press nothing), using equal amounts of data from each group. The
+table compares the difference between the human groups with the difference
+between the two fully imitated agents:
 
-| | humans: children − adults | both levels cloned per group |
+| | humans: children − adults | agents: child-data − adult-data |
 |---|---|---|
 | idle share | +5.3 pts | **+5.4 pts [3.1, 7.6]** (37.2% vs 42.6%; humans 38.4% vs 43.8%) |
 | achievements per life | −1.6 | −0.2 |
@@ -61,22 +66,20 @@ throughout the life, matching the human gap.*
 (orange) and for the fully cloned agents (aqua). The two shifts are
 nearly identical.*
 
-Idling is the component of the child signature that cloning transfers,
-and it transfers at the human magnitude. It does not explain the
-shallowness: achievement rises per 100 steps and life length are
-unchanged by the extra idling, and lives end the same way. Neither cloned
-level reproduces the children's lower depth or shorter lives from matched
-data; whatever produces those is in neither the choice stream nor the
-idling. A caveat: BC-only workers cap the agent at 3-5 achievements with
-0% on the depth markers, so depth differences have little room to appear
-(see #12, chapter 4).
+Idling is what imitation carries over from children to agent, and at the same
+size as in the humans. It does not explain why children get less far: the
+extra idling leaves the rate of new achievements and the length of life
+unchanged, and lives end the same way. So neither level, imitated from equal
+data, reproduces the children's shallower and shorter lives. One caveat
+limits this: imitation-only workers get the agent just 3-5 achievements and
+never to the deeper ones, leaving little room for a difference in depth to
+show.
 
 ## Experiment 2: exploration objectives for the manager
 
-The second steering mechanism: the learned manager's achievement reward
-is replaced by each of the paper's exploration scores, computed online on
-the life's own transition table. Verdict criteria were posted before the
-runs.
+The second way to steer the agent: instead of rewarding the learned manager
+for achievements, reward it for one of the paper's exploration scores,
+computed as it plays. No human data is used.
 
 | reward | achievements / life | opening TV to adults | most common opening |
 |---|---|---|---|
@@ -94,13 +97,13 @@ Three results:
    34%: the goals are right, the variability is not.
 2. **Every exploration objective reduces the score from 15 to 7-9**, and
    each loops on what inflates its own measure: wood counts (entropy),
-   drinking and sleeping (information gain), both (empowerment). No
-   objective moves an agent closer to children than to adults, so the
-   objectives do not explain the group difference.
-3. **The paper's curve shapes are properties of the scores, not of the
-   explorer.** The finding that entropy plateaus while empowerment grows
-   steadily reproduces in every arm, including a frozen
-   achievement-trained policy.
+   drinking and sleeping (information gain), both (empowerment). No reward
+   moves the agent closer to children than to adults, so they do not explain
+   the group difference either.
+3. **The shapes of the paper's curves come from the scores themselves.** The
+   paper observes that entropy levels off over a session while empowerment
+   keeps growing. The same happens for every agent here, including one that
+   has stopped learning, so it says little about how the explorer behaves.
 
 ![Entropy-rewarded manager opening like an adult](../media/objective_entropy_opening.gif)
 
