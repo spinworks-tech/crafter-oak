@@ -76,8 +76,14 @@ Why this is not a like-for-like win:
   model and half from updating more often (confirmed on ten further seeds)
   ([learning/planning](learning/planning/README.md)).
 
-Not done: the agent does not discover its own skills, and its planning is
-limited to short imagined lives from places it has already been.
+- **Take away the hand-picked skills and the lead is gone.** With 33 skills
+  generated from what the agent observes, and no hand-written start conditions,
+  it scores 5.2: 59% of the hand-picked agent, below DQN and adults. It learns
+  the easy half of the game and nothing behind the first tool
+  ([learning/discovery](learning/discovery/README.md)).
+
+Not done: generated skills that reach deep achievements, and planning beyond
+short imagined lives from places the agent has already been.
 See [open problems](docs/report/08-open-threads.md). Dated results are in
 [docs/progress.md](docs/progress.md) and the research questions in the
 [wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Research-Questions).
@@ -142,6 +148,7 @@ crafteroak/profiles.py behaviour profiles per group: unlock order, time, space, 
 crafteroak/learned.py worker networks: observations, cloning, PPO
 crafteroak/learned_manager.py manager network and semi-MDP PPO
 crafteroak/planning.py option model and the planning manager
+crafteroak/discovery.py skills generated from features
 learning/             one folder per evaluated run, with its table and failure modes
 learning/significance.py  leads over DQN and humans, with bootstrap intervals
 docs/report/          the technical report

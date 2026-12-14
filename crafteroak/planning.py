@@ -73,11 +73,15 @@ def load_net(path: str | Path) -> nn.Module:
 class OptionModel(nn.Module):
     """One model for all options; the option is a one-hot input."""
 
-    def __init__(self, hidden: int = 256):
+    def __init__(self, hidden: int = 256, obs_dim: int = OBS_DIM, n_opt: int = N_OPT,
+                 mask: slice | None = MASK):
+        """``mask``: where the observation holds which options are open;
+        None if every option is always open (#20)."""
         super().__init__()
-        self.ok = _mlp(OBS_DIM + N_OPT, 1, hidden)
+        self.n_opt, self.mask = n_opt, mask
+        self.ok = _mlp(obs_dim + n_opt, 1, hidden)
         # given the outcome: reward, log-duration, end of life, change in observation
-        self.out = _mlp(OBS_DIM + N_OPT + 1, 3 + OBS_DIM, hidden)
+        self.out = _mlp(obs_dim + n_opt + 1, 3 + obs_dim, hidden)
 
     def p_ok(self, x: torch.Tensor, a: torch.Tensor) -> torch.Tensor:
         return self.ok(torch.cat([x, a], -1)).squeeze(-1)   # logit
@@ -88,7 +92,7 @@ class OptionModel(nn.Module):
         return y[..., 0], y[..., 1], y[..., 2], x + y[..., 3:]
 
     def loss(self, b: dict) -> tuple[torch.Tensor, dict]:
-        a = F.one_hot(b['action'], N_OPT).float()
+        a = F.one_hot(b['action'], self.n_opt).float()
         l_ok = F.binary_cross_entropy_with_logits(self.p_ok(b['obs'], a), b['ok'])
         r, d, end, nxt = self.outcome(b['obs'], a, b['ok'])
         l_r = F.mse_loss(r, b['reward'])
@@ -268,7 +272,7 @@ def imagine(model: OptionModel, net: ManagerNet, obs: torch.Tensor, mask: torch.
     for _ in range(horizon):
         lg = net.logits(x, m)
         a = torch.multinomial(F.softmax(lg, -1), 1, generator=gen).squeeze(-1)
-        onehot = F.one_hot(a, N_OPT).float()
+        onehot = F.one_hot(a, model.n_opt).float()
         ok = (torch.rand(n, generator=gen) < torch.sigmoid(model.p_ok(x, onehot))).float()
         r, d, end, nxt = model.outcome(x, onehot, ok)
         ended = torch.rand(n, generator=gen) < torch.sigmoid(end)
@@ -276,7 +280,7 @@ def imagine(model: OptionModel, net: ManagerNet, obs: torch.Tensor, mask: torch.
                           value=net.value(x), reward=r.clamp_min(0),
                           discount=gamma ** torch.exp(d.clamp(0, 1) * LOG_T), alive=alive))
         x = nxt.clamp(0, 1)
-        m = x[:, MASK] > 0.5
+        m = x[:, model.mask] > 0.5 if model.mask is not None else torch.ones_like(mask)
         stuck = ~m.any(-1)             # no option predicted open: stop here and bootstrap
         m = m | stuck[:, None]
         now = alive & ~ended
@@ -296,15 +300,18 @@ def imagine(model: OptionModel, net: ManagerNet, obs: torch.Tensor, mask: torch.
 def train_ppo(seed: int, pool: list[bytes], steps: int = 100_000, mode: str = 'imagine', workers=None,
               gamma: float = 0.999, lr: float = 3e-4, per_update: int = 4_000, warmup: int = 3,
               rounds: int = 4, starts: int = 256, horizon: int = 8, after: int = 12_000,
-              batch: int = 128, updates_per_choice: float = 4.0, log=None) -> tuple[ManagerNet, OptionModel]:
+              batch: int = 128, updates_per_choice: float = 4.0, log=None, make=None,
+              episode=None) -> tuple[ManagerNet, OptionModel]:
     """The PPO manager of ``learned_manager``, with further updates after each
     real one. ``mode``: ``imagine`` (on rollouts through the option model),
-    ``extra`` (on the same real batch again) or ``off`` (none)."""
+    ``extra`` (on the same real batch again) or ``off`` (none). ``make()``
+    and ``episode(net, g, env, seed)`` replace the nets and the way a life is
+    played (#20: another option set)."""
     assert mode in ('imagine', 'extra', 'off'), mode
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     gen = torch.Generator().manual_seed(seed)
-    net, model = ManagerNet(), OptionModel()
+    net, model = make() if make else (ManagerNet(), OptionModel())
     opt = torch.optim.Adam(net.parameters(), lr=lr, eps=1e-5)
     mopt = torch.optim.Adam(model.parameters(), lr=lr)
     buf, g, used, update = Buffer(), Game(None), 0, 0
@@ -313,7 +320,8 @@ def train_ppo(seed: int, pool: list[bytes], steps: int = 100_000, mode: str = 'i
         while got < per_update:
             env = pickle.loads(pool[int(rng.integers(len(pool)))])
             env._world.random = np.random.RandomState(int(rng.integers(2 ** 31 - 1)))
-            tr, info = play_episode(net, g, env, int(rng.integers(2 ** 31 - 1)), workers)
+            life_seed = int(rng.integers(2 ** 31 - 1))
+            tr, info = episode(net, g, env, life_seed) if episode else play_episode(net, g, env, life_seed, workers)
             buf.add(tr)
             eps.append(ppo_episode(tr, gamma))
             infos.append(info)

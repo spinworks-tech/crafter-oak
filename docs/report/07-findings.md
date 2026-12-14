@@ -102,3 +102,12 @@ more is worth about as much again.** Simply updating PPO more often on its real
 data gives roughly half of the gain. On ten new seeds, imagined lives beat that
 control by +2.4 [+1.4, +3.4] over hand-written workers and +1.5 [+0.7, +2.2]
 over learned ones, in every seed. (Chapter 5, #18, #19.)
+
+## On skill discovery
+
+**15. Without the hand-picked skills the agent keeps 59% of its score and loses
+everything behind the first tool.** Skills generated one per observed feature,
+with no start conditions or button restrictions, give 5.2 achievements per life
+against 8.9 at the same 4.9M steps. Shallow skills are learned as well as the
+hand-picked ones; the wood pickaxe is rarely made, and nothing that needs it is
+learned. (Chapter 5, #20.)

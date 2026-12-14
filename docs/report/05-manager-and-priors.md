@@ -241,3 +241,42 @@ gain comes from the model and not from updating more. Rules:
   all.
 
 Details: [learning/planning](../../learning/planning/README.md#imagined-lives-for-the-ppo-manager-18-2026-12-14).
+
+## Skills generated from features (#20, 12-14)
+
+Every agent above chooses among 16 skills taken from the game's achievement
+list. Each has a hand-written success test, a start condition and a restricted
+set of buttons, and its worker trained from start states made by the
+hand-written manager. This experiment removes all of that. The rules were
+posted on [#20](https://github.com/spinworks-tech/crafter-oak/issues/20)
+before the runs.
+
+33 candidate skills are generated mechanically from the agent's observation:
+one per inventory entry ("make this count go up") and one per kind of thing it
+can face ("make the tile in front of me become this"). Any skill can start
+anywhere and press any button, and each gets 200 steps. Workers and manager
+train in four alternating rounds: the workers from start states the previous
+round's manager visited, then a new manager (PPO with imagined lives) over all
+33 workers. The total is 4.9M steps, the same as the hand-picked agent it is
+compared with.
+
+![Score per round against the hand-picked skills, and which achievements are reached](../media/charts/discovery.png)
+
+*Figure: left, mean achievements per life after each round (dots: training
+seeds). Right, how often each achievement is reached in the final round.*
+
+- **The generated skills keep 59% of the score:** 5.2 achievements per life
+  against 8.9 (difference −3.7, interval −4.6 to −2.7). That is above a random
+  agent (2.5) and below DQN (6.7) and adults (5.8).
+- **The easy half of the game is learned.** Wood, sapling, plant, table and
+  sleep are reached about as often as with hand-picked skills.
+- **The chain breaks at the first tool.** A wood pickaxe is made in 15% of
+  lives against 78%. Stone, the furnace and the stone pickaxe are almost never
+  reached: their workers are only rewarded from a state where the agent
+  already holds a pickaxe, and such states are rare.
+- **A failed skill costs most of a life.** With no start conditions, the
+  manager gets about 8 choices per life instead of 19.
+
+The experiment does not separate what the generated skill set costs from what
+the loss of start conditions, button restrictions and hand-made start states
+costs. Details: [learning/discovery](../../learning/discovery/README.md).

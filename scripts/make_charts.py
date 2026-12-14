@@ -517,7 +517,44 @@ def imagined():
     save(fig, 'imagined.png')
 
 
+def discovery():
+    """#20: generated skills against the hand-picked 16."""
+    grey = '#a8adb3'
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(9.2, 4.4), gridspec_kw=dict(width_ratios=[1, 1.15]))
+    rows = [('generated skills\nround 1 (1.2M steps)', 4.6, (4.4, 4.5, 4.9), OAK),
+            ('round 2 (2.4M)', 4.4, (4.3, 4.5, 4.4), OAK), ('round 3 (3.7M)', 5.0, (5.8, 4.9, 4.2), OAK),
+            ('round 4 (4.9M)', 5.2, (5.5, 5.2, 5.0), OAK),
+            ('hand-picked skills\n(4.9M)', 8.9, (8.5, 9.5, 8.7), grey), ('random agent', 2.5, (), grey)]
+    for yy, (name, m, seeds, c) in zip(range(len(rows) - 1, -1, -1), rows):
+        ax.barh(yy, m, height=0.55, color=c)
+        if seeds:
+            ax.plot(seeds, [yy] * 3, 'o', markersize=4.5, color=INK, markerfacecolor='white', markeredgewidth=1)
+        ax.text(max((m, *seeds)) + 0.25, yy, f'{m}', va='center', fontsize=8.5)
+    ax.set_yticks(range(len(rows) - 1, -1, -1), [r[0] for r in rows])
+    ax.set_xlim(0, 11)
+    ax.set_xlabel('mean achievements per life', fontsize=8.5, color=INK2)
+    ax.set_title('score', loc='left', fontsize=9.5)
+    style(ax)
+    ach = [('collect sapling', 99, 93), ('place plant', 97, 86), ('collect wood', 91, 97), ('place table', 77, 87),
+           ('wake up', 72, 83), ('collect drink', 30, 86), ('wood sword', 26, 82), ('wood pickaxe', 15, 78),
+           ('eat cow', 10, 10), ('collect stone', 2, 71), ('place furnace', 0, 42), ('stone pickaxe', 0, 38),
+           ('collect coal', 1, 33)]
+    y = [len(ach) - 1 - i for i in range(len(ach))]
+    bx.barh([v + 0.19 for v in y], [a[1] for a in ach], height=0.34, color=OAK, label='generated skills')
+    bx.barh([v - 0.19 for v in y], [a[2] for a in ach], height=0.34, color=grey, label='hand-picked skills')
+    bx.set_yticks(y, [a[0] for a in ach])
+    bx.set_xlim(0, 100)
+    bx.set_xlabel('% of lives in which it is reached', fontsize=8.5, color=INK2)
+    bx.set_title('which achievements', loc='left', fontsize=9.5)
+    style(bx)
+    bx.legend(loc='lower right', frameon=False, fontsize=8, labelcolor=INK2)
+    fig.suptitle('Generated skills keep 59% of the score: the easy half of the game', x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    save(fig, 'discovery.png')
+
+
 if __name__ == '__main__':
+    discovery()
     imagined()
     planning()
     lead_explained()

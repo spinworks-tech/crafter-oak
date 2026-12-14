@@ -23,14 +23,16 @@ agent has already visited. A model could do more by imagining from states not
 yet visited, which is where the search for deep achievements is slow. The model
 is also still a model of hand-picked options.
 
-## Skills that nobody designed
+## Generated skills that reach past the first tool ([#20](https://github.com/spinworks-tech/crafter-oak/issues/20))
 
-Both levels can now be learned (chapter 5), but the 16 options themselves, their
-success tests and their start conditions are hand-picked from the game's
-achievement counters. Discovering them is the largest step missing from the OaK
-loop. A first test is to segment
-the human recordings without the achievement labels and see how many of the 16
-skills come back.
+Skills generated from features keep 59% of the hand-picked score and stop at
+the wood pickaxe (chapter 5). Three causes are confounded and need separating:
+the skill set itself, the missing start conditions (a failed skill burns 200
+steps), and worker start states that rarely contain a tool. Candidate fixes,
+each testable alone: let the manager's model veto skills it predicts will fail;
+let a skill give up early; train workers from imagined or replayed states that
+do contain the rare item. Learning which candidate skills to keep is also
+untouched: all 33 are trained equally, including ones that can never succeed.
 
 ## Q4 experiment 3: the goal utterances ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9))
 

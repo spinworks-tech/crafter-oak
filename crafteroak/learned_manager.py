@@ -84,10 +84,10 @@ def manager_obs(g: Game, mask: np.ndarray, fails: collections.Counter,
 
 
 class ManagerNet(nn.Module):
-    def __init__(self, hidden: int = 256):
+    def __init__(self, hidden: int = 256, obs_dim: int = OBS_DIM, n_opt: int = N_OPT):
         super().__init__()
-        self.actor = _mlp(OBS_DIM, N_OPT, hidden)
-        self.critic = _mlp(OBS_DIM, 1, hidden)
+        self.actor = _mlp(obs_dim, n_opt, hidden)
+        self.critic = _mlp(obs_dim, 1, hidden)
 
     def logits(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
         return self.actor(x).masked_fill(~mask, -1e9)

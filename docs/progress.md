@@ -13,7 +13,31 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
-Done: #1-#8, #10-#12, #15-#19. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+Done: #1-#8, #10-#12, #15-#20. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-14 — Skills generated from features ([#20](https://github.com/spinworks-tech/crafter-oak/issues/20))
+
+**Built.** [`crafteroak/discovery.py`](../crafteroak/discovery.py): 33 candidate
+skills (one per inventory entry, one per kind of faced tile), their worker
+training env, a manager episode over any worker list, start-state reservoirs;
+[`learning/discovery`](../learning/discovery/README.md): the four-round loop.
+`ManagerNet`, `OptionModel` and `train_ppo` now take any option set.
+
+**Numbers.** 4 rounds, 4.9M env steps, 3 seeds, 40 lives each.
+
+| | mean achievements per life |
+|---|---|
+| generated skills, rounds 1-4 | 4.6 / 4.4 / 5.0 / 5.2 |
+| hand-picked skills, same steps (#18) | 8.9 |
+| random agent | 2.5 |
+
+**Learned.** By the rules posted before the runs the generated skills fall short
+(−3.7 [−4.6, −2.7], 59% retained) and beat random (+2.8 [+2.3, +3.3]). Shallow
+skills match the hand-picked ones; the wood pickaxe is made in 15% of lives
+(78%), stone collected in 2% (71%). The manager gets 7.7 choices per life.
+
+**Next.** Separate the three confounded costs: skill set, start conditions,
+start states.
 
 ## 2026-12-14 — Is the model what helps? ([#19](https://github.com/spinworks-tech/crafter-oak/issues/19))
 
