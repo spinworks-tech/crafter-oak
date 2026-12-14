@@ -13,7 +13,23 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
-Done: #1-#8, #10-#12, #15-#20. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+Done: #1-#8, #10-#12, #15-#21. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-14 — The option model as a start condition ([#21](https://github.com/spinworks-tech/crafter-oak/issues/21))
+
+**Built.** `discovery.make_veto`: a skill is closed where the option model
+gives it under 20% chance of success; applied at evaluation, and in training
+and imagined lives for a retrained manager.
+
+**Numbers.** #20's workers, 3 seeds, 40 lives each: no veto 5.1; veto at
+evaluation only 4.9; veto with a retrained manager 5.7 (+0.6 [−0.1, +1.2]).
+Steps lost in failed skills 58% → 24% / 35%; choices per life 7 → 13 / 17.
+
+**Learned.** By the rule the veto does not help: it closes 15% of the gap to the
+hand-picked agent (8.9). Wasted failures are not the main cost of generated
+skills; the workers for skills behind the first tool are.
+
+**Next.** Worker training aimed at states where a deep skill is nearly possible.
 
 ## 2026-12-14 — Skills generated from features ([#20](https://github.com/spinworks-tech/crafter-oak/issues/20))
 

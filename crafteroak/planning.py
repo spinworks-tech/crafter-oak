@@ -79,6 +79,7 @@ class OptionModel(nn.Module):
         None if every option is always open (#20)."""
         super().__init__()
         self.n_opt, self.mask = n_opt, mask
+        self.veto = None   # #21: observations -> which options are open, in place of ``mask``
         self.ok = _mlp(obs_dim + n_opt, 1, hidden)
         # given the outcome: reward, log-duration, end of life, change in observation
         self.out = _mlp(obs_dim + n_opt + 1, 3 + obs_dim, hidden)
@@ -280,7 +281,10 @@ def imagine(model: OptionModel, net: ManagerNet, obs: torch.Tensor, mask: torch.
                           value=net.value(x), reward=r.clamp_min(0),
                           discount=gamma ** torch.exp(d.clamp(0, 1) * LOG_T), alive=alive))
         x = nxt.clamp(0, 1)
-        m = x[:, model.mask] > 0.5 if model.mask is not None else torch.ones_like(mask)
+        if model.veto is not None:
+            m = model.veto(x)
+        else:
+            m = x[:, model.mask] > 0.5 if model.mask is not None else torch.ones_like(mask)
         stuck = ~m.any(-1)             # no option predicted open: stop here and bootstrap
         m = m | stuck[:, None]
         now = alive & ~ended

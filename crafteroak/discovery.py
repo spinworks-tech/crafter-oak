@@ -124,15 +124,30 @@ def make_nets() -> tuple[ManagerNet, OptionModel]:
     return ManagerNet(obs_dim=OBS_DIM, n_opt=N_OPT), OptionModel(obs_dim=OBS_DIM, n_opt=N_OPT, mask=None)
 
 
+def make_veto(model: OptionModel, threshold: float):
+    """#21: a skill is open in a state if ``model`` gives it at least
+    ``threshold`` chance of success there. If none is, the likeliest stays open."""
+    eye = torch.eye(N_OPT)
+
+    @torch.no_grad()
+    def veto(x: torch.Tensor) -> torch.Tensor:
+        n = len(x)
+        p = torch.sigmoid(model.p_ok(x[:, None, :].expand(n, N_OPT, x.shape[-1]), eye.expand(n, N_OPT, N_OPT)))
+        return (p >= threshold) | (p == p.max(-1, keepdim=True).values)
+    return veto
+
+
 @torch.no_grad()
 def episode(net: ManagerNet, g: Game, env, seed: int, workers: list[Policy], sink=None,
-            max_steps: int = 10_000) -> tuple[dict, dict]:
+            max_steps: int = 10_000, veto=None) -> tuple[dict, dict]:
     """One life: the manager picks a skill, its worker acts until the skill
     exits. Returns the transitions (as ``planning.play_episode``) and a
-    summary. ``sink(index, g)`` is called at every skill start."""
+    summary. ``sink(index, g)`` is called at every skill start. ``veto``
+    (``make_veto``) closes skills in the states where it says so."""
     g.attach(env)
     gen = torch.Generator().manual_seed(seed)
-    open_ = torch.ones(1, N_OPT, dtype=torch.bool)
+    all_open = torch.ones(1, N_OPT, dtype=torch.bool)
+    failed = 0
     act_mask = torch.ones(N_ACT, dtype=torch.bool)
     rows, unlocks, seen = [], {}, set()
     picks, wins = np.zeros(N_OPT, int), np.zeros(N_OPT, int)
@@ -140,6 +155,7 @@ def episode(net: ManagerNet, g: Game, env, seed: int, workers: list[Policy], sin
     while not g.done and not g.dead and g.t < max_steps:
         obs = manager_obs(g, last, last_ok)
         x = torch.from_numpy(obs)[None]
+        open_ = all_open if veto is None else veto(x)
         lg = net.logits(x, open_)[0]
         a = int(torch.multinomial(F.softmax(lg, -1), 1, generator=gen))
         if sink is not None:
@@ -158,7 +174,8 @@ def episode(net: ManagerNet, g: Game, env, seed: int, workers: list[Policy], sin
             if s:
                 break
         rows.append((obs, a, float(F.log_softmax(lg, -1)[a]), float(net.value(x)[0]),
-                     unlocked(g) - s0, g.t - t0, s == 'success'))
+                     unlocked(g) - s0, g.t - t0, s == 'success', open_[0].numpy()))
+        failed += 0 if s == 'success' else g.t - t0
         picks[a] += 1
         wins[a] += s == 'success'
         last, last_ok = a, s == 'success'
@@ -166,13 +183,14 @@ def episode(net: ManagerNet, g: Game, env, seed: int, workers: list[Policy], sin
     obs = np.stack([r[0] for r in rows])
     end = np.zeros(n, np.float32)
     end[-1] = 1.0
-    ones = np.ones((n, N_OPT), bool)
-    tr = dict(obs=obs, mask=ones, action=np.array([r[1] for r in rows], np.int64),
+    mask = np.stack([r[7] for r in rows])
+    tr = dict(obs=obs, mask=mask, action=np.array([r[1] for r in rows], np.int64),
               logp=np.array([r[2] for r in rows], np.float32), value=np.array([r[3] for r in rows], np.float32),
               reward=np.array([r[4] for r in rows], np.float32), steps=np.array([r[5] for r in rows], np.float32),
               ok=np.array([r[6] for r in rows], np.float32), end=end,
-              next=np.concatenate([obs[1:], np.zeros((1, OBS_DIM), np.float32)]), next_mask=ones)
-    return tr, dict(length=g.t, score=len(unlocks), died=g.dead, unlocks=unlocks,
+              next=np.concatenate([obs[1:], np.zeros((1, OBS_DIM), np.float32)]),
+              next_mask=np.concatenate([mask[1:], np.ones((1, N_OPT), bool)]))
+    return tr, dict(length=g.t, score=len(unlocks), died=g.dead, unlocks=unlocks, failed_steps=failed,
                     picks=picks.tolist(), wins=wins.tolist())
 
 

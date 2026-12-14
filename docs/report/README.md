@@ -110,7 +110,7 @@ chapters 5 and 6 was done before it.
 | 2 | [Groundwork: loader, metrics, recorder, behaviour profiles](02-groundwork.md) | 12-04 → 12-08 | #3 #4 #5 | a common measurement pipeline for humans and agents (Q3) |
 | 3 | [Scripted OaK: workers and the tech-tree manager](03-scripted-oak.md) | 12-08 | #1 #2 | the value of options plus game knowledge (Q1) |
 | 4 | [Learned workers: behaviour cloning vs from scratch](04-learned-workers.md) | 12-09, 12-12, 12-13 | #6 #11 #12 | the value of human data at the worker level (Q2 method 1) |
-| 5 | [The manager: human order as prior, and learning it from reward](05-manager-and-priors.md) | 12-10, 12-13, 12-14 | #7 #8 #15 #16 #17 #18 #19 #20 | the value of human data at the manager level; both levels learned; option models and planning; generated skills (Q1, Q2 method 2) |
+| 5 | [The manager: human order as prior, and learning it from reward](05-manager-and-priors.md) | 12-10, 12-13, 12-14 | #7 #8 #15 #16 #17 #18 #19 #20 #21 | the value of human data at the manager level; both levels learned; option models and planning; generated skills (Q1, Q2 method 2) |
 | 6 | [Children vs adults: per-group cloning and the manager's objective](06-children-vs-adults.md) | 12-11 | #9 | the source of the adult-child difference (Q4) |
 | 7 | [Findings](07-findings.md) | — | — | cross-cutting conclusions |
 | 8 | [Open problems](08-open-threads.md) | — | #12 #9 #20 | what remains unanswered |

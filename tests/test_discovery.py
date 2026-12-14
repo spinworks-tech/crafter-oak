@@ -84,6 +84,23 @@ def test_a_life_gives_consistent_transitions_and_start_states():
     assert r in (0.0, 1.0) and s in (None, 'success', 'dead')
 
 
+def test_veto_closes_unlikely_skills_and_never_all_of_them():
+    _, model = dv.make_nets()
+    x = torch.rand(5, dv.OBS_DIM)
+    assert dv.make_veto(model, 0.0)(x).all()
+    shut = dv.make_veto(model, 1.1)(x)
+    assert shut.shape == (5, dv.N_OPT) and (shut.sum(-1) >= 1).all() and not shut.all()
+    p = torch.sigmoid(model.p_ok(x[:, None, :].expand(5, dv.N_OPT, dv.OBS_DIM),
+                                 torch.eye(dv.N_OPT).expand(5, dv.N_OPT, dv.N_OPT)))
+    assert (shut.float().argmax(-1) == p.argmax(-1)).all()      # the likeliest stays open
+    net, _ = dv.make_nets()
+    g = Game(None)
+    tr, info = dv.episode(net, g, pickle.loads(POOL[0]), 0, [Policy(memory='near')] * dv.N_OPT,
+                          veto=dv.make_veto(model, 0.5))
+    assert tr['mask'][np.arange(len(tr['action'])), tr['action']].all()
+    assert 0 <= info['failed_steps'] <= info['length']
+
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

@@ -110,4 +110,5 @@ everything behind the first tool.** Skills generated one per observed feature,
 with no start conditions or button restrictions, give 5.2 achievements per life
 against 8.9 at the same 4.9M steps. Shallow skills are learned as well as the
 hand-picked ones; the wood pickaxe is rarely made, and nothing that needs it is
-learned. (Chapter 5, #20.)
+learned. Using the option model as a learned start condition removes most of
+the wasted steps but closes only 15% of the gap. (Chapter 5, #20, #21.)

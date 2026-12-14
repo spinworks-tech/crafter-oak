@@ -279,4 +279,11 @@ seeds). Right, how often each achievement is reached in the final round.*
 
 The experiment does not separate what the generated skill set costs from what
 the loss of start conditions, button restrictions and hand-made start states
-costs. Details: [learning/discovery](../../learning/discovery/README.md).
+costs. One of these was then tested alone
+([#21](https://github.com/spinworks-tech/crafter-oak/issues/21)): the option
+model was used as a learned start condition, closing any skill it gave less
+than a 20% chance of success. The share of steps lost in failed skills fell
+from 58% to 35% and the manager's choices per life rose from 7 to 17, but the
+score moved only from 5.1 to 5.7 (+0.6, interval −0.1 to +1.2), which does not
+pass the rule. Missing start conditions are therefore not the main cost. The
+skills behind the first tool are still not learned. Details: [learning/discovery](../../learning/discovery/README.md).

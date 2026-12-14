@@ -88,3 +88,37 @@ of losing start conditions, button restrictions and the hand-written manager's
 start states (#12 showed start states alone moved the hand-picked agent from 7
 to 10). The 200-step budget, the four rounds and the manager's observation are
 still hand-chosen, and the features come from the game's symbolic state.
+
+# Can the option model stand in for start conditions? (#21, 2026-12-14)
+
+**Answer: it removes most of the wasted steps, and the score barely moves.**
+A skill was vetoed wherever the agent's option model gave it less than a 20%
+chance of success. Workers are those of #20, unchanged. Rules:
+[#21](https://github.com/spinworks-tech/crafter-oak/issues/21).
+
+| arm (3 seeds × 40 lives) | mean achievements per life | choices per life | steps spent in failed skills |
+|---|---|---|---|
+| no veto (the #20 agent) | 5.1 | 7.3 | 58% |
+| veto at evaluation only | 4.9 | 13.0 | 24% |
+| veto and a manager retrained with it (100k steps) | 5.7 | 16.9 | 35% |
+| hand-picked skills (#18) | 8.9 | 19.1 | |
+
+- **Retrained with the veto minus no veto: +0.6 [−0.1, +1.2]. By the rule the
+  veto does not help.** It closes 15% of the gap to the hand-picked agent.
+- **Veto at evaluation only: −0.2 [−0.8, +0.4].** Thresholds of 0.05 and 0.5
+  give 4.9 and 5.1.
+- **What changed.** The manager gets more than twice as many choices, and the
+  share of steps lost in failed skills falls from 58% to 24-35%. With the
+  retrained manager drinking recovers (28% → 68% of lives) and the wood
+  pickaxe is made more often (18% → 28%).
+- **What did not.** Stone stays at 5% of lives, and no furnace or stone pickaxe
+  is made. The freed steps go mostly to cheap skills that add no achievement:
+  "face grass" takes 21% of the retrained manager's choices.
+
+So wasted failures were real but were not what holds the generated skills
+back. What remains of the three candidate causes in #20 is the workers
+themselves: the skills behind the first tool are never learned, because their
+workers almost never start from a state that contains the tool.
+
+Full tables: [results_veto.md](results_veto.md). Run with
+`runs/discovery/veto.sh`, then `learning/discovery/analyse_veto.py`.

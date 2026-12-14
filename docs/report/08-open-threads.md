@@ -23,16 +23,18 @@ agent has already visited. A model could do more by imagining from states not
 yet visited, which is where the search for deep achievements is slow. The model
 is also still a model of hand-picked options.
 
-## Generated skills that reach past the first tool ([#20](https://github.com/spinworks-tech/crafter-oak/issues/20))
+## Generated skills that reach past the first tool ([#20](https://github.com/spinworks-tech/crafter-oak/issues/20), [#21](https://github.com/spinworks-tech/crafter-oak/issues/21))
 
 Skills generated from features keep 59% of the hand-picked score and stop at
-the wood pickaxe (chapter 5). Three causes are confounded and need separating:
-the skill set itself, the missing start conditions (a failed skill burns 200
-steps), and worker start states that rarely contain a tool. Candidate fixes,
-each testable alone: let the manager's model veto skills it predicts will fail;
-let a skill give up early; train workers from imagined or replayed states that
-do contain the rare item. Learning which candidate skills to keep is also
-untouched: all 33 are trained equally, including ones that can never succeed.
+the wood pickaxe (chapter 5). Missing start conditions are not the main cause:
+a veto from the option model removes most wasted steps and closes 15% of the
+gap. The open problem is the workers for deep skills. A worker for "more
+stone" is rewarded only from a state where the agent already holds a pickaxe,
+and such states are rare in what the manager visits. Candidate fixes: spend
+worker training where the manager's model says a skill is nearly possible;
+train from replayed states that contain the rare item; let later rounds give
+more steps to skills that are improving. Choosing which candidates to keep is
+also untouched: all 33 are trained equally, including ones that never succeed.
 
 ## Q4 experiment 3: the goal utterances ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9))
 
