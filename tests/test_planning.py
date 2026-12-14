@@ -79,6 +79,44 @@ def test_load_net_tells_the_two_kinds_apart():
         assert isinstance(pl.load_net(Path(d) / 'p.pt'), ManagerNet)
 
 
+def test_imagined_lives_are_valid_ppo_episodes():
+    from crafteroak import learned_manager as lm
+    env = pickle.loads(world_pool(0, 1)[0])
+    net, model, g = ManagerNet(), pl.OptionModel(), Game(None)
+    tr, _ = pl.play_episode(net, g, env, seed=0)
+    real = pl.ppo_episode(tr, 0.999)
+    assert np.allclose(real['discount'], 0.999 ** tr['steps'])
+    obs, mask = torch.from_numpy(tr['obs']), torch.from_numpy(tr['mask'])
+    eps = pl.imagine(model, net, obs, mask, 5, 0.999, torch.Generator().manual_seed(0))
+    assert len(eps) == len(obs)
+    for i, e in enumerate(eps):
+        n = len(e['action'])
+        assert 1 <= n <= 5 and all(len(e[k]) == n for k in ('obs', 'mask', 'logp', 'value', 'reward', 'discount'))
+        assert np.array_equal(e['obs'][0], tr['obs'][i])           # starts from the real state
+        assert e['mask'][np.arange(n), e['action']].all()          # only open options are chosen
+        assert (e['reward'] >= 0).all() and ((e['discount'] > 0) & (e['discount'] <= 1)).all()
+    opt = torch.optim.Adam(net.parameters(), lr=3e-4)
+    assert np.isfinite(lm.update(net, opt, eps)['vloss'])
+
+
+def test_an_imagined_death_does_not_bootstrap():
+    class Dies(pl.OptionModel):
+        def outcome(self, x, a, ok):
+            r, d, end, nxt = super().outcome(x, a, ok)
+            return r, d, torch.full_like(end, 50.0), nxt      # the life always ends
+    net = ManagerNet()
+    obs, mask = torch.rand(4, OBS_DIM), torch.ones(4, N_OPT, dtype=torch.bool)
+    eps = pl.imagine(Dies(), net, obs, mask, 5, 0.999, torch.Generator().manual_seed(0))
+    assert all(len(e['action']) == 1 and e['boot'] == 0.0 for e in eps), eps
+
+
+def test_gae_bootstraps_a_cut_episode():
+    from crafteroak import learned_manager as lm
+    ep = dict(action=np.zeros(1, np.int64), reward=np.array([1], np.float32),
+              discount=np.array([0.5], np.float32), value=np.zeros(1, np.float32), boot=4.0)
+    assert np.allclose(lm.gae(ep, lam=1.0)[1], [1 + 0.5 * 4])
+
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

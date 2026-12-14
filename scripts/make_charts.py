@@ -488,7 +488,37 @@ def planning():
     save(fig, 'planning.png')
 
 
+def imagined():
+    """#18: PPO manager with imagined lives at 100k steps."""
+    rows = ['PPO + imagined lives\n100k steps', 'PPO + extra real updates\n100k steps', 'PPO alone\n100k steps',
+            'PPO alone\n1M steps']
+    data = {
+        'over learned workers (no human data)': [(8.9, (8.5, 9.5, 8.7)), (7.9, (8.1, 7.6, 8.0)),
+                                                 (6.4, (6.0, 7.0, 6.3)), (9.6, (9.9, 9.3, 9.4))],
+        'over hand-written workers': [(12.5, (13.2, 11.6, 12.9)), (11.0, (10.8, 11.3, 10.8)),
+                                      (9.7, (9.3, 10.1, 9.7)), (13.7, (14.2, 13.8, 13.2))],
+    }
+    grey = '#a8adb3'
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.6), sharex=True, sharey=True)
+    y = [3, 2, 1, 0]
+    for ax, (name, vals) in zip(axes, data.items()):
+        for yy, (m, seeds), c in zip(y, vals, (OAK, grey, grey, grey)):
+            ax.barh(yy, m, height=0.5, color=c)
+            ax.plot(seeds, [yy] * 3, 'o', markersize=4.5, color=INK, markerfacecolor='white', markeredgewidth=1)
+            ax.text(max(m, *seeds) + 0.3, yy, f'{m}', va='center', fontsize=8.5)
+        ax.set_title(name, loc='left', fontsize=9.5)
+        style(ax)
+    axes[0].set_yticks(y, rows)
+    axes[0].set_xlim(0, 16)
+    fig.supxlabel('mean achievements per life (dots: the three training seeds)', fontsize=8.5, color=INK2)
+    fig.suptitle('Imagined lives: most of the 1M-step score from a tenth of the steps', x=0.01, ha='left',
+                 fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    save(fig, 'imagined.png')
+
+
 if __name__ == '__main__':
+    imagined()
     planning()
     lead_explained()
     leads()

@@ -203,3 +203,37 @@ managers get 100k steps, a tenth of the PPO manager's budget.
 
 This is a negative result for one cheap form of planning, not for option
 models. Details: [learning/planning](../../learning/planning/README.md).
+
+## Imagined lives for the PPO manager (#18, 12-14)
+
+The model of #17 was kept and the learner changed. The PPO manager trains on
+its real play as before. After each real update it also takes four updates on
+*imagined lives*: short rollouts through the option model, each starting from
+a state the agent really visited and running for up to 8 choices. A control arm
+takes the same four extra updates on the real data instead, to check that any
+gain comes from the model and not from updating more. Rules:
+[#18](https://github.com/spinworks-tech/crafter-oak/issues/18).
+
+![PPO with imagined lives at 100k steps against the other arms](../media/charts/imagined.png)
+
+*Figure: mean achievements per life. Dots are the three training seeds.*
+
+| difference in mean achievements, 100k steps | over learned workers | over hand-written workers |
+|---|---|---|
+| imagined lives − PPO alone | +2.5 [+1.3, +3.6] | +2.9 [+1.3, +4.3] |
+| imagined lives − extra real updates | +1.0 [−0.1, +2.2] | +1.6 [−0.0, +3.1] |
+| imagined lives at 100k − PPO alone at 1M | −0.7 [−1.8, +0.5] | −1.2 [−2.7, +0.2] |
+
+- **The manager learns faster with imagined lives**, in both worker sets and
+  every seed: 8.9 against 6.4 over learned workers, 12.5 against 9.7 over
+  hand-written ones.
+- **In a tenth of the steps it is not clearly behind PPO at 1M** (9.6 and
+  13.7), though its means are lower.
+- **The model's own share is not established.** Extra updates on real data give
+  about half of the gain. Imagined lives are ahead of that control in all six
+  seeds, but the intervals reach zero.
+- **The earlier PPO manager was under-trained on its data.** The control shows
+  that the manager of #8 and #16 could have learned faster with no model at
+  all.
+
+Details: [learning/planning](../../learning/planning/README.md#imagined-lives-for-the-ppo-manager-18-2026-12-14).

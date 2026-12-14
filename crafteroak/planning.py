@@ -32,6 +32,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .learned import _mlp, swap_workers
+from . import learned_manager as lm
 from .learned_manager import ITEMS, N_OPT, OBS_DIM, LearnedManager, ManagerNet, unlocked
 from .workers import Game
 
@@ -151,6 +152,8 @@ def play_episode(net: QNet, g: Game, env, seed: int, workers=None) -> tuple[dict
     if n:
         end[-1] = 1.0   # death, the step limit or everything unlocked: all terminal, as in ``gae``
     tr = dict(obs=obs, mask=mask, action=np.array([c.action for c in cs], np.int64),
+              logp=np.array([c.logp for c in cs], np.float32),
+              value=np.array([c.value for c in cs], np.float32),
               reward=np.diff(sc).astype(np.float32), steps=np.diff(ts).astype(np.float32),
               ok=np.array([r == 'success' for _, r, _ in exits], np.float32), end=end,
               next=np.concatenate([obs[1:], np.zeros((min(n, 1), OBS_DIM), np.float32)]),
@@ -241,6 +244,107 @@ def train(seed: int, pool: list[bytes], steps: int = 100_000, plan: bool = True,
             log(dict(step=used, life=life, eps=round(net.eps, 3), choices=len(tr['action']), **info,
                      **{k: float(np.mean(v)) for k, v in st.items()}))
     net.eps = 0.0
+    return net, model
+
+
+# -- imagined lives for the PPO manager (#18) -------------------------------------------
+
+def ppo_episode(tr: dict, gamma: float) -> dict:
+    """A real life's transitions in the form ``learned_manager.update`` takes."""
+    return dict(obs=tr['obs'], mask=tr['mask'], action=tr['action'], logp=tr['logp'], value=tr['value'],
+                reward=tr['reward'], discount=(gamma ** tr['steps']).astype(np.float32))
+
+
+@torch.no_grad()
+def imagine(model: OptionModel, net: ManagerNet, obs: torch.Tensor, mask: torch.Tensor, horizon: int,
+            gamma: float, gen: torch.Generator) -> list[dict]:
+    """Roll the policy through the model from the real states ``obs`` for up
+    to ``horizon`` choices. Success and the end of the life are sampled; the
+    reward and duration are the model's means for that outcome. A rollout
+    that is still alive at the end carries the critic's value as ``boot``."""
+    n = len(obs)
+    x, m, alive = obs.clone(), mask.clone(), torch.ones(n, dtype=torch.bool)
+    steps, boot = [], torch.zeros(n)
+    for _ in range(horizon):
+        lg = net.logits(x, m)
+        a = torch.multinomial(F.softmax(lg, -1), 1, generator=gen).squeeze(-1)
+        onehot = F.one_hot(a, N_OPT).float()
+        ok = (torch.rand(n, generator=gen) < torch.sigmoid(model.p_ok(x, onehot))).float()
+        r, d, end, nxt = model.outcome(x, onehot, ok)
+        ended = torch.rand(n, generator=gen) < torch.sigmoid(end)
+        steps.append(dict(obs=x, mask=m, action=a, logp=F.log_softmax(lg, -1).gather(-1, a[:, None]).squeeze(-1),
+                          value=net.value(x), reward=r.clamp_min(0),
+                          discount=gamma ** torch.exp(d.clamp(0, 1) * LOG_T), alive=alive))
+        x = nxt.clamp(0, 1)
+        m = x[:, MASK] > 0.5
+        stuck = ~m.any(-1)             # no option predicted open: stop here and bootstrap
+        m = m | stuck[:, None]
+        now = alive & ~ended
+        # the value after this choice: 0 if the life ended, kept if the rollout had already stopped
+        boot = torch.where(alive, torch.where(ended, torch.zeros(n), net.value(x)), boot)
+        alive = now & ~stuck
+    out = []
+    keys = ('obs', 'mask', 'action', 'logp', 'value', 'reward', 'discount')
+    live = torch.stack([s['alive'] for s in steps]).numpy()      # (horizon, n)
+    cols = {k: torch.stack([s[k] for s in steps]).numpy() for k in keys}
+    for i in range(n):
+        t = int(live[:, i].sum())
+        out.append({k: cols[k][:t, i] for k in keys} | dict(boot=float(boot[i])))
+    return out
+
+
+def train_ppo(seed: int, pool: list[bytes], steps: int = 100_000, mode: str = 'imagine', workers=None,
+              gamma: float = 0.999, lr: float = 3e-4, per_update: int = 4_000, warmup: int = 3,
+              rounds: int = 4, starts: int = 256, horizon: int = 8, after: int = 12_000,
+              batch: int = 128, updates_per_choice: float = 4.0, log=None) -> tuple[ManagerNet, OptionModel]:
+    """The PPO manager of ``learned_manager``, with further updates after each
+    real one. ``mode``: ``imagine`` (on rollouts through the option model),
+    ``extra`` (on the same real batch again) or ``off`` (none)."""
+    assert mode in ('imagine', 'extra', 'off'), mode
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    gen = torch.Generator().manual_seed(seed)
+    net, model = ManagerNet(), OptionModel()
+    opt = torch.optim.Adam(net.parameters(), lr=lr, eps=1e-5)
+    mopt = torch.optim.Adam(model.parameters(), lr=lr)
+    buf, g, used, update = Buffer(), Game(None), 0, 0
+    while used < steps:
+        eps, infos, got = [], [], 0
+        while got < per_update:
+            env = pickle.loads(pool[int(rng.integers(len(pool)))])
+            env._world.random = np.random.RandomState(int(rng.integers(2 ** 31 - 1)))
+            tr, info = play_episode(net, g, env, int(rng.integers(2 ** 31 - 1)), workers)
+            buf.add(tr)
+            eps.append(ppo_episode(tr, gamma))
+            infos.append(info)
+            got += info['length']
+        used += got
+        st = lm.update(net, opt, eps, actor=update >= warmup)
+        update += 1
+        ms = collections.defaultdict(list)
+        if mode == 'imagine':
+            for _ in range(int(updates_per_choice * sum(len(e['action']) for e in eps))):
+                ml, m1 = model.loss(buf.sample(batch, rng))
+                mopt.zero_grad()
+                ml.backward()
+                mopt.step()
+                for k, v in m1.items():
+                    ms[k].append(v)
+        if used >= after and mode != 'off':
+            for _ in range(rounds):
+                if mode == 'imagine':
+                    b = buf.sample(starts, rng)
+                    more = [e for e in imagine(model, net, b['obs'], b['mask'], horizon, gamma, gen)
+                            if len(e['action'])]
+                else:
+                    more = eps
+                lm.update(net, opt, more)
+        if log is not None:
+            log(dict(step=used, update=update, episodes=len(eps),
+                     score=float(np.mean([i['score'] for i in infos])),
+                     length=float(np.mean([i['length'] for i in infos])),
+                     died=float(np.mean([i['died'] for i in infos])), **st,
+                     **{k: float(np.mean(v)) for k, v in ms.items()}))
     return net, model
 
 

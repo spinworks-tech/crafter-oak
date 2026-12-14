@@ -327,10 +327,12 @@ def rollout(args) -> list[dict]:
 def gae(ep: dict, lam: float) -> tuple[np.ndarray, np.ndarray]:
     """Advantages and returns for one episode. It ends in death, the step
     limit or with everything unlocked; all three are terminal (the step limit
-    is part of the task, and ``t`` is in the observation)."""
+    is part of the task, and ``t`` is in the observation). An episode cut
+    short (an imagined one, #18) carries ``boot``, the value after its last
+    choice."""
     n = len(ep['action'])
     adv = np.zeros(n, np.float32)
-    nxt_v, run = 0.0, 0.0
+    nxt_v, run = float(ep.get('boot', 0.0)), 0.0
     for i in reversed(range(n)):
         d = ep['discount'][i]
         delta = ep['reward'][i] + d * nxt_v - ep['value'][i]

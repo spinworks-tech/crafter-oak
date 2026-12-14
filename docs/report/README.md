@@ -1,7 +1,7 @@
 # OaK in Crafter: options agents and human priors on the Lidayan et al. benchmark
 
 A technical report on the work in this repository between 2026-12-04 and
-2026-12-13. The running log behind it is
+2026-12-14. The running log behind it is
 [docs/progress.md](../progress.md); full tables accompany each run under
 [learning/](../../learning/).
 
@@ -110,10 +110,10 @@ chapters 5 and 6 was done before it.
 | 2 | [Groundwork: loader, metrics, recorder, behaviour profiles](02-groundwork.md) | 12-04 → 12-08 | #3 #4 #5 | a common measurement pipeline for humans and agents (Q3) |
 | 3 | [Scripted OaK: workers and the tech-tree manager](03-scripted-oak.md) | 12-08 | #1 #2 | the value of options plus game knowledge (Q1) |
 | 4 | [Learned workers: behaviour cloning vs from scratch](04-learned-workers.md) | 12-09, 12-12, 12-13 | #6 #11 #12 | the value of human data at the worker level (Q2 method 1) |
-| 5 | [The manager: human order as prior, and learning it from reward](05-manager-and-priors.md) | 12-10, 12-13 | #7 #8 #15 #16 #17 | the value of human data at the manager level; both levels learned; option models and planning (Q1, Q2 method 2) |
+| 5 | [The manager: human order as prior, and learning it from reward](05-manager-and-priors.md) | 12-10, 12-13, 12-14 | #7 #8 #15 #16 #17 #18 | the value of human data at the manager level; both levels learned; option models and planning (Q1, Q2 method 2) |
 | 6 | [Children vs adults: per-group cloning and the manager's objective](06-children-vs-adults.md) | 12-11 | #9 | the source of the adult-child difference (Q4) |
 | 7 | [Findings](07-findings.md) | — | — | cross-cutting conclusions |
-| 8 | [Open problems](08-open-threads.md) | — | #12 #9 #17 | what remains unanswered |
+| 8 | [Open problems](08-open-threads.md) | — | #12 #9 #18 | what remains unanswered |
 
 ## TL;DR: does OaK beat DQN and the humans?
 
@@ -181,9 +181,11 @@ The agents are also ahead of children, per life and per session.
 - **Behaviour.** A higher score is not human-like play ([finding
   7](07-findings.md)). The fully learned agent dies in every episode and
   almost never fights a skeleton.
-- **No planning.** The agent learns by trial and error. A first attempt to
-  have it plan with a learned model of its options did not make it learn
-  faster ([chapter 5](05-manager-and-priors.md), #17).
+- **Planning is only a first step.** The agents in these tables learn by trial
+  and error. Training the manager on lives imagined through a learned model of
+  its options gets most of the 1M-step score in 100k steps, but about half of
+  that gain comes from updating more, not from the model
+  ([chapter 5](05-manager-and-priors.md), #17, #18).
 - **Few training runs.** There are 3 training seeds per agent, and only 2
   adult-length sessions per seed. The session lead over adults is the weakest
   result here.

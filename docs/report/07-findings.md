@@ -91,8 +91,13 @@ that a manager imitating children would play like a child. (All chapters.)
 
 ## On planning
 
-**13. An accurate option model did not by itself make the manager learn
-faster.** A manager that plans one choice ahead with a learned model of the
-options was level with PPO at 100k steps over learned workers (−0.1, interval
-−0.9 to +0.8) and behind it over hand-written workers (−3.6). The model's
-predictions were good; the value learner using them was not. (Chapter 5, #17.)
+**13. An accurate option model does not help by itself; how it is used
+decides.** A value learner planning one choice ahead with the model was no
+faster than PPO and fell into repeating a free option (#17). The PPO manager
+trained on lives imagined through the same model reached 8.9 achievements in
+100k steps, against 6.4 without and 9.6 for PPO at 1M (#18). (Chapter 5.)
+
+**14. Part of that gain needs no model.** Simply updating PPO more often on
+its real data gives about half of it (+1.4 of +2.5). Imagined lives are ahead
+of that control in every seed, by +1.0 and +1.6, but with three seeds the
+intervals reach zero. (Chapter 5, #18.)

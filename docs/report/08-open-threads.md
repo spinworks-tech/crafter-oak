@@ -15,13 +15,14 @@ zombies (49 against 90) and iron (45 against 120). Stronger workers would
 also sharpen the children-adults depth test, which still uses imitation-only
 workers trained on the fixture, too weak for a difference to show.
 
-## Planning that pays off ([#17](https://github.com/spinworks-tech/crafter-oak/issues/17))
+## How much the option model itself is worth ([#18](https://github.com/spinworks-tech/crafter-oak/issues/18))
 
-A learned model of the options predicts their outcomes well, but planning one
-choice ahead with it did not beat PPO (chapter 5). Two uses of the same model
-remain untried: looking several choices ahead when deciding, and training the
-PPO manager on imagined lives. The value learner's habit of repeating a free
-option also needs a fix before either is tested.
+Training the PPO manager on imagined lives makes it learn faster, but about
+half of the gain also comes from updating more on real data (chapter 5). The
+model's own share, +1.0 to +1.6 achievements, is not settled with three seeds.
+More seeds would settle it. Two further uses of the model are untried: longer
+imagined lives, and imagined lives that start from states the agent has not
+visited, which is where a model could shorten the search for deep achievements.
 
 ## Skills that nobody designed
 

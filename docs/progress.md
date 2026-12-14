@@ -4,7 +4,7 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
-## Where things stand (2026-12-13)
+## Where things stand (2026-12-14)
 
 | question | status | headline |
 |---|---|---|
@@ -13,7 +13,33 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
-Done: #1-#8, #10-#12, #15-#17. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+Done: #1-#8, #10-#12, #15-#18. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-14 — Imagined lives for the PPO manager ([#18](https://github.com/spinworks-tech/crafter-oak/issues/18))
+
+**Built.** `planning.imagine` (rollouts of the policy through the option
+model) and `planning.train_ppo` (the PPO manager with further updates on
+imagined lives, on the real batch again, or none); `gae` takes a bootstrap
+value for a cut episode.
+
+**Numbers.** 100k env steps, 3 seeds, 40 lives each; mean achievements per life.
+
+| manager | learned workers (scratch) | hand-written workers |
+|---|---|---|
+| PPO + imagined lives | 8.9 | 12.5 |
+| PPO + extra real updates | 7.9 | 11.0 |
+| PPO alone | 6.4 | 9.7 |
+| PPO alone, 1M steps | 9.6 | 13.7 |
+
+**Learned.** By the rules posted before the runs, imagination learns faster than
+PPO alone (+2.5 [+1.3, +3.6], +2.9 [+1.3, +4.3]) and at 100k is not clearly
+behind PPO at 1M. Against the extra-updates control it is ahead in every seed
+but the intervals reach zero (+1.0 [−0.1, +2.2], +1.6 [−0.0, +3.1]), so the
+model's own share is not shown. The PPO manager of #8/#16 was under-trained on
+its data.
+
+**Next.** More seeds for the model-vs-control difference; imagined lives from
+states not yet visited.
 
 ## 2026-12-13 — Option models and planning ([#17](https://github.com/spinworks-tech/crafter-oak/issues/17))
 

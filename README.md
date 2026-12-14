@@ -70,11 +70,14 @@ Why this is not a like-for-like win:
   sleep, die and explore differently from people.
 - **Children and adults choose goals alike.** They differ in how they carry
   them out; the part that cloning reproduces is time spent idle.
+- **A learned model of the options speeds up the manager.** Trained also on
+  lives imagined through the model, the manager scores 8.9 after 100k steps,
+  against 6.4 without and 9.6 after 1M. About half of that gain comes from
+  updating more often, not from the model
+  ([learning/planning](learning/planning/README.md)).
 
-Not done: the agent does not discover its own skills. A first attempt at the
-other missing part of OaK, planning with a learned model of the options, gave
-an accurate model but did not learn faster than PPO
-([learning/planning](learning/planning/README.md)).
+Not done: the agent does not discover its own skills, and its planning is
+limited to short imagined lives from places it has already been.
 See [open problems](docs/report/08-open-threads.md). Dated results are in
 [docs/progress.md](docs/progress.md) and the research questions in the
 [wiki](https://github.com/spinworks-tech/crafter-oak/wiki/Research-Questions).
