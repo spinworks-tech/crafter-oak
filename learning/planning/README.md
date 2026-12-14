@@ -161,3 +161,27 @@ Verdicts by the rules:
 
 Still true: every life over the learned workers ends in death, and the
 imagined lives start only from states the agent has visited.
+
+# Is the model what helps? Ten new seeds (#19, 2026-12-14)
+
+**Answer: yes.** #18 left imagined lives against extra real updates undecided
+at three seeds. The two arms were run again, unchanged, on ten new training
+seeds (3-12). The verdict uses the new seeds only, by the rule posted on
+[#19](https://github.com/spinworks-tech/crafter-oak/issues/19) beforehand.
+
+| 100k steps, seeds 3-12, mean achievements per life | over hand-written workers | over learned workers (scratch) |
+|---|---|---|
+| PPO + imagined lives | 13.2 | 8.9 |
+| PPO + extra real updates | 10.8 | 7.5 |
+| difference | **+2.4 [+1.4, +3.4]** | **+1.5 [+0.7, +2.2]** |
+| seeds above the control's mean | 10 of 10 | 10 of 10 |
+| pooled with seeds 0-2 (not used for the verdict) | +2.2 [+1.3, +3.1] | +1.4 [+0.7, +2.0] |
+
+- Over hand-written workers the manager with imagined lives averages 13.2
+  after 100k steps; PPO alone needed 1M steps for 13.7.
+- Over learned workers the ten managers share three worker sets (manager seed
+  s uses worker seed s mod 3), so those ten runs are less independent than
+  the hand-written-worker ones.
+
+Full table: [results19.md](results19.md). Run with `runs/plan19/run.sh`, then
+`learning/planning/analyse19.py`.

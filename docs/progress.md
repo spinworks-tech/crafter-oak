@@ -13,7 +13,27 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
-Done: #1-#8, #10-#12, #15-#18. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+Done: #1-#8, #10-#12, #15-#19. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-14 — Is the model what helps? ([#19](https://github.com/spinworks-tech/crafter-oak/issues/19))
+
+**Built.** `train.py --worker-seed`, `eval_manager.py --worker-sets`, so that
+manager seeds beyond the three worker seeds can run over learned workers.
+
+**Numbers.** The two arms of #18 on 10 new seeds (3-12), 100k steps, 40 lives each.
+
+| | hand-written workers | learned workers (scratch) |
+|---|---|---|
+| PPO + imagined lives | 13.2 | 8.9 |
+| PPO + extra real updates | 10.8 | 7.5 |
+| difference | +2.4 [+1.4, +3.4] | +1.5 [+0.7, +2.2] |
+
+**Learned.** By the rule posted before the runs (new seeds only), the model is
+what helps, in both worker sets and 10 of 10 seeds each. Over learned workers
+the ten managers share three worker sets.
+
+**Next.** Imagined lives from states not yet visited; options that are not
+hand-picked.
 
 ## 2026-12-14 — Imagined lives for the PPO manager ([#18](https://github.com/spinworks-tech/crafter-oak/issues/18))
 

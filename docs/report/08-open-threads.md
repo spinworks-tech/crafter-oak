@@ -15,14 +15,13 @@ zombies (49 against 90) and iron (45 against 120). Stronger workers would
 also sharpen the children-adults depth test, which still uses imitation-only
 workers trained on the fixture, too weak for a difference to show.
 
-## How much the option model itself is worth ([#18](https://github.com/spinworks-tech/crafter-oak/issues/18))
+## Planning beyond where the agent has been
 
-Training the PPO manager on imagined lives makes it learn faster, but about
-half of the gain also comes from updating more on real data (chapter 5). The
-model's own share, +1.0 to +1.6 achievements, is not settled with three seeds.
-More seeds would settle it. Two further uses of the model are untried: longer
-imagined lives, and imagined lives that start from states the agent has not
-visited, which is where a model could shorten the search for deep achievements.
+A learned model of the options speeds up the manager (chapter 5, #18, #19). So
+far the imagined lives are short (8 choices) and start only from states the
+agent has already visited. A model could do more by imagining from states not
+yet visited, which is where the search for deep achievements is slow. The model
+is also still a model of hand-picked options.
 
 ## Skills that nobody designed
 

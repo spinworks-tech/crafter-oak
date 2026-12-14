@@ -42,6 +42,7 @@ def main() -> None:
     ap.add_argument('--ppo', choices=('imagine', 'extra', 'off'),
                     help='#18: the PPO manager, with imagined lives, extra real updates, or neither')
     ap.add_argument('--workers', type=Path, help='folder of learned worker nets <name>_s<seed>.pt')
+    ap.add_argument('--worker-seed', type=int, help='training seed of the worker nets (default: --seed)')
     ap.add_argument('--worlds', default=str(ROOT / 'runs' / 'imitation' / 'worlds_train.pkl'))
     ap.add_argument('--out', type=Path, default=ROOT / 'runs' / 'plan')
     ap.add_argument('--holdout', type=int, default=30, help='lives for the model report')
@@ -49,7 +50,8 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(1)
     pool = pickle.loads(Path(a.worlds).read_bytes())
-    workers = None if a.workers is None else (str(a.workers), a.seed)
+    workers = None if a.workers is None else (
+        str(a.workers), a.seed if a.worker_seed is None else a.worker_seed)
     tag = f'flat_s{a.seed}'
     logf = (a.out / f'{tag}.jsonl').open('w')
     t0, recent = time.time(), []
@@ -78,6 +80,9 @@ def main() -> None:
         torch.save(net.state_dict(), a.out / f'{tag}.pt')
         torch.save(model.state_dict(), a.out / f'model_s{a.seed}.pt')
 
+    if not a.holdout:
+        print('done', flush=True)
+        return
     rng = np.random.default_rng(10_000 + a.seed)
     g, trs = Game(None), []
     if not a.ppo:

@@ -66,7 +66,7 @@ _RE = re.compile(r'ach(\d+)-len(\d+)')
 
 
 def play(args) -> list[dict]:
-    seed, start, episodes, record, learned, name, prior, data, mgr, idle, greedy = args
+    seed, start, episodes, record, learned, name, prior, data, mgr, idle, greedy, wsets = args
     if prior == 'uniform':
         prior = UnlockPrior.uniform()
     elif prior is not None:
@@ -93,7 +93,7 @@ def play(args) -> list[dict]:
             manager = Manager(seed=seed * 1000 + ep, prior=prior)
         if learned is not None:
             from crafteroak.learned import swap_workers
-            swap_workers(manager, learned, seed, seed * 1000 + ep, idle)
+            swap_workers(manager, learned, seed % wsets if wsets else seed, seed * 1000 + ep, idle)
         log = manager.play(g, max_steps=max(BUDGETS))
         exits = collections.Counter(f'{n}:{r}' for n, r, _ in log.options)
         out.append(dict(seed=seed, episode=ep, length=log.length, died=log.died, cause=log.cause,
@@ -159,13 +159,15 @@ def main() -> None:
     ap.add_argument('--idle', action='store_true',
                     help='learned workers may press noop (#9: nets cloned with the idles kept)')
     ap.add_argument('--greedy', action='store_true', help='learned manager takes its most likely option')
+    ap.add_argument('--worker-sets', type=int, default=0,
+                    help='with --learned: seed s uses the worker nets of seed s mod this (#19)')
     ap.add_argument('--no-reference', action='store_true', help='skip the dataset reference rows')
     ap.add_argument('--chunks', type=int, default=1, help='processes per seed')
     a = ap.parse_args()
 
     size = -(-a.episodes // a.chunks)
     jobs = [(s, c, min(size, a.episodes - c), a.record, a.learned, a.name, a.prior, a.data,
-             None if a.manager is None else (a.manager, a.arm), a.idle, a.greedy)
+             None if a.manager is None else (a.manager, a.arm), a.idle, a.greedy, a.worker_sets)
             for s in a.seeds for c in range(0, a.episodes, size)]
     with Pool(len(jobs)) as pool:
         eps = [e for r in pool.map(play, jobs) for e in r]

@@ -97,7 +97,8 @@ faster than PPO and fell into repeating a free option (#17). The PPO manager
 trained on lives imagined through the same model reached 8.9 achievements in
 100k steps, against 6.4 without and 9.6 for PPO at 1M (#18). (Chapter 5.)
 
-**14. Part of that gain needs no model.** Simply updating PPO more often on
-its real data gives about half of it (+1.4 of +2.5). Imagined lives are ahead
-of that control in every seed, by +1.0 and +1.6, but with three seeds the
-intervals reach zero. (Chapter 5, #18.)
+**14. The model is worth about 1.5 to 2.4 achievements at 100k steps; updating
+more is worth about as much again.** Simply updating PPO more often on its real
+data gives roughly half of the gain. On ten new seeds, imagined lives beat that
+control by +2.4 [+1.4, +3.4] over hand-written workers and +1.5 [+0.7, +2.2]
+over learned ones, in every seed. (Chapter 5, #18, #19.)

@@ -229,9 +229,13 @@ gain comes from the model and not from updating more. Rules:
   hand-written ones.
 - **In a tenth of the steps it is not clearly behind PPO at 1M** (9.6 and
   13.7), though its means are lower.
-- **The model's own share is not established.** Extra updates on real data give
-  about half of the gain. Imagined lives are ahead of that control in all six
-  seeds, but the intervals reach zero.
+- **The model accounts for about half of the gain; updating more gives the
+  rest.** With three seeds the model's share was not clear (intervals reaching
+  zero). Repeated on ten new seeds
+  ([#19](https://github.com/spinworks-tech/crafter-oak/issues/19)), imagined
+  lives beat the extra-updates control by +2.4 [+1.4, +3.4] over hand-written
+  workers and +1.5 [+0.7, +2.2] over learned workers, ahead in all ten seeds
+  both times.
 - **The earlier PPO manager was under-trained on its data.** The control shows
   that the manager of #8 and #16 could have learned faster with no model at
   all.
