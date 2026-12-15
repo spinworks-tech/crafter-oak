@@ -39,6 +39,7 @@ W, H, G = 1280, 720, 448           # canvas, game panel
 XH, XA, XB, Y0 = 12, 472, 932, 64  # human, agent, brain panel; top of the game panels
 STEPS_PER_S, FPS = 4, 24
 BG, INK, DIM, GOLD, GREEN, GREY = (18, 18, 20), (240, 240, 240), (120, 122, 128), (255, 205, 90), (0, 184, 148), (150, 154, 160)
+PORTRAIT, FACE = ROOT / 'docs/media/fun/RS_face_ascii_gta.jpeg', 100   # bottom-right corner
 _DJ = '/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf'
 
 
@@ -192,7 +193,9 @@ def render(human: list[dict], agent: list[dict], k: int, who: str, end: bool) ->
     game_panel(d, img, XA, 'OaK agent', 'skills and manager both learned from reward', agent, k)
     brain(d, agent[min(k, len(agent) - 1)])
     y = H - 62
-    d.line([(12, y - 8), (W - 12, y - 8)], fill=(52, 54, 60))
+    d.line([(12, y - 8), (W - FACE - 24, y - 8)], fill=(52, 54, 60))
+    if PORTRAIT.exists():
+        img.paste(Image.open(PORTRAIT).convert('RGB').resize((FACE, FACE), Image.LANCZOS), (W - FACE - 12, H - FACE - 10))
     if end:
         d.text((12, y), 'Picked examples. On average: this agent 8.9 achievements per life, adults 5 '
                         '(12 over a whole 20-minute session).', fill=INK, font=F_H)
