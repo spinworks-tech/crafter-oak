@@ -242,7 +242,7 @@ gain comes from the model and not from updating more. Rules:
 
 Details: [learning/planning](../../learning/planning/README.md#imagined-lives-for-the-ppo-manager-18-2026-12-14).
 
-## Skills generated from features (#20, 12-14)
+## Skills generated from features (#20 to #22, 12-14 and 12-15)
 
 Every agent above chooses among 16 skills taken from the game's achievement
 list. Each has a hand-written success test, a start condition and a restricted
@@ -286,4 +286,20 @@ than a 20% chance of success. The share of steps lost in failed skills fell
 from 58% to 35% and the manager's choices per life rose from 7 to 17, but the
 score moved only from 5.1 to 5.7 (+0.6, interval −0.1 to +1.2), which does not
 pass the rule. Missing start conditions are therefore not the main cost. The
-skills behind the first tool are still not learned. Details: [learning/discovery](../../learning/discovery/README.md).
+skills behind the first tool are still not learned.
+
+A second cause was then tested alone ([#22](https://github.com/spinworks-tech/crafter-oak/issues/22)): where the workers start.
+Saved states were labelled by what the agent held, and half of each worker's
+starts were drawn evenly over the labels, so a state with a pickaxe was
+practised from as often as an empty-handed one.
+
+![Balanced start states: worker training success and achievements reached](../media/charts/balanced.png)
+
+The workers learned: "more stone" succeeded in 37% of training attempts against
+3%, and the furnace and coal skills rose from 0%. The agent did not improve:
+5.0 achievements per life against 5.2 (−0.2, interval −0.9 to +0.5), and stone
+in 6% of lives against 2% (+4 points, interval −3 to +12). In 120 evaluation
+lives the manager never chose "more stone". A skill that only works after
+another skill has succeeded does not pay from the states a freshly trained
+manager reaches, so it is not picked. The limit has moved from the workers to
+how the manager finds an order of skills. Details: [learning/discovery](../../learning/discovery/README.md).

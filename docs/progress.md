@@ -4,7 +4,7 @@ Newest first. One entry per finished piece of work: what was built, the
 numbers it produced, and what it leaves for the next step. Full tables and
 failure analysis live with the run in `learning/`; this page is the summary.
 
-## Where things stand (2026-12-14)
+## Where things stand (2026-12-15)
 
 | question | status | headline |
 |---|---|---|
@@ -13,7 +13,27 @@ failure analysis live with the run in `learning/`; this page is the summary.
 | Q3 behaviour | profiles for every group, 8 divergences | all agents skip idling and die differently from humans; learned workers keep the human opening but fail recipes |
 | Q4 adult vs child | experiments 1 and 2 done (#9): cloning per group; the manager's objective | children choose like adults and differ in execution, mostly idling; cloning carries the idling over (agents 37% vs 43% idle, humans 38% vs 44%) but not the children's lower depth or shorter lives. An entropy reward gives the human opening with no human data; no objective separates children from adults; the paper's curve shapes come from the scores themselves |
 
-Done: #1-#8, #10-#12, #15-#21. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+Done: #1-#8, #10-#12, #15-#22. Open: [#9](https://github.com/spinworks-tech/crafter-oak/issues/9) (Q4, experiment 3).
+
+## 2026-12-15 — Balanced worker start states ([#22](https://github.com/spinworks-tech/crafter-oak/issues/22))
+
+**Built.** `discovery.signature` and `Starts(by_sig=...)`: saved states are
+labelled by the items the agent holds, up to 64 per label, kept across rounds;
+`run.py --balanced` draws half of each worker's starts evenly over labels.
+
+**Numbers.** #20's loop otherwise unchanged, 3 seeds, 40 lives each: 5.0
+against 5.2 (−0.2 [−0.9, +0.5]); stone in 6% of lives against 2% (+4 points
+[−3, +12]). In worker training "more stone" succeeds in 37% of attempts against
+3%, "face furnace" 13% against 0%. The manager chose "more stone" 0 times in
+120 lives; 70% of steps go to skills that fail (58% before).
+
+**Learned.** By the rule balanced starts do not help. The deep workers can be
+taught without telling any skill what it needs, but a manager retrained from
+nothing for 100k steps a round does not find that they now work after a
+pickaxe. The limit moved from the workers to the manager.
+
+**Next.** Keep the manager across rounds, or start its imagined lives from the
+balanced states; add the #21 veto to free steps.
 
 ## 2026-12-14 — The option model as a start condition ([#21](https://github.com/spinworks-tech/crafter-oak/issues/21))
 

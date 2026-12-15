@@ -33,12 +33,13 @@ from crafteroak.workers import Game  # noqa: E402
 
 
 def train_worker(args):
-    index, state, shared, own, steps, seed = args
+    index, state, pools, own, steps, seed = args
     torch.set_num_threads(1)
+    shared, balanced = pickle.loads(Path(pools).read_bytes())
     net = Policy(memory='near')
     if state is not None:
         net.load_state_dict(state)
-    eps = ppo(net, lambda s: dv.FeatureEnv(index, shared, own, s), steps, seed=seed)
+    eps = ppo(net, lambda s: dv.FeatureEnv(index, shared, own, s, balanced), steps, seed=seed)
     tail = eps[-200:]
     return index, net.state_dict(), dict(
         episodes=len(eps), success=float(np.mean([s == 'success' for _, s, _ in tail])) if tail else 0.0,
@@ -53,6 +54,8 @@ def main() -> None:
     ap.add_argument('--manager-steps', type=int, default=100_000, help='per round')
     ap.add_argument('--procs', type=int, default=5)
     ap.add_argument('--eval', type=int, default=40, help='evaluation lives per round')
+    ap.add_argument('--balanced', action='store_true',
+                    help='#22: worker starts balanced over inventory signatures, kept across rounds')
     ap.add_argument('--eval-seed', type=int, help='seed of the evaluation worlds (default: --seed)')
     ap.add_argument('--out', type=Path, default=ROOT / 'runs' / 'discovery')
     a = ap.parse_args()
@@ -70,9 +73,12 @@ def main() -> None:
         shared.append(snapshot(g))
     own: list[list[bytes]] = [[] for _ in range(dv.N_OPT)]
     states: list = [None] * dv.N_OPT
+    by_sig: dict | None = {} if a.balanced else None
+    pools = out / 'pools.pkl'
 
     for r in range(1, a.rounds + 1):
-        jobs = [(i, states[i], shared, own[i], a.worker_steps, a.seed * 10_000 + r * 100 + i)
+        pools.write_bytes(pickle.dumps((shared, list(by_sig.values()) if by_sig else None)))
+        jobs = [(i, states[i], str(pools), own[i], a.worker_steps, a.seed * 10_000 + r * 100 + i)
                 for i in range(dv.N_OPT)]
         skills = {}
         with Pool(a.procs) as pool:
@@ -86,7 +92,7 @@ def main() -> None:
             net.load_state_dict(s)
             workers.append(net)
 
-        sink = dv.Starts(seed=a.seed * 100 + r)
+        sink = dv.Starts(seed=a.seed * 100 + r, by_sig=by_sig)
         curve = []
 
         def log(rec: dict) -> None:
@@ -105,10 +111,15 @@ def main() -> None:
             lives.append(dict(seed=a.seed, episode=i, **info))
         score = float(np.mean([e['score'] for e in lives]))
         print(f's{a.seed} round {r} evaluation {score:.2f} {round(time.time() - t0)}s', flush=True)
-        (out / f'round{r}.json').write_text(json.dumps(dict(skills=skills, curve=curve, episodes=lives)))
+        sigs = None if by_sig is None else [
+            dict(holds=[k for k, v in zip([k for k in dv.ITEMS if k not in dv.VITALS], s) if v], states=len(v))
+            for s, v in by_sig.items()]
+        (out / f'round{r}.json').write_text(json.dumps(dict(skills=skills, curve=curve, episodes=lives,
+                                                            signatures=sigs)))
         torch.save(net.state_dict(), out / 'manager.pt')
         torch.save(model.state_dict(), out / 'model.pt')
         torch.save(states, out / 'workers.pt')
+    pools.unlink()
     print('done', flush=True)
 
 

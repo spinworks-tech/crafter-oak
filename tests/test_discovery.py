@@ -101,6 +101,26 @@ def test_veto_closes_unlikely_skills_and_never_all_of_them():
     assert 0 <= info['failed_steps'] <= info['length']
 
 
+def test_balanced_starts_keep_rare_holdings_and_env_draws_from_them():
+    g = Game(pickle.loads(POOL[0]))
+    g.attach(g.env)
+    by_sig = {}
+    sink = dv.Starts(seed=0, shared=2, own=2, by_sig=by_sig, per_sig=3)
+    for _ in range(10):
+        sink(0, g)                                   # ten states holding nothing
+    g.env._player.inventory['wood_pickaxe'] = 1
+    g.refresh()
+    sink(0, g)                                       # one holding a pickaxe
+    assert len(by_sig) == 2 and sorted(len(v) for v in by_sig.values()) == [1, 3]
+    assert len(sink.shared) == 2
+    env = dv.FeatureEnv(0, sink.shared, [], seed=0, balanced=list(by_sig.values()))
+    held = []
+    for _ in range(40):
+        env.reset()
+        held.append(env.g.inv['wood_pickaxe'])
+    assert 10 <= sum(held) <= 30, sum(held)          # about half, though 1 state in 11 holds it
+
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

@@ -553,7 +553,36 @@ def discovery():
     save(fig, 'discovery.png')
 
 
+def balanced():
+    """#22: balanced worker start states teach the deep skills, the manager does not call them."""
+    grey = '#a8adb3'
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(9.2, 3.9))
+    panels = [(ax, 'in worker training: % of attempts that succeed',
+               [('more stone', 37, 3), ('face furnace', 13, 0), ('more coal', 7, 0), ('more stone pickaxe', 3, 0),
+                ('more wood pickaxe', 21, 23)]),
+              (bx, 'in evaluation: % of lives in which it is reached',
+               [('collect stone', 6, 2), ('place furnace', 2, 0), ('collect coal', 2, 1), ('stone pickaxe', 1, 0),
+                ('wood pickaxe', 20, 15)])]
+    for a, title, rows in panels:
+        y = [len(rows) - 1 - i for i in range(len(rows))]
+        a.barh([v + 0.19 for v in y], [r[1] for r in rows], height=0.34, color=OAK, label='balanced start states (#22)')
+        a.barh([v - 0.19 for v in y], [r[2] for r in rows], height=0.34, color=grey, label='start states as met (#20)')
+        for v, r in zip(y, rows):
+            a.text(r[1] + 1, v + 0.19, f'{r[1]}%', va='center', fontsize=8)
+            a.text(r[2] + 1, v - 0.19, f'{r[2]}%', va='center', fontsize=8, color=INK2)
+        a.set_yticks(y, [r[0] for r in rows])
+        a.set_xlim(0, 50)
+        a.set_title(title, loc='left', fontsize=9.5)
+        style(a)
+    bx.legend(loc='center right', frameon=False, fontsize=8, labelcolor=INK2)
+    fig.suptitle('The skills learn to mine stone, but the manager never calls for it: score 5.0 against 5.2',
+                 x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    save(fig, 'balanced.png')
+
+
 if __name__ == '__main__':
+    balanced()
     discovery()
     imagined()
     planning()

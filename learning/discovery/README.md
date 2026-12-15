@@ -122,3 +122,54 @@ workers almost never start from a state that contains the tool.
 
 Full tables: [results_veto.md](results_veto.md). Run with
 `runs/discovery/veto.sh`, then `learning/discovery/analyse_veto.py`.
+
+# Do balanced start states teach the deep skills? (#22, 2026-12-15)
+
+**Answer: the workers learn them, the agent does not use them, and the score
+does not move.** Everything is #20 except where workers start. Each saved
+state is labelled by which items the agent holds; up to 64 states are kept per
+label across rounds; half of a worker's starts pick a label at random, then a
+state with it. A state holding a pickaxe is then practised from as often as an
+empty-handed one, and no skill is told which item it needs. Rules:
+[#22](https://github.com/spinworks-tech/crafter-oak/issues/22).
+
+![Worker training success and achievements reached, balanced against uniform starts](../../docs/media/charts/balanced.png)
+
+| after round | balanced starts | start states as met (#20) |
+|---|---|---|
+| 1 | 4.3 | 4.6 |
+| 2 | 4.6 | 4.4 |
+| 3 | 4.7 | 5.0 |
+| 4 | 5.0 | 5.2 |
+
+- **Balanced minus #20: −0.2 [−0.9, +0.5] achievements per life. By the rule
+  balanced starts do not help.**
+- **Stone is collected in 6% of lives against 2%: +4 points [−3, +12].** Not
+  clearly more, so the second rule fails too.
+- **The workers did learn.** In training, "more stone" succeeds in 37% of
+  attempts (46 / 28 / 38% by seed) against 3% in #20, rising every round from
+  0%. "Face furnace" goes from 0% to 13%, "more coal" from 0% to 7%, "more
+  stone pickaxe" from 0% to 3%. Half of these attempts start from a balanced
+  state, so the figure says the skill works *when the agent holds a pickaxe*,
+  not from anywhere.
+- **The manager never calls it.** In 120 evaluation lives the manager chose
+  "more stone" 0 times. A fresh manager is trained for 100k steps each round,
+  and from the states it actually reaches (a wood pickaxe in 20% of lives) the
+  skill almost never pays within that budget.
+- **Cost.** Shallow skills got slightly worse (drinking 60-77% in training
+  against 74-88%), choices per life fell from 7.7 to 5.3, and 70% of steps are
+  spent in skills that fail (58% for the #20 agent).
+- **Labels.** 26 to 35 labels per seed, 22 to 31 of them holding a tool; 42 to
+  70 saved states hold stone. 9 to 16 of the tool labels have fewer than 8
+  states, the weak spot named before the run: such a label gets a full share
+  of starts from a handful of states.
+
+So the worker was one bottleneck and it can be removed, but removing it alone
+changes nothing: a skill that works only after another skill has succeeded is
+invisible to a manager that is retrained from nothing for 100k steps. The
+order of skills has to be found by the manager, and its training (not the
+workers') is now the limit.
+
+Full tables: [results_balanced.md](results_balanced.md). Run with
+`runs/discovery_bal/run.sh` (`run.py --balanced`), then
+`learning/discovery/analyse_balanced.py`.

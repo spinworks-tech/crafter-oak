@@ -79,7 +79,10 @@ Why this is not a like-for-like win:
 - **Take away the hand-picked skills and the lead is gone.** With 33 skills
   generated from what the agent observes, and no hand-written start conditions,
   it scores 5.2: 59% of the hand-picked agent, below DQN and adults. It learns
-  the easy half of the game and nothing behind the first tool
+  the easy half of the game and nothing behind the first tool. Its workers
+  can be taught the deeper skills (mining stone: 3% to 37% of attempts) by
+  balancing where they start, but the manager does not learn to call them and
+  the score stays at 5.0
   ([learning/discovery](learning/discovery/README.md)).
 
 Not done: generated skills that reach deep achievements, and planning beyond

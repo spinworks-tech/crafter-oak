@@ -23,18 +23,22 @@ agent has already visited. A model could do more by imagining from states not
 yet visited, which is where the search for deep achievements is slow. The model
 is also still a model of hand-picked options.
 
-## Generated skills that reach past the first tool ([#20](https://github.com/spinworks-tech/crafter-oak/issues/20), [#21](https://github.com/spinworks-tech/crafter-oak/issues/21))
+## Generated skills that reach past the first tool ([#20](https://github.com/spinworks-tech/crafter-oak/issues/20), [#21](https://github.com/spinworks-tech/crafter-oak/issues/21), [#22](https://github.com/spinworks-tech/crafter-oak/issues/22))
 
 Skills generated from features keep 59% of the hand-picked score and stop at
 the wood pickaxe (chapter 5). Missing start conditions are not the main cause:
 a veto from the option model removes most wasted steps and closes 15% of the
-gap. The open problem is the workers for deep skills. A worker for "more
-stone" is rewarded only from a state where the agent already holds a pickaxe,
-and such states are rare in what the manager visits. Candidate fixes: spend
-worker training where the manager's model says a skill is nearly possible;
-train from replayed states that contain the rare item; let later rounds give
-more steps to skills that are improving. Choosing which candidates to keep is
-also untouched: all 33 are trained equally, including ones that never succeed.
+gap. Untrained deep workers are not the whole cause either: with start states
+balanced over what the agent holds, "more stone" is learned (37% of training
+attempts against 3%) and the score does not move, because the manager never
+calls it. The open problem is now the manager. It is trained from nothing for
+100k steps each round, and a skill that pays only after another skill has
+succeeded looks worthless from the states it reaches. Candidate fixes: keep
+the manager across rounds instead of restarting it; give it many more steps
+once the workers are trained; start its imagined lives from the balanced
+states, so the model shows it what a pickaxe makes possible; combine with the
+veto of #21, which frees steps. Choosing which candidates to keep is also
+untouched: all 33 are trained equally, including ones that never succeed.
 
 ## Q4 experiment 3: the goal utterances ([#9](https://github.com/spinworks-tech/crafter-oak/issues/9))
 

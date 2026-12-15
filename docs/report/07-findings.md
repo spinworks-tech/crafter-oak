@@ -112,3 +112,9 @@ against 8.9 at the same 4.9M steps. Shallow skills are learned as well as the
 hand-picked ones; the wood pickaxe is rarely made, and nothing that needs it is
 learned. Using the option model as a learned start condition removes most of
 the wasted steps but closes only 15% of the gap. (Chapter 5, #20, #21.)
+
+**16. Teaching the deep skills is not enough: the manager has to find their
+order.** With worker start states balanced over what the agent holds, the
+"more stone" worker succeeds in 37% of training attempts instead of 3%. The
+score stays at 5.0 against 5.2, because the manager, retrained from nothing
+for 100k steps each round, never calls that skill. (Chapter 5, #22.)

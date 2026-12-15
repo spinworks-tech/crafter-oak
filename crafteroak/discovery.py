@@ -72,16 +72,25 @@ class FeatureEnv:
     success, from saved start states (``own`` half of the time if there are
     enough, else ``shared``). Vitals are left alone."""
 
-    def __init__(self, index: int, shared: list[bytes], own: list[bytes], seed: int = 0):
+    def __init__(self, index: int, shared: list[bytes], own: list[bytes], seed: int = 0,
+                 balanced: list[list[bytes]] | None = None):
+        """``balanced`` (#22): start states grouped by inventory signature; the
+        half not drawn from ``own`` then picks a group uniformly first."""
         self.opt = FeatureOption(index)
+        self.balanced = balanced
         self.shared, self.own = shared, own if len(own) >= 32 else []
         self.rng = np.random.default_rng(seed)
         self.mask = np.ones(N_ACT, bool)
         self.g = Game(None)
 
     def reset(self) -> torch.Tensor:
-        src = self.own if self.own and self.rng.random() < 0.5 else self.shared
         while True:
+            if self.own and self.rng.random() < 0.5:
+                src = self.own
+            elif self.balanced:
+                src = self.balanced[int(self.rng.integers(len(self.balanced)))]
+            else:
+                src = self.shared
             restore(self.g, src[int(self.rng.integers(len(src)))], self.rng)
             if not self.g.dead and not self.g.done:
                 break
@@ -194,13 +203,26 @@ def episode(net: ManagerNet, g: Game, env, seed: int, workers: list[Policy], sin
                     picks=picks.tolist(), wins=wins.tolist())
 
 
+VITALS = ('health', 'food', 'drink', 'energy')
+
+
+def signature(g: Game) -> tuple[int, ...]:
+    """Which non-vital inventory entries the agent holds (#22)."""
+    return tuple(int(g.inv[k] > 0) for k in ITEMS if k not in VITALS)
+
+
 class Starts:
     """Reservoir samples of the states where skills were started: one shared
     set and one per skill."""
 
-    def __init__(self, seed: int = 0, shared: int = 1024, own: int = 256):
+    def __init__(self, seed: int = 0, shared: int = 1024, own: int = 256, by_sig: dict | None = None,
+                 per_sig: int = 64):
+        """With ``by_sig`` (#22; pass ``{}`` or an earlier round's), states are
+        also kept per inventory signature, up to ``per_sig`` each."""
         self.rng = np.random.default_rng(seed)
         self.caps = (shared, own)
+        self.by_sig, self.per_sig = by_sig, per_sig
+        self.sig_seen: dict = {k: len(v) for k, v in (by_sig or {}).items()}
         self.shared: list[bytes] = []
         self.own: list[list[bytes]] = [[] for _ in range(N_OPT)]
         self.seen = np.zeros(N_OPT + 1, int)
@@ -214,6 +236,14 @@ class Starts:
 
     def __call__(self, index: int, g: Game) -> None:
         blob = None
+        if self.by_sig is not None:
+            sig = signature(g)
+            kept = self.by_sig.setdefault(sig, [])
+            self.sig_seen[sig] = n = self.sig_seen.get(sig, 0) + 1
+            j = len(kept) if len(kept) < self.per_sig else int(self.rng.integers(n))
+            if j < self.per_sig:
+                blob = snapshot(g)
+                kept[j:j + 1] = [blob]
         for kept, slot, cap in ((self.shared, N_OPT, self.caps[0]), (self.own[index], index, self.caps[1])):
             j = self._keep(kept, slot, cap)
             if j is not None:
