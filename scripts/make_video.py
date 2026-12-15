@@ -85,14 +85,15 @@ class Watched(LearnedManager):
         return name
 
 
-def agent_life(seed: int, ep: int, net, model, workers: Path) -> list[dict]:
+def agent_life(seed: int, ep: int, net, model, workers: Path, rec: list | None = None) -> list[dict]:
+    """Play one life. Pass ``rec`` to receive each step as it is played (``space/app.py``)."""
     env = crafter.Env(seed=seed)
     env._episode = ep
     g = Game(env)
     g.reset()
     mgr = Watched(net, model, seed=seed * 1000 + ep)
     swap_workers(mgr, workers, seed, seed * 1000 + ep)
-    rec = []
+    rec = [] if rec is None else rec
 
     def shot():
         env._size = np.array((G, G))
@@ -184,6 +185,18 @@ def brain(d: ImageDraw.ImageDraw, r: dict) -> None:
         d.text((x, y + 48), f"model expected about {s['steps'][i]:.0f}", fill=INK, font=F_B)
         d.text((x, y + 76), f"value of this state: {s['value']:.1f}", fill=DIM, font=F_S)
         d.text((x, y + 93), '(reward it still expects from here)', fill=DIM, font=F_S)
+
+
+def agent_view(prev: dict | None, r: dict) -> Image.Image:
+    """The agent's half of the canvas at step ``r`` (``space/``). ``prev`` is the
+    last step with fewer achievements: the line under the game names what is new."""
+    img = Image.new('RGB', (W, H), BG)
+    d = ImageDraw.Draw(img)
+    # game_panel takes the last record as the end of the life, hence the repeat.
+    rec = [prev or r, r] if 'end' in r else [prev or r, r, r]
+    game_panel(d, img, XA, 'OaK agent', 'skills and manager both learned from reward', rec, 1)
+    brain(d, r)
+    return img.crop((XA - 12, 0, W, 664))
 
 
 def render(human: list[dict], agent: list[dict], k: int, who: str, end: bool) -> np.ndarray:

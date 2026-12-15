@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OaK plays Crafter</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0 auto; padding: 20px 16px; max-width: 820px; background: #121214; color: #f0f0f0; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  p { margin: 0 0 14px; color: #c4c6cc; }
+  video { display: block; width: 100%; aspect-ratio: 820 / 664; background: #121214; border-radius: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin: 14px 0; }
+  .row label { display: flex; flex: 1 1 260px; gap: 10px; align-items: center; }
+  input { flex: 1; accent-color: #00b894; }
+  button { padding: 10px 22px; border: 0; border-radius: 6px; background: #ffcd5a; color: #121214; font: inherit; font-weight: 600; cursor: pointer; }
+  a { color: #ffcd5a; }
+</style>
+</head>
+<body>
+<h1>OaK plays Crafter</h1>
+<p>A learned agent with 16 skills, a manager that picks the next one, and a model that predicts how each will turn out. <span id="about"></span></p>
+<video id="v" muted autoplay playsinline controls></video>
+<div class="row">
+  <label>Speed <input id="speed" type="range" min="2" max="16" value="6"> <span id="rate"></span></label>
+  <button id="next">Next game</button>
+</div>
+<p id="status" role="status"></p>
+<p><a href="https://github.com/spinworks-tech/crafter-oak" target="_blank" rel="noopener">Code and results</a></p>
+<script>
+const FPS = 6, PAUSE = 5;  // FPS as in record.py: one game step per frame
+const $ = id => document.getElementById(id), v = $('v');
+let games = [], i = 0, timer;
+
+function setSpeed() {
+  v.defaultPlaybackRate = v.playbackRate = $('speed').value / FPS;
+  $('rate').textContent = $('speed').value + ' steps/s';
+}
+function show(k) {
+  clearTimeout(timer);
+  i = k % games.length;
+  v.src = games[i].file;
+  setSpeed();
+  v.play().catch(() => {});  // if autoplay is blocked, the video's own play button is there
+  $('status').textContent = `Game ${i + 1} of ${games.length}`;
+}
+$('speed').oninput = setSpeed;
+$('next').onclick = () => show(i + 1);
+v.onplay = () => clearTimeout(timer);
+v.onended = () => {
+  const g = games[i];
+  $('status').textContent = `Game ${i + 1} of ${games.length}: ${g.achievements} achievements in ${g.steps} steps, ${g.end}. Next game in ${PAUSE} seconds.`;
+  timer = setTimeout(() => show(i + 1), PAUSE * 1000);
+};
+v.onerror = () => { $('status').textContent = 'This video could not be played. Try the next game.'; };
+fetch('games.json').then(r => r.json()).then(g => {
+  games = g;
+  const mean = g.reduce((s, x) => s + x.achievements, 0) / g.length;
+  $('about').textContent = `These are ${g.length} recorded games in a row, none left out, averaging ${mean.toFixed(1)} achievements each.`;
+  show(Math.floor(Math.random() * g.length));
+}).catch(() => { $('status').textContent = 'The games could not be loaded. Try reloading the page.'; });
+</script>
+</body>
+</html>
